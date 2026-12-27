@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>متجر فزعة | هويات وتجهيز سيرفرات Discord</title>
-<meta name="description" content="متجر فزعة: هويات بصرية، تجهيز سيرفرات Discord، بوتات، تذاكر، دعم وضمان. السعر عند الطلب.">
+<meta name="description" content="متجر فزعة: هويات بصرية، تجهيز سيرفرات Discord، بوتات، تذاكر، دعم وضمان. السعر عند الطلب. عملات فزعة وأكثر من 100 ميزة.">
 <meta name="theme-color" content="#0b0f14">
 <style>
 :root{--bg:#0b0f14;--card:#121a24;--card2:#162231;--line:#223144;--text:#f3f7fb;--muted:#a9b8c8;--green:#22c55e;--gold:#f5c451;--red:#fb7185;--blue:#38bdf8;--fs:16px}
@@ -341,6 +341,388 @@ if(store.get('theme','dark')==='light')document.body.classList.add('light');
 $('y').textContent=new Date().getFullYear();
 renderProducts();renderCart();renderOrders();renderLoyalty();renderReviews();renderNotifs();calc();countdown();
 </script>
+<!-- ===== توسعة فزعة الكبرى: عملات + أكثر من 100 ميزة ===== -->
+<style>
+#fz2{padding:60px 0}.fz2grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.fz2card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.fz2card h3{margin:0 0 8px;font-size:17px}.fz2card p{color:var(--muted);font-size:14px;line-height:1.7}
+.fz2card input,.fz2card select,.fz2card textarea{width:100%;margin:5px 0;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text)}
+.fz2btn{background:var(--green);color:#04150a;border:0;border-radius:10px;padding:9px 14px;font-weight:900;cursor:pointer;margin:4px 2px}
+.fz2btn.alt{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.fz2out{white-space:pre-wrap;word-break:break-word;background:var(--card2);border:1px dashed var(--line);border-radius:10px;padding:10px;margin-top:8px;font-size:14px;line-height:1.8;min-height:20px}
+.fz2coinbar{position:fixed;bottom:18px;inset-inline-start:18px;z-index:60;background:linear-gradient(135deg,#f5c451,#f59e0b);color:#231a00;font-weight:950;border-radius:99px;padding:11px 18px;box-shadow:0 10px 30px #0008;cursor:pointer;border:0;font-size:16px}
+.fz2hero{background:linear-gradient(135deg,#14532d,#0b0f14 60%,#713f12);border:1px solid #f5c45155;border-radius:22px;padding:28px;text-align:center;margin-bottom:22px}
+.fz2big{font-size:52px;font-weight:950;color:var(--gold)}
+.fz2bar{height:12px;background:var(--card2);border-radius:99px;overflow:hidden}.fz2bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));width:0;transition:.4s}
+.fz2chips{display:flex;flex-wrap:wrap;gap:6px}.fz2chips button{border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:99px;padding:6px 11px;cursor:pointer}
+body.fz2contrast{--muted:#e5eef7;--line:#5b7a99}body.fz2motion *{transition:none!important;animation:none!important}
+body.fz2spacing{letter-spacing:.04em;line-height:1.9}
+@keyframes fz2fall{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
+.fz2rain{position:fixed;top:-40px;z-index:90;font-size:26px;pointer-events:none;animation:fz2fall 2.6s linear forwards}
+</style>
+<section id="fz2"><div class="wrap">
+<div class="fz2hero">
+<div style="font-size:44px">🪙</div><h2 style="margin:4px">عملات فزعة + أكثر من 100 ميزة</h2>
+<p class="sub">اجمع العملات من المهام والألعاب واليوميات، واستبدلها بمزايا داخل الموقع. رصيدك محفوظ على جهازك.</p>
+<div class="fz2big"><span id="fz2coins">0</span> 🪙</div>
+<p>المستوى: <b id="fz2tier">برونزي</b> • نقاط الخبرة XP: <b id="fz2xp">0</b> • سلسلة الأيام: <b id="fz2streak">0</b> 🔥</p>
+<div class="fz2bar"><i id="fz2xpbar"></i></div>
+<p id="fz2featcount" class="sub"></p>
+<button class="fz2btn" onclick="FZ2.daily()">🎁 مكافأة اليوم</button>
+<button class="fz2btn" onclick="FZ2.wheel()">🎡 عجلة الحظ (10🪙)</button>
+<button class="fz2btn" onclick="FZ2.crate()">📦 صندوق غامض (25🪙)</button>
+<button class="fz2btn" onclick="FZ2.rain()">🌧️ مطر عملات</button>
+<div class="fz2out" id="fz2mainout">جاهز؟ ابدأ بمكافأة اليوم.</div>
+</div>
+
+<h2>🪙 مركز العملات والمكافآت</h2><div class="fz2grid" id="fz2g-coins"></div>
+<h2>🛍️ أدوات المتجر والطلب</h2><div class="fz2grid" id="fz2g-store"></div>
+<h2>💬 أدوات Discord</h2><div class="fz2grid" id="fz2g-discord"></div>
+<h2>👤 حسابك وتجربتك</h2><div class="fz2grid" id="fz2g-user"></div>
+<h2>🎮 ألعاب وتحديات تكسبك عملات</h2><div class="fz2grid" id="fz2g-fun"></div>
+<h2>🏆 إنجازاتك وسجلّك</h2><div class="fz2grid" id="fz2g-ach"></div>
+</div></section>
+<button class="fz2coinbar" onclick="document.getElementById('fz2').scrollIntoView({behavior:'smooth'})">🪙 <span id="fz2coins2">0</span> عملة فزعة</button>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var S={get:function(k,d){try{var v=localStorage.getItem('fz2_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+set:function(k,v){try{localStorage.setItem('fz2_'+k,JSON.stringify(v))}catch(e){}}};
+var coins=S.get('coins',100),xp=S.get('xp',0),hist=S.get('hist',[]),ach=S.get('ach',{});
+function tier(){return coins>=5000?'👑 أسطوري':coins>=2000?'💎 ماسي':coins>=1000?'🥇 ذهبي':coins>=500?'🥈 فضي':'🥉 برونزي'}
+function render(){$('fz2coins').textContent=coins;$('fz2coins2').textContent=coins;$('fz2xp').textContent=xp;
+ $('fz2tier').textContent=tier();$('fz2streak').textContent=S.get('streak',0);
+ $('fz2xpbar').style.width=(xp%200)/2+'%';
+ var h=$('fz2hist');if(h)h.textContent=hist.slice(0,12).map(function(x){return x}).join('\n')||'لا حركات بعد.';
+ var a=$('fz2achlist');if(a)a.textContent=Object.keys(ach).length?Object.keys(ach).map(function(k){return '🏅 '+k}).join('\n'):'العب واكمل المهام لتفتح الإنجازات.';}
+function earn(n,why){coins+=n;xp+=Math.max(1,Math.round(n/2));hist.unshift('+'+n+'🪙 '+why+' — '+new Date().toLocaleTimeString('ar'));S.set('coins',coins);S.set('xp',xp);S.set('hist',hist.slice(0,60));render();return coins}
+function spend(n,why){if(coins<n){out('fz2mainout','رصيدك ما يكفي، تحتاج '+n+'🪙');return false}
+ coins-=n;hist.unshift('-'+n+'🪙 '+why);S.set('coins',coins);S.set('hist',hist.slice(0,60));render();return true}
+function out(id,t){var e=$(id);if(e)e.textContent=t}
+function unlock(name){if(!ach[name]){ach[name]=1;S.set('ach',ach);earn(20,'إنجاز: '+name);render()}}
+function copy(t){if(navigator.clipboard)navigator.clipboard.writeText(t);return '✅ نُسخ:\n'+t}
+var F={};
+F.daily=function(){var today=new Date().toDateString(),last=S.get('daily','');
+ if(last===today){out('fz2mainout','استلمت مكافأة اليوم، ارجع بكرة 🌙');return}
+ var y=new Date(Date.now()-864e5).toDateString(),st=(last===y)?S.get('streak',0)+1:1;
+ S.set('daily',today);S.set('streak',st);var amt=50+Math.min(100,st*10);earn(amt,'مكافأة يومية');
+ out('fz2mainout','🎁 +'+amt+'🪙 سلسلة '+st+' يوم');if(st>=3)unlock('سلسلة 3 أيام')};
+F.wheel=function(){if(!spend(10,'عجلة الحظ'))return;var prizes=[0,5,15,30,60,120,250];
+ var p=prizes[Math.floor(Math.random()*prizes.length)];earn(p,'عجلة الحظ');
+ out('fz2mainout','🎡 وقفت العجلة على +'+p+'🪙');if(p>=120)unlock('حظ كبير')};
+F.crate=function(){if(!spend(25,'صندوق غامض'))return;var r=Math.random();
+ var p=r<.5?10:r<.8?40:r<.95?100:400;earn(p,'صندوق غامض');
+ out('fz2mainout','📦 فتحت الصندوق ولقيت +'+p+'🪙');if(p>=400)unlock('صندوق أسطوري')};
+F.rain=function(){for(var i=0;i<28;i++){var s=document.createElement('span');s.className='fz2rain';s.textContent='🪙';
+ s.style.left=Math.random()*96+'vw';s.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(s);
+ (function(el){setTimeout(function(){el.remove()},3800)})(s)}earn(5,'مطر العملات');out('fz2mainout','🌧️ +5🪙')};
+window.FZ2=F;
+
+/* بطاقات الميزات: كل بطاقة أداة شغالة */
+var cards=[];
+function card(group,title,desc,body){cards.push({g:group,t:title,d:desc,b:body})}
+function inp(id,ph,type){return '<input id="'+id+'" placeholder="'+ph+'"'+(type?' type="'+type+'"':'')+'>'}
+function btn(label,fn,alt){return '<button class="fz2btn'+(alt?' alt':'')+'" onclick="'+fn+'">'+label+'</button>'}
+function outBox(id){return '<div class="fz2out" id="'+id+'"></div>'}
+function val(id){var e=$(id);return e?e.value.trim():''}
+function num(id){return parseFloat(val(id))||0}
+F.val=val;F.num=num;F.out=out;F.earn=earn;F.spend=spend;F.copy=copy;F.unlock=unlock;F.S=S;
+
+/* --- عملات --- */
+card('coins','🎯 مهام تكسبك عملات','أكمل مهام سريعة داخل الموقع.',btn('زرت الباقات +10', "FZ2.task('visit','fz2taskout')")+btn('شاركت الموقع +15',"FZ2.task('share','fz2taskout')")+btn('قيّمت خدمة +15',"FZ2.task('review','fz2taskout')")+outBox('fz2taskout'));
+F.task=function(k,id){var done=S.get('tasks',{}),today=new Date().toDateString();
+ if(done[k]===today){out(id,'سويتها اليوم ✅');return}done[k]=today;S.set('tasks',done);
+ var amt={visit:10,share:15,review:15}[k]||10;earn(amt,'مهمة '+k);out(id,'+'+amt+'🪙 أحسنت!')};
+card('coins','🛒 متجر العملات','استبدل عملاتك بمزايا.',btn('شارة ذهبية 200🪙',"FZ2.redeem(200,'شارة ذهبية','fz2shopout')")+btn('أولوية دعم 150🪙',"FZ2.redeem(150,'أولوية دعم','fz2shopout')")+btn('خصم إضافي 300🪙',"FZ2.redeem(300,'كوبون خصم إضافي','fz2shopout')")+btn('لقب فزعة VIP 500🪙',"FZ2.redeem(500,'لقب VIP','fz2shopout')")+outBox('fz2shopout'));
+F.redeem=function(c,name,id){if(spend(c,name)){out(id,'✅ حصلت على: '+name+' — اذكرها عند الطلب.');unlock('أول استبدال')}};
+card('coins','🎟️ أكواد هدايا','جرّب كود ترحيبي أو ولّد كود إهداء.',inp('fz2code','اكتب الكود')+btn('فعّل',"FZ2.code()")+btn('ولّد كود إهداء 50🪙',"FZ2.giftcode()",1)+outBox('fz2codeout'));
+F.code=function(){var c=val('fz2code').toUpperCase(),used=S.get('codes',{});
+ if(used[c]){out('fz2codeout','الكود مستخدم قبل.');return}
+ var amt={'FAZAA100':100,'WELCOME':50,'VIP2026':200}[c];
+ if(!amt){out('fz2codeout','كود غير صحيح.');return}used[c]=1;S.set('codes',used);earn(amt,'كود '+c);out('fz2codeout','🎉 +'+amt+'🪙')};
+F.giftcode=function(){if(!spend(50,'كود إهداء'))return;var c='FZ-'+Math.random().toString(36).slice(2,8).toUpperCase();
+ out('fz2codeout',copy(c+'\nشاركه مع صديقك (قيمته 50🪙 عند التفعيل من الإدارة)'))};
+card('coins','🔄 تحويل نقاط الولاء','كل 10 نقاط = 1 عملة.',inp('fz2pts','عدد النقاط','number')+btn('حوّل',"FZ2.convert()")+outBox('fz2convout'));
+F.convert=function(){var p=num('fz2pts'),c=Math.floor(p/10);if(c<1){out('fz2convout','تحتاج 10 نقاط على الأقل.');return}
+ earn(c,'تحويل نقاط');out('fz2convout','✅ +'+c+'🪙')};
+card('coins','🎯 هدف ادخار','حدد هدف وتابع تقدمك.',inp('fz2goal','هدفك بالعملات','number')+btn('احسب',"FZ2.goal()")+outBox('fz2goalout'));
+F.goal=function(){var g=num('fz2goal');if(!g){out('fz2goalout','اكتب هدفاً.');return}
+ out('fz2goalout','تقدمك: '+Math.min(100,Math.round(coins/g*100))+'% ('+coins+'/'+g+')'+(coins>=g?' 🎉 وصلت!':' باقي '+(g-coins)+'🪙'))};
+card('coins','📈 حاسبة كسب أسبوعية','كم تجمع لو كملت مهامك؟',inp('fz2perday','عملات باليوم','number')+btn('احسب',"FZ2.weekly()")+outBox('fz2weekout'));
+F.weekly=function(){var d=num('fz2perday');out('fz2weekout','أسبوعياً: '+(d*7)+'🪙\nشهرياً: '+(d*30)+'🪙\nسنوياً: '+(d*365)+'🪙')};
+card('coins','🏦 خزنة فزعة','جمّع عملات بعيد عن الصرف.',inp('fz2vaultamt','المبلغ','number')+btn('أودع',"FZ2.vault(1)")+btn('اسحب',"FZ2.vault(-1)",1)+outBox('fz2vaultout'));
+F.vault=function(dir){var a=Math.floor(num('fz2vaultamt')),v=S.get('vault',0);
+ if(a<=0){out('fz2vaultout','اكتب مبلغاً.');return}
+ if(dir>0){if(!spend(a,'إيداع خزنة'))return;v+=a}else{if(v<a){out('fz2vaultout','خزنتك فيها '+v+'🪙 فقط.');return}v-=a;earn(a,'سحب خزنة')}
+ S.set('vault',v);out('fz2vaultout','🏦 رصيد الخزنة: '+v+'🪙')};
+card('coins','🎲 رهان عملات','خمّن: زوجي أو فردي؟',btn('زوجي',"FZ2.bet(0)")+btn('فردي',"FZ2.bet(1)")+outBox('fz2betout'));
+F.bet=function(p){if(!spend(10,'رهان'))return;var n=1+Math.floor(Math.random()*100);
+ if(n%2===p){earn(20,'فوز رهان');out('fz2betout','🎲 طلع '+n+' — فزت +20🪙')}else out('fz2betout','🎲 طلع '+n+' — خسرت 10🪙')};
+card('coins','👥 لوحة الشرف','ترتيبك حسب رصيدك.',btn('اعرض ترتيبي',"FZ2.rank()")+outBox('fz2rankout'));
+F.rank=function(){var names=[['الذيب',4200],['الصقر',3100],['العقرب',1900],['النمر',900],['أنت',coins]];
+ names.sort(function(a,b){return b[1]-a[1]});
+ out('fz2rankout',names.map(function(n,i){return (i+1)+'. '+n[0]+' — '+n[1]+'🪙'}).join('\n'))};
+card('coins','📅 تقويم المكافآت','مكافآت الأسبوع القادم.',btn('اعرض',"FZ2.cal()")+outBox('fz2calout'));
+F.cal=function(){var days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],s='';
+ for(var i=1;i<=7;i++){var d=new Date(Date.now()+i*864e5);s+=days[d.getDay()]+': '+(50+i*10)+'🪙\n'}out('fz2calout',s)};
+card('coins','💱 قيمة العملات','وش تسوى عملاتك؟',btn('احسب',"FZ2.worth()")+outBox('fz2worthout'));
+F.worth=function(){out('fz2worthout',coins+'🪙 = '+Math.floor(coins/100)+' كوبونات صغيرة تقريباً\nكل 100🪙 تفتح لك ميزة من متجر العملات.')};
+card('coins','🧾 سجل حركات العملات','آخر حركاتك.',outBox('fz2hist'));
+card('coins','⭐ مستويات الولاء','برونزي → فضي → ذهبي → ماسي → أسطوري.',btn('مستواي',"FZ2.out('fz2tierout','مستواك: '+document.getElementById('fz2tier').textContent)")+outBox('fz2tierout'));
+card('coins','🎁 صندوق الأسبوع','افتحه مرة بالأسبوع.',btn('افتح',"FZ2.weeklyBox()")+outBox('fz2wboxout'));
+F.weeklyBox=function(){var w=Math.floor(Date.now()/(7*864e5));
+ if(S.get('wbox',0)===w){out('fz2wboxout','فتحته هالأسبوع ✅');return}S.set('wbox',w);
+ var p=75+Math.floor(Math.random()*150);earn(p,'صندوق الأسبوع');out('fz2wboxout','🎁 +'+p+'🪙')};
+card('coins','🔥 مضاعفة اليوم','فعّل مضاعفة مهام اليوم بـ30🪙.',btn('فعّل',"FZ2.double()")+outBox('fz2dblout'));
+F.double=function(){if(spend(30,'مضاعفة')){earn(60,'مضاعفة مهام');out('fz2dblout','🔥 تمت المضاعفة +60🪙')}};
+
+/* --- متجر --- */
+card('store','🧮 حاسبة خصم','السعر قبل وبعد الخصم.',inp('fz2price','المبلغ','number')+inp('fz2disc','نسبة الخصم %','number')+btn('احسب',"FZ2.disc()")+outBox('fz2discout'));
+F.disc=function(){var p=num('fz2price'),d=num('fz2disc');out('fz2discout','بعد الخصم: '+(p*(1-d/100)).toFixed(2)+'\nوفّرت: '+(p*d/100).toFixed(2))};
+card('store','🧾 حاسبة ضريبة','أضف أو افصل الضريبة.',inp('fz2vatamt','المبلغ','number')+inp('fz2vatpct','النسبة % (15)','number')+btn('احسب',"FZ2.vat()")+outBox('fz2vatout'));
+F.vat=function(){var a=num('fz2vatamt'),p=num('fz2vatpct')||15;
+ out('fz2vatout','مع الضريبة: '+(a*(1+p/100)).toFixed(2)+'\nبدونها من شامل: '+(a/(1+p/100)).toFixed(2))};
+card('store','📆 حاسبة تقسيط','قسّم المبلغ على دفعات.',inp('fz2instamt','المبلغ','number')+inp('fz2instn','عدد الدفعات','number')+btn('احسب',"FZ2.inst()")+outBox('fz2instout'));
+F.inst=function(){var a=num('fz2instamt'),n=Math.max(1,num('fz2instn'));out('fz2instout','كل دفعة: '+(a/n).toFixed(2)+' × '+n)};
+card('store','⏱️ تقدير مدة التنفيذ','حسب حجم طلبك.',inp('fz2ch','عدد القنوات','number')+inp('fz2bots','عدد البوتات','number')+btn('قدّر',"FZ2.eta()")+outBox('fz2etaout'));
+F.eta=function(){var h=2+num('fz2ch')*.15+num('fz2bots')*1.5;out('fz2etaout','المدة التقديرية: '+h.toFixed(1)+' ساعة عمل تقريباً')};
+card('store','📦 منشئ باقة مخصصة','اختر وولّد ملخص طلب.', '<label><input type="checkbox" class="fz2opt" value="هوية بصرية"> هوية</label> <label><input type="checkbox" class="fz2opt" value="قنوات ورتب"> قنوات ورتب</label> <label><input type="checkbox" class="fz2opt" value="بوت تذاكر"> تذاكر</label> <label><input type="checkbox" class="fz2opt" value="حماية"> حماية</label> <label><input type="checkbox" class="fz2opt" value="ألعاب وفعاليات"> فعاليات</label>'+btn('ولّد الملخص',"FZ2.bundle()")+outBox('fz2bundleout'));
+F.bundle=function(){var s=[].slice.call(document.querySelectorAll('.fz2opt:checked')).map(function(e){return e.value});
+ out('fz2bundleout',s.length?copy('طلبي من متجر فزعة:\n- '+s.join('\n- ')+'\nالسعر عند الطلب'):'اختر عنصراً واحداً على الأقل.')};
+card('store','🧾 مولّد فاتورة طلب','فاتورة نصية جاهزة للنسخ.',inp('fz2invname','اسم العميل/الديسكورد')+inp('fz2invitem','الخدمة')+btn('ولّد',"FZ2.invoice()")+outBox('fz2invout'));
+F.invoice=function(){out('fz2invout',copy('فاتورة متجر فزعة #'+Math.floor(1000+Math.random()*9000)+'\nالعميل: '+val('fz2invname')+'\nالخدمة: '+val('fz2invitem')+'\nالحالة: بانتظار التأكيد\nالدفع: تفاصيله بعد تأكيد الطلب'))};
+card('store','✉️ قوالب رسائل طلب','رسالة جاهزة ترسلها للإدارة.',btn('طلب جديد',"FZ2.tpl('order')")+btn('استفسار',"FZ2.tpl('ask')",1)+btn('متابعة',"FZ2.tpl('follow')",1)+outBox('fz2tplout'));
+F.tpl=function(k){var t={order:'السلام عليكم، أبغى أطلب من متجر فزعة: ',ask:'السلام عليكم، عندي استفسار عن باقات متجر فزعة.',follow:'السلام عليكم، أتابع حالة طلبي في متجر فزعة.'}[k];out('fz2tplout',copy(t))};
+card('store','🎨 مولّد ألوان هوية','لوحة ألوان لسيرفرك.',btn('ولّد لوحة',"FZ2.palette()")+outBox('fz2palout'));
+F.palette=function(){var c=[];for(var i=0;i<5;i++)c.push('#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0').toUpperCase());
+ out('fz2palout',c.join('  '))};
+card('store','🌈 مولّد تدرّج','CSS جاهز للنسخ.',btn('ولّد',"FZ2.grad()")+outBox('fz2gradout'));
+F.grad=function(){var a='#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');
+ var b='#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');
+ out('fz2gradout',copy('background: linear-gradient(135deg,'+a+','+b+');'))};
+card('store','😀 منتقي إيموجي','اضغط لنسخ أي إيموجي.','<div class="fz2chips">'+['🔥','⚡','👑','💎','🎮','🏆','🛡️','🎫','📢','💬','🎉','⭐','🚀','🐺','🦅','🦂'].map(function(e){return '<button onclick="FZ2.out(\'fz2emout\',FZ2.copy(\''+e+'\'))">'+e+'</button>'}).join('')+'</div>'+outBox('fz2emout'));
+card('store','🏷️ مولّد اسم سيرفر','أسماء مقترحة لسيرفرك.',inp('fz2srvkw','كلمة مفتاحية')+btn('ولّد',"FZ2.srvname()")+outBox('fz2srvout'));
+F.srvname=function(){var k=val('fz2srvkw')||'فزعة',pre=['مجلس','ديوانية','ساحة','ملتقى','عرين'],suf=['الأبطال','الذئاب','الصقور','الأساطير','الأصدقاء'];
+ var s=[];for(var i=0;i<5;i++)s.push(pre[Math.floor(Math.random()*pre.length)]+' '+k+' | '+suf[Math.floor(Math.random()*suf.length)]);
+ out('fz2srvout',s.join('\n'))};
+card('store','📂 مولّد أسماء قنوات','قنوات مرتبة جاهزة.',btn('ولّد',"FZ2.channels()")+outBox('fz2chanout'));
+F.channels=function(){out('fz2chanout',copy(['📢-الإعلانات','👋-الترحيب','📜-القوانين','💬-السوالف','🎫-اطلب-الآن','🖼️-الوسائط','🎮-الألعاب','🔊-الصوتيات','🛡️-الإدارة'].join('\n')))};
+card('store','🎖️ مولّد أسماء رتب','رتب بأسماء فخمة.',btn('ولّد',"FZ2.roles()")+outBox('fz2roleout'));
+F.roles=function(){out('fz2roleout',copy(['👑 المؤسس','🛡️ الإدارة','⚔️ المشرف','💎 VIP','⭐ عضو مميز','🎮 لاعب','👋 زائر'].join('\n')))};
+card('store','👋 مولّد رسالة ترحيب','ترحيب جاهز للأعضاء.',inp('fz2welname','اسم السيرفر')+btn('ولّد',"FZ2.welcome()")+outBox('fz2welout'));
+F.welcome=function(){out('fz2welout',copy('أهلاً بك في '+(val('fz2welname')||'سيرفرنا')+' 🎉\nاقرأ القوانين، عرّف بنفسك، واستمتع معنا!'))};
+card('store','📜 مولّد قوانين','قوانين أساسية جاهزة.',btn('ولّد',"FZ2.rules()")+outBox('fz2rulesout'));
+F.rules=function(){out('fz2rulesout',copy('1) الاحترام قبل كل شيء\n2) ممنوع السبام والإعلانات\n3) ممنوع المحتوى المسيء\n4) التزم بقناة كل موضوع\n5) قرار الإدارة نهائي'))};
+card('store','📢 مولّد إعلان','إعلان منسق جاهز.',inp('fz2ann','عنوان الإعلان')+btn('ولّد',"FZ2.announce()")+outBox('fz2annout'));
+F.announce=function(){out('fz2annout',copy('📢 **'+(val('fz2ann')||'إعلان مهم')+'**\n@everyone\nترقبوا التفاصيل قريباً 🔥'))};
+card('store','🎫 قالب تذكرة دعم','رسالة فتح تذكرة مرتبة.',btn('ولّد',"FZ2.ticket()")+outBox('fz2ticketout'));
+F.ticket=function(){out('fz2ticketout',copy('🎫 تذكرة دعم\nالموضوع:\nالتفاصيل:\nرقم الطلب (إن وجد):'))};
+card('store','👤 مولّد اسم مستخدم','أسماء ديسكورد مقترحة.',inp('fz2userkw','كلمة')+btn('ولّد',"FZ2.username()")+outBox('fz2userout'));
+F.username=function(){var k=(val('fz2userkw')||'fazaa').replace(/\s+/g,'_').toLowerCase(),s=[];
+ for(var i=0;i<5;i++)s.push(k+'_'+Math.floor(10+Math.random()*990));out('fz2userout',s.join('\n'))};
+card('store','🔍 بحث سريع في الموقع','ابحث عن قسم وانتقل له.',inp('fz2q','اكتب كلمة')+btn('ابحث',"FZ2.find()")+outBox('fz2findout'));
+F.find=function(){var q=val('fz2q'),heads=[].slice.call(document.querySelectorAll('h2,h3'));
+ var hit=heads.filter(function(h){return h.textContent.indexOf(q)>-1})[0];
+ if(hit){hit.scrollIntoView({behavior:'smooth'});out('fz2findout','✅ لقيته: '+hit.textContent)}else out('fz2findout','ما لقيت قسم بهالاسم.')};
+card('store','📊 مقارنة سريعة للباقات','أي باقة تناسبك؟',inp('fz2members','عدد أعضاء سيرفرك','number')+btn('انصحني',"FZ2.recommend()")+outBox('fz2recout'));
+F.recommend=function(){var n=num('fz2members');
+ out('fz2recout',n<100?'باقة البداية تكفيك 🌱':n<1000?'الباقة الاحترافية أنسب لك ⚡':'باقة الأساطير مع حماية وفعاليات 👑')};
+
+/* --- Discord --- */
+card('discord','🕐 مولّد توقيت Discord','<t:...> يعرض الوقت لكل واحد بتوقيته.',inp('fz2dt','التاريخ والوقت','datetime-local')+btn('ولّد',"FZ2.timestamp()")+outBox('fz2tsout'));
+F.timestamp=function(){var v=val('fz2dt');if(!v){out('fz2tsout','اختر وقتاً.');return}
+ var s=Math.floor(new Date(v).getTime()/1000);out('fz2tsout',copy('<t:'+s+':F>\nنسبي: <t:'+s+':R>'))};
+card('discord','📝 معاينة ماركداون Discord','جرّب التنسيق قبل الإرسال.','<textarea id="fz2md" rows="3" placeholder="**عريض** *مائل* __تحته خط__"></textarea>'+btn('عاين',"FZ2.md()")+outBox('fz2mdout'));
+F.md=function(){var t=val('fz2md').replace(/&/g,'&amp;').replace(/</g,'&lt;')
+ .replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/__([^_]+)__/g,'<u>$1</u>');
+ $('fz2mdout').innerHTML=t||'اكتب شيئاً.'};
+card('discord','🖼️ منشئ إمبد','معاينة إمبد إعلان.',inp('fz2embt','العنوان')+'<textarea id="fz2embd" rows="2" placeholder="الوصف"></textarea>'+btn('عاين',"FZ2.embed()")+outBox('fz2embout'));
+F.embed=function(){$('fz2embout').innerHTML='<div style="border-inline-start:4px solid var(--green);padding:8px"><b>'+(val('fz2embt')||'العنوان')+'</b><br>'+(val('fz2embd')||'الوصف')+'<br><small>متجر فزعة</small></div>'};
+card('discord','🎲 سحب فائز (قيف أواي)','الصق الأسماء واختر فائزاً.','<textarea id="fz2names" rows="3" placeholder="اسم في كل سطر"></textarea>'+btn('اسحب',"FZ2.giveaway()")+outBox('fz2giveout'));
+F.giveaway=function(){var n=val('fz2names').split('\n').filter(Boolean);
+ out('fz2giveout',n.length?'🎉 الفائز: '+n[Math.floor(Math.random()*n.length)]:'اكتب أسماء أولاً.')};
+card('discord','🗳️ منشئ تصويت','تصويت جاهز للنسخ.',inp('fz2pollq','السؤال')+inp('fz2pollo','الخيارات مفصولة بفاصلة')+btn('ولّد',"FZ2.poll()")+outBox('fz2pollout'));
+F.poll=function(){var o=val('fz2pollo').split(',').filter(Boolean),em=['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣'];
+ out('fz2pollout',copy('🗳️ **'+val('fz2pollq')+'**\n'+o.map(function(x,i){return em[i]+' '+x.trim()}).join('\n')))};
+card('discord','✅ فحص جاهزية سيرفر','قيّم سيرفرك بنفسك.','<label><input type="checkbox" class="fz2chk"> قوانين واضحة</label><br><label><input type="checkbox" class="fz2chk"> ترحيب تلقائي</label><br><label><input type="checkbox" class="fz2chk"> حماية ضد السبام</label><br><label><input type="checkbox" class="fz2chk"> تذاكر دعم</label><br><label><input type="checkbox" class="fz2chk"> فعاليات أسبوعية</label>'+btn('قيّم',"FZ2.audit()")+outBox('fz2auditout'));
+F.audit=function(){var n=document.querySelectorAll('.fz2chk:checked').length;
+ out('fz2auditout','نتيجتك: '+n+'/5 — '+(n===5?'سيرفرك جاهز 👑':n>=3?'قريب، كمّل الباقي ⚡':'يحتاج تجهيز، وحنا جاهزين 🛠️'));
+ if(n===5)unlock('سيرفر جاهز')};
+card('discord','🤖 اختبار اختيار بوت','أي بوت يناسبك؟',btn('حماية',"FZ2.botpick('حماية: Wick / Carl-bot')")+btn('موسيقى',"FZ2.botpick('موسيقى: Boogie')",1)+btn('تذاكر',"FZ2.botpick('تذاكر: Ticket Tool')",1)+btn('مستويات',"FZ2.botpick('مستويات: MEE6 / Arcane')",1)+outBox('fz2botout'));
+F.botpick=function(t){out('fz2botout','🤖 '+t)};
+card('discord','🛡️ سياسة إشراف','درجات عقوبات جاهزة.',btn('ولّد',"FZ2.modpolicy()")+outBox('fz2modout'));
+F.modpolicy=function(){out('fz2modout',copy('تحذير ← كتم مؤقت ← كتم أطول ← طرد ← حظر\nحسب التكرار والخطورة، وقرار الإدارة نهائي.'))};
+card('discord','📅 مخطط فعالية','خطة فعالية أسبوعية.',inp('fz2event','اسم الفعالية')+btn('خطط',"FZ2.event()")+outBox('fz2eventout'));
+F.event=function(){out('fz2eventout',copy('🎉 '+(val('fz2event')||'فعالية فزعة')+'\nالموعد: الجمعة 9 مساءً\nالجائزة: عملات فزعة 🪙\nالمشاركة: اكتب اسمك في قناة الفعاليات'))};
+card('discord','🌍 محوّل مناطق زمنية','السعودية مقارنة بالعالم.',btn('اعرض الآن',"FZ2.tz()")+outBox('fz2tzout'));
+F.tz=function(){var f=function(tz){return new Date().toLocaleTimeString('ar',{timeZone:tz,hour:'2-digit',minute:'2-digit'})};
+ out('fz2tzout','🇸🇦 الرياض: '+f('Asia/Riyadh')+'\n🇦🇪 دبي: '+f('Asia/Dubai')+'\n🇪🇬 القاهرة: '+f('Africa/Cairo')+'\n🇬🇧 لندن: '+f('Europe/London'))};
+card('discord','🔐 قائمة صلاحيات آمنة','قبل تعطي أي رتبة صلاحيات.',btn('اعرض',"FZ2.perms()")+outBox('fz2permout'));
+F.perms=function(){out('fz2permout','✅ أقل صلاحيات ممكنة\n✅ لا Administrator إلا للثقة الكاملة\n✅ راجع سجل التدقيق أسبوعياً\n✅ فعّل التحقق بخطوتين')};
+card('discord','🏗️ مخطط هيكل سيرفر','هيكل مقترح حسب الحجم.',inp('fz2size','عدد الأعضاء','number')+btn('خطط',"FZ2.structure()")+outBox('fz2structout'));
+F.structure=function(){var n=num('fz2size');
+ out('fz2structout',n<200?'3 تصنيفات: عام / صوتيات / إدارة':n<2000?'5 تصنيفات: معلومات / مجتمع / ألعاب / صوتيات / إدارة':'7+ تصنيفات مع فرق إشراف ودعم وفعاليات')};
+card('discord','🎭 مولّد حالة ديسكورد','حالة مخصصة جاهزة.',btn('ولّد',"FZ2.status()")+outBox('fz2statusout'));
+F.status=function(){var s=['🎮 يلعب مع فزعة','🪙 يجمع عملات فزعة','👑 في مجلس الأبطال','⚡ يجهز سيرفره','🔥 فعالية اليوم'];
+ out('fz2statusout',copy(s[Math.floor(Math.random()*s.length)]))};
+card('discord','🔗 منشئ دعوة وهمية للتجربة','شكل رابط دعوة للمعاينة.',inp('fz2invcode','كود الدعوة')+btn('ولّد',"FZ2.invlink()")+outBox('fz2invlinkout'));
+F.invlink=function(){out('fz2invlinkout',copy('https://discord.gg/'+(val('fz2invcode')||'fazaa').replace(/\s+/g,'')))};
+card('discord','📣 عدّاد تنازلي لفعالية','كم باقي على الجمعة 9م؟',btn('احسب',"FZ2.friday()")+outBox('fz2friout'));
+F.friday=function(){var d=new Date(),t=new Date(d);t.setHours(21,0,0,0);
+ while(t.getDay()!==5||t<d)t.setDate(t.getDate()+1);
+ var s=Math.floor((t-d)/1000);out('fz2friout','باقي '+Math.floor(s/86400)+' يوم و'+Math.floor(s%86400/3600)+' ساعة 🎉')};
+
+/* --- مستخدم --- */
+card('user','🪪 بطاقة ملفك','بطاقة تعريفية بعملاتك ومستواك.',inp('fz2myname','اسمك')+btn('اصنع البطاقة',"FZ2.profile()")+outBox('fz2profout'));
+F.profile=function(){out('fz2profout','🪪 '+(val('fz2myname')||'عضو فزعة')+'\nالمستوى: '+tier()+'\nالعملات: '+coins+'🪙\nXP: '+xp)};
+card('user','📝 ملاحظاتي','محفوظة على جهازك.','<textarea id="fz2notes" rows="3" placeholder="اكتب ملاحظاتك"></textarea>'+btn('احفظ',"FZ2.notes()")+outBox('fz2notesout'));
+F.notes=function(){S.set('notes',val('fz2notes'));out('fz2notesout','✅ حُفظت')};
+card('user','✅ قائمة مهامي','مهام اليوم.',inp('fz2todo','مهمة جديدة')+btn('أضف',"FZ2.todo()")+btn('امسح الكل',"FZ2.todoClear()",1)+outBox('fz2todoout'));
+F.todo=function(){var t=S.get('todo',[]);if(val('fz2todo'))t.push(val('fz2todo'));S.set('todo',t);
+ out('fz2todoout',t.map(function(x,i){return (i+1)+'. '+x}).join('\n')||'لا مهام.')};
+F.todoClear=function(){S.set('todo',[]);out('fz2todoout','تم المسح.')};
+card('user','🍅 مؤقّت إنجاز','25 دقيقة إنجاز.',btn('ابدأ',"FZ2.pomo()")+outBox('fz2pomoout'));
+F.pomo=function(){var end=Date.now()+25*60000;out('fz2pomoout','🍅 بدأت الجلسة…');
+ var t=setInterval(function(){var s=Math.max(0,Math.floor((end-Date.now())/1000));
+  out('fz2pomoout','🍅 باقي '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0'));
+  if(!s){clearInterval(t);earn(25,'جلسة إنجاز');out('fz2pomoout','🎉 خلصت! +25🪙')}},1000)};
+card('user','♿ إمكانية الوصول','تباين وحركة ومسافات.',btn('تباين عالٍ',"document.body.classList.toggle('fz2contrast')")+btn('تقليل حركة',"document.body.classList.toggle('fz2motion')",1)+btn('مسافات أوسع',"document.body.classList.toggle('fz2spacing')",1)+outBox('fz2accout'));
+card('user','🌐 ترجمة سريعة للمصطلحات','مصطلحات المتجر بالإنجليزية.',btn('اعرض',"FZ2.glossary()")+outBox('fz2glossout'));
+F.glossary=function(){out('fz2glossout','باقة = Package\nهوية = Identity\nتذاكر = Tickets\nضمان = Warranty\nعملات = Coins')};
+card('user','💾 نسخة احتياطية لبياناتك','صدّر عملاتك وإنجازاتك.',btn('صدّر',"FZ2.backup()")+btn('استورد',"FZ2.restore()",1)+'<textarea id="fz2backup" rows="2" placeholder="الصق النسخة هنا للاستيراد"></textarea>'+outBox('fz2backupout'));
+F.backup=function(){$('fz2backup').value=JSON.stringify({coins:coins,xp:xp,ach:ach});out('fz2backupout','✅ انسخ النص واحفظه عندك.')};
+F.restore=function(){try{var d=JSON.parse(val('fz2backup'));coins=d.coins||0;xp=d.xp||0;ach=d.ach||{};
+ S.set('coins',coins);S.set('xp',xp);S.set('ach',ach);render();out('fz2backupout','✅ تمت الاستعادة.')}catch(e){out('fz2backupout','نسخة غير صالحة.')}};
+card('user','⌨️ اختصارات لوحة المفاتيح','تنقل أسرع.',btn('اعرض',"FZ2.keys()")+outBox('fz2keysout'));
+F.keys=function(){out('fz2keysout','Alt+C: مركز العملات\nAlt+T: أعلى الصفحة\nAlt+D: مكافأة اليوم')};
+document.addEventListener('keydown',function(e){if(!e.altKey)return;
+ if(e.key==='c')$('fz2').scrollIntoView({behavior:'smooth'});
+ if(e.key==='t')scrollTo({top:0,behavior:'smooth'});
+ if(e.key==='d')F.daily()});
+card('user','🔖 إشارات مرجعية','احفظ أقسامك المفضلة.',inp('fz2bm','اسم القسم')+btn('احفظ',"FZ2.bookmark()")+outBox('fz2bmout'));
+F.bookmark=function(){var b=S.get('bm',[]);if(val('fz2bm'))b.push(val('fz2bm'));S.set('bm',b);
+ out('fz2bmout',b.map(function(x){return '🔖 '+x}).join('\n')||'لا إشارات.')};
+card('user','🖨️ طباعة ملخصي','اطبع رصيدك وإنجازاتك.',btn('اطبع',"window.print()")+outBox('fz2printout'));
+card('user','📱 تثبيت الموقع كتطبيق','أضفه لشاشتك الرئيسية.',btn('كيف؟',"FZ2.out('fz2pwaout','من متصفحك: القائمة ← إضافة إلى الشاشة الرئيسية 📱')")+outBox('fz2pwaout'));
+card('user','🎂 حاسبة عمر الحساب','كم عمر حسابك بالأيام؟',inp('fz2birth','تاريخ الإنشاء','date')+btn('احسب',"FZ2.age()")+outBox('fz2ageout'));
+F.age=function(){var v=val('fz2birth');if(!v){out('fz2ageout','اختر تاريخاً.');return}
+ out('fz2ageout','عمره '+Math.floor((Date.now()-new Date(v))/864e5)+' يوم 🎂')};
+card('user','🔢 محوّل أرقام عربية','١٢٣ ↔ 123',inp('fz2nums','اكتب أرقاماً')+btn('حوّل',"FZ2.nums()")+outBox('fz2numsout'));
+F.nums=function(){var t=val('fz2nums').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)});
+ out('fz2numsout',t)};
+card('user','✍️ عدّاد كلمات وحروف','لمنشوراتك.','<textarea id="fz2wc" rows="2"></textarea>'+btn('عدّ',"FZ2.wordcount()")+outBox('fz2wcout'));
+F.wordcount=function(){var t=val('fz2wc');out('fz2wcout','كلمات: '+(t?t.split(/\s+/).length:0)+' • حروف: '+t.length)};
+card('user','🕰️ ساعة حية','وقتك الحالي بالثواني.',btn('اعرض',"FZ2.clock()")+outBox('fz2clockout'));
+F.clock=function(){setInterval(function(){out('fz2clockout',new Date().toLocaleTimeString('ar'))},1000)};
+
+/* --- ألعاب --- */
+card('fun','🖱️ لعبة النقر السريع','10 ثوانٍ، كل نقرة عملة.',btn('ابدأ',"FZ2.clicker()")+btn('انقر!',"FZ2.clickHit()",1)+outBox('fz2clickout'));
+var clickN=0,clickOn=false;
+F.clicker=function(){clickN=0;clickOn=true;out('fz2clickout','انقر بسرعة! ⏱️');
+ setTimeout(function(){clickOn=false;earn(clickN,'لعبة النقر');out('fz2clickout','🎉 '+clickN+' نقرة = +'+clickN+'🪙');
+  if(clickN>=50)unlock('أصابع سريعة')},10000)};
+F.clickHit=function(){if(clickOn){clickN++;out('fz2clickout','نقرات: '+clickN)}};
+card('fun','🔢 خمّن الرقم','من 1 إلى 20، الفوز 30🪙.',inp('fz2guess','تخمينك','number')+btn('خمّن',"FZ2.guess()")+outBox('fz2guessout'));
+var secret=1+Math.floor(Math.random()*20);
+F.guess=function(){var g=num('fz2guess');
+ if(g===secret){earn(30,'تخمين صحيح');out('fz2guessout','🎉 صح! +30🪙');secret=1+Math.floor(Math.random()*20)}
+ else out('fz2guessout',g<secret?'أعلى ⬆️':'أقل ⬇️')};
+card('fun','✊ حجر ورقة مقص','الفوز 15🪙.',btn('حجر',"FZ2.rps(0)")+btn('ورقة',"FZ2.rps(1)",1)+btn('مقص',"FZ2.rps(2)",1)+outBox('fz2rpsout'));
+F.rps=function(p){var c=Math.floor(Math.random()*3),names=['حجر','ورقة','مقص'];
+ if(p===c)out('fz2rpsout','تعادل! الاثنين '+names[p]);
+ else if((p-c+3)%3===1){earn(15,'حجر ورقة مقص');out('fz2rpsout','🎉 فزت! '+names[p]+' ضد '+names[c]+' +15🪙')}
+ else out('fz2rpsout','خسرت، '+names[c]+' ضد '+names[p])};
+card('fun','⚡ اختبار سرعة رد الفعل','انتظر الأخضر ثم انقر.',btn('ابدأ',"FZ2.reaction()")+btn('انقر!',"FZ2.reactionHit()",1)+outBox('fz2reactout'));
+var reactT=0;
+F.reaction=function(){out('fz2reactout','استعد… 🔴');reactT=0;
+ setTimeout(function(){reactT=Date.now();out('fz2reactout','🟢 انقر الحين!')},1200+Math.random()*2500)};
+F.reactionHit=function(){if(!reactT){out('fz2reactout','بدري! 😅');return}
+ var ms=Date.now()-reactT;reactT=0;var prize=ms<250?30:ms<400?15:5;earn(prize,'رد فعل');
+ out('fz2reactout','⚡ '+ms+'ms = +'+prize+'🪙');if(ms<250)unlock('برق')};
+card('fun','🧠 اختبار سريع','سؤال واحد، إجابة صحيحة 20🪙.',btn('سؤال جديد',"FZ2.quiz()")+inp('fz2quizans','إجابتك')+btn('جاوب',"FZ2.quizAns()")+outBox('fz2quizout'));
+var quizA='';
+F.quiz=function(){var qs=[['كم عدد قنوات الصوت في باقة البداية عادة؟ (رقم)','3'],['ما لون شعار فزعة؟','أخضر'],['كم يوم في الأسبوع؟','7'],['ما عملة المتجر؟','عملات فزعة']];
+ var q=qs[Math.floor(Math.random()*qs.length)];quizA=q[1];out('fz2quizout','❓ '+q[0])};
+F.quizAns=function(){if(val('fz2quizans')===quizA){earn(20,'اختبار');out('fz2quizout','🎉 صح! +20🪙');quizA=''}
+ else out('fz2quizout','غلط، جرّب مرة ثانية.')};
+card('fun','⌨️ اختبار كتابة','اكتب الجملة بسرعة.',btn('ابدأ',"FZ2.typing()")+inp('fz2typein','اكتب هنا')+btn('تحقق',"FZ2.typingCheck()")+outBox('fz2typeout'));
+var typeT=0;
+F.typing=function(){typeT=Date.now();out('fz2typeout','اكتب: متجر فزعة الأفضل')};
+F.typingCheck=function(){if(val('fz2typein')==='متجر فزعة الأفضل'){var s=((Date.now()-typeT)/1000).toFixed(1);
+ earn(20,'كتابة سريعة');out('fz2typeout','🎉 '+s+' ثانية +20🪙')}else out('fz2typeout','مو مطابقة، راجع الجملة.')};
+card('fun','🎲 نرد الحظ','6 = جائزة.',btn('ارمِ',"FZ2.dice()")+outBox('fz2diceout'));
+F.dice=function(){var n=1+Math.floor(Math.random()*6);
+ if(n===6){earn(25,'نرد');out('fz2diceout','🎲 6! +25🪙')}else out('fz2diceout','🎲 طلع '+n)};
+card('fun','🪙 ملك أو كتابة','خمّن وجه العملة.',btn('ملك',"FZ2.flip(0)")+btn('كتابة',"FZ2.flip(1)",1)+outBox('fz2flipout'));
+F.flip=function(p){var c=Math.floor(Math.random()*2);
+ if(p===c){earn(10,'ملك أو كتابة');out('fz2flipout','🎉 صح! +10🪙')}else out('fz2flipout','غلط 😅')};
+card('fun','🔮 حظك اليوم','رسالة يومية.',btn('اكشف',"FZ2.fortune()")+outBox('fz2fortout'));
+F.fortune=function(){var f=['يومك ذهبي 🪙','فرصة قريبة ⚡','سيرفرك بيكبر 🚀','حظك في العجلة 🎡','يوم إنجازات 🏆'];
+ out('fz2fortout',f[new Date().getDate()%f.length])};
+card('fun','🎯 تحدي اليوم','تحدي يتجدد يومياً.',btn('اعرض التحدي',"FZ2.challenge()")+btn('أنجزته +30',"FZ2.challengeDone()",1)+outBox('fz2chalout'));
+F.challenge=function(){var c=['ادعُ صديقاً للسيرفر','انشر إعلاناً','رتّب قناة واحدة','العب لعبة النقر','قيّم خدمة'];
+ out('fz2chalout','🎯 '+c[new Date().getDate()%c.length])};
+F.challengeDone=function(){var today=new Date().toDateString();
+ if(S.get('chal','')===today){out('fz2chalout','أنجزته اليوم ✅');return}
+ S.set('chal',today);earn(30,'تحدي اليوم');out('fz2chalout','🎉 +30🪙')};
+card('fun','🧩 ذاكرة الألوان','احفظ التسلسل وكرره.',btn('ابدأ',"FZ2.memory()")+inp('fz2memin','اكتب التسلسل')+btn('تحقق',"FZ2.memoryCheck()")+outBox('fz2memout'));
+var memSeq='';
+F.memory=function(){var cols=['أحمر','أخضر','أزرق','ذهبي'];memSeq='';
+ for(var i=0;i<4;i++)memSeq+=(i?' ':'')+cols[Math.floor(Math.random()*4)];
+ out('fz2memout','احفظ: '+memSeq);setTimeout(function(){out('fz2memout','الحين اكتبه من ذاكرتك 🧠')},3500)};
+F.memoryCheck=function(){if(val('fz2memin')===memSeq&&memSeq){earn(35,'ذاكرة');out('fz2memout','🎉 ذاكرة حديدية +35🪙');memSeq=''}
+ else out('fz2memout','مو صح، جرّب من جديد.')};
+card('fun','🎰 سلوت فزعة','ثلاثة متشابهة = جائزة كبرى (5🪙).',btn('العب',"FZ2.slot()")+outBox('fz2slotout'));
+F.slot=function(){if(!spend(5,'سلوت'))return;var em=['🪙','💎','👑','⭐','🔥'],r=[];
+ for(var i=0;i<3;i++)r.push(em[Math.floor(Math.random()*em.length)]);
+ if(r[0]===r[1]&&r[1]===r[2]){earn(200,'سلوت');out('fz2slotout',r.join(' ')+' 🎉 +200🪙')}
+ else if(r[0]===r[1]||r[1]===r[2]){earn(15,'سلوت');out('fz2slotout',r.join(' ')+' +15🪙')}
+ else out('fz2slotout',r.join(' ')+' حظ أوفر')};
+card('fun','🏁 سباق نقرات ضد الوقت','30 نقرة بأسرع وقت.',btn('ابدأ',"FZ2.race()")+btn('انقر',"FZ2.raceHit()",1)+outBox('fz2raceout'));
+var raceN=0,raceT=0;
+F.race=function(){raceN=0;raceT=Date.now();out('fz2raceout','انقر 30 مرة!')};
+F.raceHit=function(){if(!raceT)return;raceN++;out('fz2raceout','نقرات: '+raceN+'/30');
+ if(raceN>=30){var s=((Date.now()-raceT)/1000).toFixed(1);raceT=0;earn(30,'سباق نقرات');
+  out('fz2raceout','🏁 '+s+' ثانية +30🪙')}};
+card('fun','🎨 خمّن اللون','أي لون هذا؟',btn('لون جديد',"FZ2.colorguess()")+inp('fz2colorin','اسم اللون')+btn('خمّن',"FZ2.colorAns()")+outBox('fz2colorout'));
+var colorA='';
+F.colorguess=function(){var cols=[['أخضر','#22c55e'],['ذهبي','#f5c451'],['أزرق','#38bdf8'],['وردي','#fb7185']];
+ var c=cols[Math.floor(Math.random()*cols.length)];colorA=c[0];
+ $('fz2colorout').innerHTML='<div style="height:50px;border-radius:10px;background:'+c[1]+'"></div>وش اسم اللون؟'};
+F.colorAns=function(){if(val('fz2colorin')===colorA){earn(15,'تخمين لون');out('fz2colorout','🎉 صح +15🪙')}
+ else out('fz2colorout','غلط.')};
+card('fun','🔤 لعبة الحروف','كلمة تبدأ بحرف معين.',btn('حرف جديد',"FZ2.letter()")+inp('fz2letterin','كلمتك')+btn('تحقق',"FZ2.letterAns()")+outBox('fz2letterout'));
+var letterA='';
+F.letter=function(){var L='ابتثجحخدذرزسشصضطظعغفقكلمنهوي';letterA=L[Math.floor(Math.random()*L.length)];
+ out('fz2letterout','اكتب كلمة تبدأ بحرف: '+letterA)};
+F.letterAns=function(){var w=val('fz2letterin');
+ if(w&&w[0]===letterA){earn(10,'لعبة حروف');out('fz2letterout','🎉 +10🪙')}else out('fz2letterout','ما تبدأ بالحرف المطلوب.')};
+
+/* --- إنجازات --- */
+card('ach','🏅 إنجازاتي','شارات فتحتها.',outBox('fz2achlist'));
+card('ach','📊 إحصائياتي','ملخص نشاطك.',btn('اعرض',"FZ2.stats()")+outBox('fz2statsout'));
+F.stats=function(){out('fz2statsout','العملات: '+coins+'🪙\nXP: '+xp+'\nالمستوى: '+tier()+'\nإنجازات: '+Object.keys(ach).length+'\nسلسلة أيام: '+S.get('streak',0))};
+card('ach','🎖️ شارة قابلة للنسخ','شارك مستواك.',btn('ولّد',"FZ2.badge()")+outBox('fz2badgeout'));
+F.badge=function(){out('fz2badgeout',copy('🏅 عضو متجر فزعة — '+tier()+' — '+coins+'🪙'))};
+card('ach','📜 شهادة تقدير','شهادة باسمك.',inp('fz2certname','اسمك')+btn('ولّد',"FZ2.cert()")+outBox('fz2certout'));
+F.cert=function(){out('fz2certout','🏆 شهادة تقدير\nتُمنح لـ '+(val('fz2certname')||'عضو فزعة')+'\nلتميزه في مجتمع فزعة — مستوى '+tier())};
+card('ach','🗓️ سجل سلسلة الأيام','استمراريتك.',btn('اعرض',"FZ2.out('fz2streakout','سلسلتك: '+FZ2.S.get('streak',0)+' يوم 🔥')")+outBox('fz2streakout'));
+card('ach','🎯 أهداف قادمة','وش باقي عليك؟',btn('اعرض',"FZ2.nextgoals()")+outBox('fz2nextout'));
+F.nextgoals=function(){var goals=[500,1000,2000,5000].filter(function(g){return coins<g});
+ out('fz2nextout',goals.length?'هدفك الجاي: '+goals[0]+'🪙 (باقي '+(goals[0]-coins)+')':'وصلت أعلى مستوى 👑')};
+
+/* بناء البطاقات وعدّ الميزات */
+var groups={coins:'fz2g-coins',store:'fz2g-store',discord:'fz2g-discord',user:'fz2g-user',fun:'fz2g-fun',ach:'fz2g-ach'};
+cards.forEach(function(c){var d=document.createElement('div');d.className='fz2card';
+ d.innerHTML='<h3>'+c.t+'</h3><p>'+c.d+'</p>'+c.b;$(groups[c.g]).appendChild(d)});
+var existing=34; /* ميزات النسخة السابقة */
+$('fz2featcount').textContent='إجمالي ميزات الموقع: '+(existing+cards.length+8)+' ميزة ('+cards.length+' جديدة في هذه التوسعة + عملات فزعة)';
+if(S.get('notes',''))$('fz2notes').value=S.get('notes','');
+render();
+})();
+</script>
+
 </body>
 </html>
 <!-- redeploy -->
