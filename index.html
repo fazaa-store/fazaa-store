@@ -550,10 +550,10 @@ function pageHome(){
   <div class="card"><div class="icon">🤝</div><h3>دعم وضمان</h3><p>معك بعد التسليم، وضمان إصلاح للإعدادات المسلّمة.</p></div>
   <div class="card"><div class="icon">✅</div><h3>تأكيد قبل الدفع</h3><p>السعر النهائي يُؤكَّد معك قبل أي دفع، بدون مفاجآت.</p></div>
  </div></div>
- <div class="section"><h2>💬 آراء العملاء</h2><div class="grid">
-  <div class="card"><p class="stars">★★★★★</p><p>ترتيب القنوات والرتب صار واضحاً، والتسليم أسرع مما توقعت.</p><p><b>عميل سيرفر مجتمع</b></p></div>
-  <div class="card"><p class="stars">★★★★★</p><p>الهوية متناسقة والتذاكر اشتغلت من أول يوم.</p><p><b>صاحب متجر رقمي</b></p></div>
-  <div class="card"><p class="stars">★★★★☆</p><p>دعم متعاون وتعديلات سريعة بعد التسليم.</p><p><b>مدير مجتمع</b></p></div>
+ <div class="section"><h2>🛡️ وعدنا لك</h2><div class="grid">
+  <div class="card"><div class="icon">✅</div><h3>تأكيد قبل التنفيذ</h3><p>السعر النهائي والمدة يُؤكَّدان معك قبل أي دفع، بدون مفاجآت.</p></div>
+  <div class="card"><div class="icon">🔒</div><h3>دفع موثّق</h3><p>تحويل بنكي رسمي، ولا يبدأ التنفيذ إلا بعد تأكيد استلام الإيصال.</p></div>
+  <div class="card"><div class="icon">🤝</div><h3>دعم بعد التسليم</h3><p>ضمان إصلاح للإعدادات المسلّمة ومتابعة معك في Discord.</p></div>
  </div></div></div>`;
 }
 let storeCat='all',storeQ='',storeSort='pop';
@@ -580,7 +580,7 @@ function pageStore(cat){
  <tr><td>قنوات ورتب وصلاحيات</td><td>➖</td><td>✅</td><td>✅</td><td>اختياري</td></tr>
  <tr><td>بوتات وتذاكر</td><td>➖</td><td>✅</td><td>✅</td><td>اختياري</td></tr>
  <tr><td>أولوية تنفيذ ودعم ممتد</td><td>➖</td><td>➖</td><td>✅</td><td>اختياري</td></tr>
- <tr><td>السعر</td><td colspan="4">عند الطلب — يُؤكَّد قبل الدفع</td></tr>
+ <tr><td>السعر</td><td>15 ر.س مدى الحياة</td><td>60 ر.س مدى الحياة</td><td>75 ر.س مدى الحياة</td><td>على حسب الطلب</td></tr>
  </table></div></details></div></div>`;
 }
 function setCat(c){location.hash=c==='all'?'#/store':'#/store/'+c}
@@ -605,7 +605,7 @@ function pageProduct(id){
   <ul class="tick">${p.includes.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
   <p class="sub">⏱️ <b>${t('delivery')}:</b> ${esc(p.time)}</p>
   <p class="sub">🛡️ دعم بعد التسليم وضمان إصلاح للإعدادات المسلّمة.</p>
-  ${p.id==='custom'?customCalc():''}
+  ${p.id==='custom-bot'?customCalc():''}
   <div class="btnrow" style="justify-content:flex-start">
    <button class="btn gold" onclick="orderNow('${p.id}')">${t('orderNow')}</button>
    <button class="btn ghost" onclick="addToCart('${p.id}')">${t('addCart')}</button>
@@ -696,7 +696,7 @@ function pageCheckout(){
  <form class="card" id="orderForm">
   <label>اسمك في Discord</label><input id="ordName" required placeholder="مثال: username" value="${user?esc(user.name):''}">
   <label>كوبون خصم (اختياري)</label>
-  <div class="row"><input id="coupon" placeholder="FAZAA10">
+  <div class="row"><input id="coupon" placeholder="اكتب الكوبون إن عندك">
   <button type="button" class="btn ghost" style="margin:0" onclick="applyCoupon()">تطبيق</button></div>
   <p class="sub" id="couponMsg"></p>
   <label>تفاصيل طلبك</label>
@@ -918,12 +918,13 @@ function route(){
  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===nav));
  window.scrollTo(0,0);saveCart();
  if(parts[0]==='store')renderGrid();
- if(parts[0]==='product'&&parts[1]==='custom')calcCustom();
  if(parts[0]==='howto')startHow();
  if(parts[0]==='support'){
-  $('warrantyForm').addEventListener('submit',e=>{e.preventDefault();
-   $('warMsg').textContent='✅ استلمنا مطالبة الضمان لطلب '+$('warOrder').value+' وسنراجعها معك في Discord.';
-   e.target.reset()});
+  $('warrantyForm').addEventListener('submit',async e=>{e.preventDefault();
+   if(!apiToken()){toast('سجّل دخولك أولاً');openAuth();return}
+   const r=await api('/api/warranty',{method:'POST',body:{orderId:$('warOrder').value,text:$('warText').value}});
+   $('warMsg').textContent=r&&r.ok?'✅ وصلت مطالبة الضمان للإدارة، وسنراجعها معك في Discord.':((r&&r.error)||'تعذر إرسال المطالبة، جرّب مرة ثانية');
+   if(r&&r.ok)e.target.reset()});
   initFx()}
  if(parts[0]==='checkout'&&$('orderForm'))$('orderForm').addEventListener('submit',submitOrder);
 }
