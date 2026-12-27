@@ -397,7 +397,7 @@ const HOWTO=[
 {icon:'🛍️',title:'اختر باقتك',sub:'من صفحة المتجر',lines:['تصفّح الأقسام: هويات، سيرفر، بوتات','افتح صفحة المنتج وشوف وش يشمل','اضغط «أضف للسلة» أو «اطلب الآن»'],btn:'أضف للسلة'},
 {icon:'🧮',title:'قارن واحسب',sub:'قبل ما تقرر',lines:['قارن الباقات من جدول المقارنة في المتجر','الباقة المخصصة فيها حاسبة احتياج','جرّب مرشد اختيار الباقة في صفحة الدعم'],btn:'احسب احتياجك'},
 {icon:'📝',title:'عبِّ طلبك',sub:'في صفحة إتمام الطلب',lines:['اكتب اسمك في Discord','اشرح احتياجك باختصار','عندك كوبون؟ طبّقه قبل الإرسال'],btn:'إرسال الطلب'},
-{icon:'✅',title:'أكّد واستلم رقمك',sub:'بدون مفاجآت',lines:['السعر يُؤكَّد معك قبل أي دفع','تفاصيل الدفع توصلك بعد التأكيد','يطلع لك رقم طلب للتتبع'],btn:'تم التأكيد'},
+{icon:'✅',title:'أكّد واستلم رقمك',sub:'بدون مفاجآت',lines:['أكّد السعر النهائي معنا','حوّل بالكيو آر أو الآيبان وأرسل الإيصال','بعد تأكيد الدفع يبدأ التنفيذ وتستلم طلبك'],btn:'تم التأكيد'},
 {icon:'📦',title:'تتبّع واطمئن',sub:'معك لين التسليم وبعده',lines:['تتبّع طلبك برقمه من صفحة التتبع','دعم وضمان بعد التسليم'],btn:'تتبّع الطلب'}];
 let howI=0,howPlaying=true,howT=0,howTimer=null;
 function pageHowto(){
@@ -431,13 +431,26 @@ function startHow(){stopHow();howI=0;howPlaying=true;howRender();
  howTimer=setInterval(()=>{if(!howPlaying||!$('pStage'))return;howT++;howT>=50?howGo(howI+1):howBar()},100)}
 function stopHow(){if(howTimer)clearInterval(howTimer);howTimer=null}
 
+
+const IBAN='SA53 1000 0035 1000 0082 0208';
+const PAY_QR='data:image/png;base64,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';
+function paymentHtml(){return `<div style="text-align:center;margin-top:18px;border-top:1px solid var(--line);padding-top:18px">
+ <h3>🏦 الدفع بتحويل بنكي — البنك الأهلي SNB</h3>
+ <img src="${PAY_QR}" alt="رمز QR للتحويل البنكي" style="width:min(260px,80vw);border-radius:16px;background:#fff;padding:8px">
+ <p class="sub">امسح الكيو آر من تطبيق بنكك، أو حوّل على الآيبان:</p>
+ <p dir="ltr" style="font-weight:950;font-size:18px;letter-spacing:1px">${IBAN}</p>
+ <button type="button" class="btn ghost small" onclick="copyIban()">📋 نسخ الآيبان</button>
+ <p class="note" style="margin-top:16px;text-align:start">خطوات الاستلام: ١) أكّد السعر النهائي معنا في Discord. ٢) حوّل المبلغ بالكيو آر أو الآيبان. ٣) أرسل صورة الإيصال مع رقم طلبك. ٤) بعد تأكيدنا استلام الدفع نبدأ التنفيذ وتستلم طلبك — لا يُسلَّم أي طلب قبل تأكيد الدفع.</p>
+</div>`}
+function copyIban(){if(navigator.clipboard){navigator.clipboard.writeText(IBAN.replace(/ /g,''));toast('نُسخ الآيبان ✅')}}
+
 /* ===== إتمام الطلب ===== */
 function pageCheckout(){
  if(!cart.length)return `<div class="page"><h2>⚡ إتمام الطلب</h2>
   <p class="note">سلتك فارغة. اختر منتجاً من المتجر أولاً.</p>
   <div class="btnrow" style="justify-content:flex-start"><a class="btn gold" href="#/store">${t('shopNow')}</a></div></div>`;
  return `<div class="page"><h2>⚡ إتمام الطلب</h2>
- <p class="sub">عبِّ بياناتك وسيتولد رقم طلب للتتبع. السعر وتفاصيل الدفع تُؤكَّد معك في Discord قبل أي دفع.</p>
+ <p class="sub">عبِّ بياناتك وادفع بالتحويل البنكي تحت، وسيتولد رقم طلب للتتبع. تأكيد الدفع أولاً، وبعده يبدأ التنفيذ وتستلم طلبك.</p>
  <div class="grid">
  <form class="card" id="orderForm">
   <label>اسمك في Discord</label><input id="ordName" required placeholder="مثال: username">
@@ -447,14 +460,16 @@ function pageCheckout(){
   <p class="sub" id="couponMsg"></p>
   <label>تفاصيل طلبك</label>
   <textarea id="ordNotes" rows="4" placeholder="اشرح احتياجك: نوع السيرفر، الألوان، عدد القنوات…">${esc(customNote)}</textarea>
-  <button class="btn" type="submit" style="width:100%">إرسال الطلب</button>
+  ${paymentHtml()}
+  <label class="check"><input type="checkbox" id="paidConfirm" required> أؤكد أني حوّلت المبلغ، وسأرسل صورة الإيصال مع رقم الطلب لتأكيد الدفع قبل الاستلام</label>
+  <button class="btn" type="submit" style="width:100%">تأكيد الدفع وإرسال الطلب</button>
   <div id="lastOrder"></div>
  </form>
  <div class="card"><h3>ملخص طلبك</h3>
   ${cart.map((id,i)=>{const p=prod(id);return `<div class="lineitem"><span>${p.icon} ${esc(pName(p))}</span>
    <button type="button" class="iconbtn" onclick="removeCart(${i})">${t('remove')}</button></div>`}).join('')}
   <p class="price">الأسعار حسب الباقة ومدة الاشتراك — يُؤكَّد قبل الدفع</p>
-  <p class="sub">بعد الإرسال: نراجع طلبك، نأكّد السعر والمدة، ثم نبدأ التنفيذ ونتابع معك حتى التسليم.</p>
+  <p class="sub">بعد الإرسال: نتحقق من إيصال التحويل ونؤكد استلام الدفع، ثم نبدأ التنفيذ ونتابع معك حتى التسليم.</p>
   <button class="btn ghost small" onclick="shareSite()">🔗 مشاركة الموقع</button>
  </div></div></div>`;
 }
@@ -473,7 +488,8 @@ function submitOrder(e){
  $('app').innerHTML=`<div class="page"><div class="card" style="text-align:center;padding:44px 24px">
   <div style="font-size:64px">✅</div><h2>تم استلام طلبك!</h2>
   <p class="sub">رقم طلبك: <b style="color:var(--gold);font-size:24px">${id}</b></p>
-  <p class="sub">سنؤكد معك السعر والمدة وتفاصيل الدفع في Discord قبل أي دفع.</p>
+  <p class="sub">أرسل صورة إيصال التحويل مع رقم طلبك في Discord. بعد تأكيدنا استلام الدفع نبدأ التنفيذ وتستلم طلبك.</p>
+  ${paymentHtml()}
   <div class="btnrow"><a class="btn gold" href="#/track">📦 تتبع طلبك</a>
   <a class="btn ghost" href="#/store">رجوع للمتجر</a></div></div></div>`;
  window.scrollTo(0,0);
@@ -486,7 +502,7 @@ function shareSite(){
 
 /* ===== التتبع ===== */
 function statusHtml(st){
- const steps=['استلام','مراجعة وتأكيد سعر','تنفيذ','تسليم ودعم'];
+ const steps=['استلام','تأكيد الدفع','تنفيذ','تسليم ودعم'];
  return `<div class="timeline">${steps.map((s,i)=>`<div class="tstep ${i<st?'on':''}"><i></i>${s}</div>`).join('')}</div>`;
 }
 function orderCard(o){return `<div class="card"><h3>📦 ${esc(o.id)}</h3>
@@ -544,7 +560,7 @@ function pageSupport(){
  <div class="section"><h2>الأسئلة الشائعة</h2>
  <details><summary>كم تستغرق مدة التنفيذ؟</summary><p>تعتمد على حجم الباقة، ونأكّد لك المدة قبل البدء.</p></details>
  <details><summary>هل تطوّرون سيرفراً موجوداً؟</summary><p>نعم، نرتّبه ونضيف الناقص بدون خسارة أعضائك أو محتواك.</p></details>
- <details><summary>كيف أدفع؟</summary><p>تفاصيل الدفع تُرسل لك بعد تأكيد الطلب، والسعر يُؤكَّد قبل أي دفع.</p></details>
+ <details><summary>كيف أدفع؟</summary><p>الدفع بتحويل بنكي للبنك الأهلي SNB بالكيو آر أو الآيبان SA53 1000 0035 1000 0082 0208 في صفحة إتمام الطلب. أرسل الإيصال مع رقم طلبك، وبعد تأكيد استلام الدفع يبدأ التنفيذ وتستلم طلبك.</p></details>
  <details><summary>فيه ضمان ودعم؟</summary><p>نعم، دعم وضمان إصلاح للإعدادات المسلّمة خلال الفترة المتفق عليها، وتقدر ترفع مطالبة من الأعلى.</p></details>
  <details><summary>كيف أتتبع طلبي؟</summary><p>برقم الطلب اللي يطلع لك بعد الإرسال، من صفحة <a href="#/track" style="color:var(--green)">تتبع الطلب</a>.</p></details>
  </div></div>`;
