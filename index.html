@@ -666,7 +666,7 @@ function submitOrder(e){
  orders.unshift({id,name:$('ordName').value,items:cart.map(it=>{const p=prod(it.id);return p.onRequest?p.name+' (على حسب الطلب)':p.name+' ('+durLabel(it.dur)+' — '+durPrice(p,it.dur)+' ر.س)'}),total:cartTotal(),
   notes:$('ordNotes').value,coupon:couponApplied?'FAZAA10':'',status:1,customer:user?{method:user.method,id:user.id,name:user.name}:null,
   date:new Date().toLocaleDateString('ar-SA')});
- store.set('orders',orders);try{if(API_BASE&&apiToken())api('/api/orders',{method:'POST',body:{items:orders[0].items,total:orders[0].total,notes:orders[0].notes}})}catch(e){}logActivity('order','أنشأ طلب '+id+' بمجموع '+cartTotal()+' ر.س');cart=[];customNote='';couponApplied=false;saveCart();
+ store.set('orders',orders);try{if(API_BASE&&apiToken())api('/api/orders',{method:'POST',body:{id,items:orders[0].items,total:orders[0].total,notes:orders[0].notes,customerName:orders[0].name}})}catch(e){}logActivity('order','أنشأ طلب '+id+' بمجموع '+cartTotal()+' ر.س');cart=[];customNote='';couponApplied=false;saveCart();
  $('app').innerHTML=`<div class="page"><div class="card" style="text-align:center;padding:44px 24px">
   <div style="font-size:64px">✅</div><h2>تم استلام طلبك!</h2>
   <p class="sub">رقم طلبك: <b style="color:var(--gold);font-size:24px">${id}</b></p>
