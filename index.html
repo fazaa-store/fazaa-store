@@ -5,6 +5,9 @@
 <title>متجر فزعة | هويات وتجهيز سيرفرات Discord</title>
 <meta name="description" content="متجر فزعة: هويات بصرية، تجهيز سيرفرات Discord، بوتات وتذاكر، مع دعم وضمان. الأسعار واضحة حسب مدة الاشتراك ويُؤكَّد قبل الدفع.">
 <meta name="theme-color" content="#0b0f14">
+<link rel="canonical" href="https://fazaa-store.github.io/">
+<meta property="og:title" content="متجر فزعة"><meta property="og:description" content="هويات وتجهيز سيرفرات Discord وبوتات، بدعم وضمان."><meta property="og:type" content="website"><meta property="og:url" content="https://fazaa-store.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <style>
@@ -131,6 +134,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);t
 .adminbar{display:none;padding:14px 20px 4px;position:relative;z-index:25}
 .adminbar a{display:block;text-align:center;background:var(--gold);color:#2a1c00;font-weight:950;font-size:17px;padding:14px 18px;border-radius:14px;border:2px solid #ffe29a;box-shadow:0 8px 24px #f5c45155}
 .adminbar a:active{transform:scale(.99)}
+.authbox{max-height:92dvh;overflow:auto}
+.btn:disabled{opacity:.55;cursor:wait}
+@media(max-width:560px){.wrap{padding:0 14px}.nav{gap:8px}.logo{font-size:20px}.tools{gap:5px}.iconbtn{padding:8px 9px}select.lang{max-width:86px;padding:8px 4px;font-size:13px}.hero{padding-top:34px}.page{padding:30px 0 70px}.toast{bottom:86px}.authbox{padding:22px 18px}h2{font-size:25px}}
 </style>
 </head>
 <body>
@@ -177,9 +183,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);t
 <button class="authbtn" onclick="authMethod('phone')">📱 الدخول برقم الجوال</button>
 </div>
 <div class="authpanel" id="authPanel">
-<label id="authLabel">المعرف</label><input id="authId" autocomplete="off">
-<button class="btn" style="width:100%" onclick="authSave()">دخول ✅</button>
+<label id="authLabel">المعرف</label><input id="authId" autocomplete="username" enterkeyhint="next">
+<label for="authPin">رقمك السري</label><input id="authPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="٤ أرقام أو أكثر — أول مرة ينشئ حسابك" enterkeyhint="go" onkeydown="if(event.key==='Enter')authSave()">
+<button class="btn" id="authBtn" style="width:100%" onclick="authSave()">دخول ✅</button>
 <p class="sub" id="authNote" style="font-size:13px"></p>
+<div id="emailCodeBox" style="display:none"><label for="emailCode">رمز التأكيد اللي وصلك</label>
+<input id="emailCode" inputmode="numeric" autocomplete="one-time-code" placeholder="٦ أرقام">
+<button class="btn gold" style="width:100%" onclick="verifyEmailCode()">تأكيد الرمز ✅</button></div>
 </div>
 <div id="authLogged" style="display:none;text-align:center">
 <p class="sub" id="authWho"></p>
@@ -366,12 +376,12 @@ function productCard(p){return `<article class="card">
    في Discord Developer Portal وGoogle Cloud وإضافة رابط الموقع كـRedirect.
    بدونها يعمل الدخول التعريفي (معرف يكتبه العميل) ولا يُعد تحققاً رسمياً.
    رقم الجوال بدون مزود SMS لا يرسل رمز تحقق. */
-const DISCORD_CLIENT_ID='',GOOGLE_CLIENT_ID='';
+const DISCORD_CLIENT_ID='1586770103716806668',GOOGLE_CLIENT_ID='';
 /* ===== الخادم الحقيقي: عبّئ API_BASE بعد نشر fazaa-store-backend ===== */
 const API_BASE='https://fazaa-store-api.fazaa-store.workers.dev';
 const apiToken=()=>store.get('api_token','');
-async function api(path,opts={}){if(!API_BASE)return null;try{const r=await fetch(API_BASE+path,{method:opts.method||'GET',headers:{'content-type':'application/json',authorization:'Bearer '+apiToken()},body:opts.body?JSON.stringify(opts.body):undefined});return await r.json()}catch(e){return null}}
-async function apiSyncCart(){if(API_BASE&&apiToken())await api('/api/cart',{method:'POST',body:{items:cart}})}
+async function api(path,opts={}){if(!API_BASE)return null;try{const r=await fetch(API_BASE+path,{method:opts.method||'GET',headers:{'content-type':'application/json',authorization:'Bearer '+apiToken()},body:opts.body?JSON.stringify(opts.body):undefined});const d=await r.json().catch(()=>({}));d._status=r.status;return d}catch(e){return null}}
+let cartSyncT=null;function apiSyncCart(){if(!API_BASE||!apiToken())return;clearTimeout(cartSyncT);cartSyncT=setTimeout(()=>api('/api/cart',{method:'POST',body:{items:cart}}),400)}
 async function apiAdminOverview(){return API_BASE?await api('/api/admin/overview'):null}
 async function testDiscordNotification(btn){
  if(!apiToken()){toast('سجّل دخولك برقمك السري أولاً عشان توصل جلسة المالك للخادم');return}
@@ -400,19 +410,15 @@ let user=null,authSel='discord';user=loadUser();
 /* ===== النشاط والرتب الإدارية (هذا الجهاز) ===== */
 let activity=store.get('activity',[]),admins=store.get('admins',[]);if(!Array.isArray(activity))activity=[];if(!Array.isArray(admins))admins=[];
 const userKey=u=>u?(u.method+':'+String(u.id).toLowerCase()):'guest';
-const isAdmin=()=>!!user&&admins.some(a=>a.key===userKey(user));
+const isAdmin=()=>!!user&&['owner','admin'].includes(user.role);const isOwner=()=>!!user&&user.role==='owner';
 function logActivity(type,detail){try{if(!Array.isArray(activity))activity=[];activity.unshift({type,detail:detail||'',who:user?user.name:'زائر',method:user?user.method:'—',at:new Date().toISOString()});activity=activity.slice(0,300);store.set('activity',activity)}catch(e){}}
-function claimAdmin(){if(!user){toast('سجّل دخولك أولاً');return}if(admins.length){toast('الإدارة مفعّلة already');return}
- admins=[{key:userKey(user),name:user.name,method:user.method,role:'مالك',at:new Date().toISOString()}];store.set('admins',admins);
- logActivity('role','فعّل نفسه مالكاً للإدارة');toast('صرت مالك الإدارة 👑');route()}
-function grantAdmin(){if(!isAdmin()){toast('ما عندك صلاحية');return}
+async function grantAdmin(){if(!isOwner()){toast('إعطاء الرتب للمالك فقط');return}
  const method=$('grantMethod').value,id=$('grantId').value.trim();if(id.length<3){toast('اكتب معرف الشخص');return}
- const key=method+':'+id.toLowerCase();if(admins.some(a=>a.key===key)){toast('عنده رتبة إدارية already');return}
- admins.push({key,name:id,method,role:'إداري',at:new Date().toISOString()});store.set('admins',admins);
- logActivity('role','أعطى رتبة إدارية إلى '+id+' ('+method+')');toast('أُعطيت الرتبة الإدارية ✅');route()}
-function revokeAdmin(key){if(!isAdmin())return;const a=admins.find(x=>x.key===key);if(!a||a.role==='مالك')return;
- admins=admins.filter(x=>x.key!==key);store.set('admins',admins);
- logActivity('role','سحب الرتبة الإدارية من '+a.name);toast('سُحبت الرتبة');route()}
+ const r=await api('/api/admin/role',{method:'POST',body:{method,identifier:id,role:'admin'}});
+ if(r&&r.ok){toast('أُعطيت الرتبة الإدارية ✅');loadAdminData()}else toast((r&&r.error)||'تعذر إعطاء الرتبة — تأكد أن الشخص سجّل دخوله أولاً')}
+async function revokeAdmin(method,id){if(!isOwner())return;
+ const r=await api('/api/admin/role',{method:'POST',body:{method,identifier:id,role:'customer'}});
+ if(r&&r.ok){toast('سُحبت الرتبة');loadAdminData()}else toast((r&&r.error)||'تعذر سحب الرتبة')}
 function clearActivity(){if(!isAdmin())return;activity=[];store.set('activity',activity);route()}
 function authLabelText(m){return m==='discord'?'اسمك في Discord':m==='google'?'بريدك في Google':'رقم جوالك'}
 function renderAccount(){if(!user)loadUser();
@@ -433,62 +439,97 @@ function openAuth(){loadUser();renderAccount();$('authGate').classList.add('open
 function closeAuth(){$('authGate').classList.remove('open')}
 function authMethod(m){authSel=m;
  if(m==='discord'&&DISCORD_CLIENT_ID){const r=encodeURIComponent(location.origin+location.pathname);
-  location.href='https://discord.com/oauth2/authorize?client_id='+DISCORD_CLIENT_ID+'&response_type=token&scope=identify&redirect_uri='+r;return}
+  location.href='https://discord.com/oauth2/authorize?client_id='+DISCORD_CLIENT_ID+'&response_type=token&scope='+encodeURIComponent('identify guilds')+'&redirect_uri='+r;return}
  if(m==='google'&&GOOGLE_CLIENT_ID){toast('ربط Google يحتاج إعداد Google Cloud');}
  $('authPanel').classList.add('open');$('authLabel').textContent=authLabelText(m);
  $('authId').placeholder=m==='discord'?'مثال: username':m==='google'?'name@gmail.com':'05xxxxxxxx';
  $('authId').inputMode=m==='phone'?'tel':m==='google'?'email':'text';
  $('authNote').textContent=m==='phone'?'بنحفظ رقمك لربط طلباتك. رمز التحقق SMS يحتاج مزود رسائل.':'اكتب معرفك عشان نربط سلتك وطلباتك بك.';
  $('authId').focus()}
-function authSave(){const v=$('authId').value.trim();
+async function authSave(){const v=$('authId').value.trim(),pin=$('authPin').value;
  if(authSel==='phone'&&!/^\+?[0-9]{9,15}$/.test(v.replace(/[\s-]/g,''))){toast('اكتب رقم جوال صحيح');return}
  if(authSel==='google'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){toast('اكتب بريد Google صحيح');return}
  if(v.length<3){toast('اكتب معرفك أولاً');return}
- const pin=prompt('رقم سري لحسابك (٤ أرقام أو أكثر) — أول مرة ينشئ حسابك، وبعدها نفس الرقم للدخول من أي جهاز');if(!pin||pin.length<4){toast('الرقم السري قصير');return}
- (async()=>{let r=await api('/api/login',{method:'POST',body:{method:authSel,identifier:v,name:v,pin}});if(!r||!r.token)r=await api('/api/register',{method:'POST',body:{method:authSel,identifier:v,name:v,pin}});
- if(r&&r.token){store.set('api_token',r.token);saveUser({method:authSel,id:v,name:(r.user&&r.user.name)||v,role:r.user&&r.user.role,at:new Date().toISOString()});if(Array.isArray(r.cart)&&r.cart.length){cart=r.cart;saveCart()}logActivity('login','دخل الموقع');renderAccount();closeAuth();toast('أهلاً بك 👋 '+v);route()}
- else toast((r&&r.error)||'تعذر الاتصال بالخادم')})()}
-function authLogout(){logActivity('logout','خرج من الموقع');saveUser(null);renderAccount();closeAuth();openAuth();toast('تم تسجيل الخروج')}
-(function(){const h=new URLSearchParams(location.hash.replace(/^#/,''));
- const tok=h.get('access_token');
- if(tok){fetch('https://discord.com/api/users/@me',{headers:{Authorization:'Bearer '+tok}})
-  .then(r=>r.json()).then(u=>{if(u&&u.id){saveUser({method:'discord',id:u.id,name:u.username,at:new Date().toISOString(),verified:true});logActivity('login','دخل الموقع عبر Discord');history.replaceState(null,'',location.pathname);renderAccount();closeAuth();route()}}).catch(()=>{})}})();
+ if(!pin||pin.length<4){toast('الرقم السري ٤ أرقام أو أكثر');$('authPin').focus();return}
+ if(authSel==='phone'){const cfg=await api('/api/config');
+  if(cfg&&cfg.smsConfirm){const r=await api('/api/phone/send-code',{method:'POST',body:{phone:v}});
+   if(r&&r.ok){$('emailCodeBox').style.display='block';$('emailCode').focus();toast('📱 أرسلنا رمز تحقق لجوالك');return}
+   toast((r&&r.error)||'تعذر إرسال رمز التحقق');return}}
+ if(authSel==='google'){const cfg=await api('/api/config');
+  if(cfg&&cfg.emailConfirm){const r=await api('/api/email/send-code',{method:'POST',body:{email:v}});
+   if(r&&r.ok){$('emailCodeBox').style.display='block';$('emailCode').focus();toast('📧 أرسلنا رمز تأكيد لبريدك');return}
+   toast((r&&r.error)||'تعذر إرسال رمز التأكيد');return}}
+ const btn=$('authBtn');btn.disabled=true;btn.textContent='⏳ جارٍ الدخول…';
+ let r=await api('/api/register',{method:'POST',body:{method:authSel,identifier:v,name:v,pin}});
+ if(r&&r._status===409)r=await api('/api/login',{method:'POST',body:{method:authSel,identifier:v,name:v,pin}});
+ btn.disabled=false;btn.textContent='دخول ✅';$('authPin').value='';
+ if(r&&r.token){store.set('api_token',r.token);saveUser({method:authSel,id:v,name:(r.user&&r.user.name)||v,role:r.user&&r.user.role,at:new Date().toISOString()});
+  if(Array.isArray(r.cart)&&r.cart.length){cart=r.cart.map(x=>{const p=prod(x&&x.id);return p?{id:p.id,dur:durPrice(p,x.dur)!=null?x.dur:selDur(p)}:null}).filter(Boolean);saveCart()}
+  else if(cart.length)apiSyncCart();
+  logActivity('login','دخل الموقع');renderAccount();closeAuth();toast('أهلاً بك 👋 '+v);route()}
+ else toast((r&&r.error)||'تعذر الاتصال بالخادم، جرّب مرة ثانية')}
+async function refreshSession(){if(!apiToken())return;const r=await api('/api/me');
+ if(r&&r.user&&user){saveUser({...user,name:r.user.name,role:r.user.role});renderAccount();if(location.hash.startsWith('#/admin'))route()}
+ else if(r&&r._status===401){store.set('api_token','');saveUser(null);renderAccount();openAuth();toast('انتهت جلستك، سجّل دخولك من جديد')}}
+async function verifyEmailCode(){const v=$('authId').value.trim(),code=$('emailCode').value.trim();
+ if(code.length<6){toast('اكتب الرمز كاملاً');return}
+ const r=authSel==='phone'?await api('/api/phone/verify',{method:'POST',body:{phone:v,code}})
+  :await api('/api/email/verify',{method:'POST',body:{email:v,code}});
+ if(r&&r.token)finishLogin(r,authSel,v);else toast((r&&r.error)||'تعذر التأكيد')}
+function finishLogin(r,method,id){store.set('api_token',r.token);
+ saveUser({method,id,name:(r.user&&r.user.name)||id,role:r.user&&r.user.role,at:new Date().toISOString()});
+ if(Array.isArray(r.cart)&&r.cart.length){cart=r.cart.map(x=>{const p=prod(x&&x.id);return p?{id:p.id,dur:durPrice(p,x.dur)!=null?x.dur:selDur(p)}:null}).filter(Boolean);saveCart()}
+ logActivity('login','دخل الموقع');renderAccount();closeAuth();route()}
+async function authLogout(){try{await api('/api/logout',{method:'POST',body:{}})}catch(e){}
+ store.set('api_token','');cart=[];orders=[];store.set('cart',cart);store.set('orders',orders);
+ saveUser(null);renderAccount();closeAuth();openAuth();route();toast('تم تسجيل الخروج 👋')}
+(async function(){const h=new URLSearchParams(location.hash.replace(/^#/,''));
+ const tok=h.get('access_token');if(!tok)return;
+ history.replaceState(null,'',location.pathname);
+ const r=await api('/api/oauth/discord',{method:'POST',body:{access_token:tok}});
+ if(r&&r.token){finishLogin(r,'discord',r.user.identifier);
+  toast(r.inServer?'أهلاً بك في سيرفر فزعة 👋':'دخلت ✅ انضم لسيرفر فزعة من الزر في الرئيسية')}
+ else toast((r&&r.error)||'تعذر ربط حساب Discord')})();
 
 /* ===== لوحة الإدارة: رتب، سلال، نشاط الدخول والخروج ===== */
 function pageAdmin(){
  if(!user)return `<div class="page"><h2>🛡️ لوحة الإدارة</h2><p class="note">سجّل دخولك أولاً.</p><button class="btn" onclick="openAuth()">تسجيل الدخول</button></div>`;
- if(!admins.length)return `<div class="page"><h2>🛡️ لوحة الإدارة</h2>
- <p class="note">الإدارة غير مفعّلة على هذا الجهاز. أول من يفعّلها يصير المالك ويقدر يعطي غيره رتبة إدارية.</p>
- <button class="btn gold" onclick="claimAdmin()">👑 تفعيل الإدارة لي (${esc(user.name)})</button></div>`;
  if(!isAdmin())return `<div class="page"><h2>🛡️ لوحة الإدارة</h2><p class="note">ما عندك رتبة إدارية. اطلب من المالك يعطيك الصلاحية بمعرفك: <b>${esc(user.id)}</b> (${esc(user.method)}).</p></div>`;
- const cartRows=cart.length?cart.map(it=>{const p=prod(it.id);
-  return `<div class="lineitem"><span>${p.icon} ${esc(pName(p))}<br><small style="color:var(--muted)">${p.onRequest?'على حسب الطلب':durLabel(it.dur)+' — '+durPrice(p,it.dur)+' ر.س'}</small></span></div>`}).join('')
-  :'<p class="sub">السلة الحالية فارغة.</p>';
- const orderRows=orders.length?orders.map(o=>`<div class="card"><h3>📦 ${esc(o.id)} <span class="adminbadge">${esc(o.date||'')}</span></h3>
-  <p>العميل: <b>${esc(o.customer?o.customer.name:o.name||'—')}</b> (${esc(o.customer?o.customer.method:'—')})<br>
-  ${esc((o.items||[]).join('، '))}<br>المجموع: <b style="color:var(--gold)">${esc(o.total)} ر.س</b></p>
-  ${o.notes?'<p class="sub">'+esc(o.notes)+'</p>':''}${statusHtml(o.status||1)}</div>`).join('')
-  :'<p class="sub">لا طلبات بعد.</p>';
- const adminRows=admins.map(a=>`<div class="lineitem"><span>${a.role==='مالك'?'👑':'🛡️'} <b>${esc(a.name)}</b> <span class="adminbadge">${esc(a.role)}</span><br><small style="color:var(--muted)">${esc(a.method)} • منذ ${esc(new Date(a.at).toLocaleString('ar-SA'))}</small></span>
-  ${a.role!=='مالك'?`<button class="iconbtn" onclick="revokeAdmin('${esc(a.key)}')">سحب الرتبة</button>`:''}</div>`).join('');
- const icons={visit:'👀',login:'🟢',logout:'🔴',cart:'🛒',order:'📦',role:'🛡️'};
- const actRows=activity.length?activity.slice(0,100).map(a=>`<div class="lineitem"><span>${icons[a.type]||'•'} <b>${esc(a.who)}</b> — ${esc(a.detail)}<br><small style="color:var(--muted)">${esc(a.method)} • ${esc(new Date(a.at).toLocaleString('ar-SA'))}</small></span></div>`).join('')
-  :'<p class="sub">لا نشاط مسجل بعد.</p>';
+ setTimeout(loadAdminData,0);
  return `<div class="page"><h2>🛡️ لوحة الإدارة</h2>
- <p class="note">أهلاً <b>${esc(user.name)}</b>. هنا تعطي رتباً إدارية وتشوف السلة والطلبات وسجل الدخول والخروج والنشاط على <b>هذا الجهاز</b>. الموقع ثابت على GitHub Pages بدون خادم، فسلال ونشاط كل الزباين من أجهزتهم تظهر فعلياً في مساحة متجر فزعة؛ وللموقع الرسمي تحتاج ربطه بخادم/قاعدة بيانات وتسجيل دخول رسمي.</p>
+ <p class="note">أهلاً <b>${esc(user.name)}</b> (${isOwner()?'👑 المالك':'🛡️ إداري'}). البيانات هنا من الخادم مباشرة: سلال وطلبات ونشاط كل الزباين من كل الأجهزة.</p>
  <div class="section"><h2>🔔 إشعارات الطلبات في Discord</h2><div class="card">
  <p class="sub">يرسل رسالة اختبار لغرفة الإدارة في سيرفر فزعة للتأكد أن إشعار الطلبات شغال.</p>
- <button class="btn gold" style="width:100%;margin-top:10px" onclick="testDiscordNotification(this)">🔔 اختبار إشعار الديسكورد</button></div></div>
- <div class="section"><h2>👑 الرتب الإدارية</h2><div class="card">${adminRows}
- <h3 style="margin-top:18px">إعطاء رتبة إدارية</h3>
+ <button class="btn gold" style="width:100%;margin-top:10px" onclick="testDiscordNotification(this)">🔔 اختبار إشعار الديسكورد</button>
+ <button class="btn ghost" style="width:100%;margin-top:10px" onclick="loadAdminData()">↻ تحديث البيانات</button></div></div>
+ <div id="adminData"><p class="sub" style="margin-top:24px">⏳ جارٍ تحميل بيانات الخادم…</p></div></div>`;
+}
+const parseItems=s=>{try{const v=typeof s==='string'?JSON.parse(s):s;return Array.isArray(v)?v:[]}catch(e){return[]}};
+const fmtAt=ms=>{const d=new Date(+ms);return isNaN(d)?'':d.toLocaleString('ar-SA-u-nu-latn')};
+async function loadAdminData(){const box=$('adminData');if(!box)return;
+ const d=await apiAdminOverview();
+ if(!d||d.error){box.innerHTML='<p class="note">تعذر تحميل بيانات الخادم. تأكد من جلستك وجرّب «تحديث البيانات».</p>';return}
+ const users=d.users||[],carts=(d.carts||[]).filter(c=>parseItems(c.items).length),ord=d.orders||[],act=d.activity||[];
+ const userRows=users.map(u=>`<div class="lineitem"><span>${u.role==='owner'?'👑':u.role==='admin'?'🛡️':'👤'} <b>${esc(u.name)}</b> <span class="adminbadge">${esc({owner:'مالك',admin:'إداري',customer:'عميل'}[u.role]||u.role)}</span><br><small style="color:var(--muted)">${esc(u.method)} • ${esc(u.identifier)} • منذ ${esc(fmtAt(u.created_at))}</small></span>
+ ${isOwner()&&u.role==='admin'?`<button class="iconbtn" onclick="revokeAdmin('${esc(u.method)}','${esc(u.identifier)}')">سحب الرتبة</button>`:''}</div>`).join('')||'<p class="sub">لا حسابات بعد.</p>';
+ const cartRows=carts.map(c=>{const items=parseItems(c.items);const tot=items.reduce((s,it)=>{const pr=prod(it&&it.id);return s+(pr?(durPrice(pr,it.dur)||0):0)},0);
+  return `<div class="card"><h3>🛒 ${esc(c.name)} <span class="adminbadge">${esc(c.method)}</span></h3>
+  <p>${items.map(it=>{const pr=prod(it&&it.id);return pr?esc(pr.name)+' ('+esc(durLabel(it.dur))+')':esc(String(it&&it.id||''))}).join('، ')}</p>
+  <p class="price">المجموع: ${tot} ر.س</p><p class="sub">آخر نشاط: ${esc(fmtAt(c.updated_at))}</p></div>`}).join('')||'<p class="sub">لا سلال فيها منتجات حالياً.</p>';
+ const orderRows=ord.map(o=>`<div class="card"><h3>📦 ${esc(o.id)} <span class="adminbadge">${esc(fmtAt(o.created_at))}</span></h3>
+  <p>العميل: <b>${esc(o.name||'—')}</b> (${esc(o.method||'—')})<br>${esc(parseItems(o.items).join('، '))}<br>المجموع: <b style="color:var(--gold)">${esc(o.total)} ر.س</b></p>
+  ${o.notes?'<p class="sub">'+esc(o.notes)+'</p>':''}${statusHtml(o.status||1)}</div>`).join('')||'<p class="sub">لا طلبات بعد.</p>';
+ const icons={visit:'👀',login:'🟢',logout:'🔴',cart:'🛒',order:'📦',role:'🛡️',login_fail:'⚠️'};
+ const actRows=act.slice(0,100).map(a=>`<div class="lineitem"><span>${icons[a.type]||'•'} <b>${esc(a.name||'—')}</b> — ${esc(a.detail||a.type)}<br><small style="color:var(--muted)">${esc(a.method||'—')} • ${esc(fmtAt(a.at))}</small></span></div>`).join('')||'<p class="sub">لا نشاط مسجل بعد.</p>';
+ box.innerHTML=`
+ <div class="section"><h2>👑 الحسابات والرتب (${users.length})</h2><div class="card">${userRows}
+ ${isOwner()?`<h3 style="margin-top:18px">إعطاء رتبة إدارية</h3>
  <label>طريقة دخوله</label><select id="grantMethod"><option value="discord">Discord</option><option value="google">Google</option><option value="phone">رقم الجوال</option></select>
- <label>معرفه (نفس اللي يسجل به)</label><input id="grantId" placeholder="المعرف">
- <button class="btn gold" style="width:100%;margin-top:10px" onclick="grantAdmin()">🛡️ إعطاء رتبة إدارية</button></div></div>
- <div class="section"><h2>🛒 سلة الناس (هذا الجهاز) ${user?'— '+esc(user.name):''}</h2><div class="card">${cartRows}
- <p class="price">المجموع: ${cartTotal()} ر.س</p></div></div>
- <div class="section"><h2>📦 الطلبات</h2><div class="grid">${orderRows}</div></div>
- <div class="section"><h2>👀 مين دخل ومين خرج — سجل النشاط</h2><div class="card">${actRows}
- <button class="btn ghost small" style="margin-top:12px" onclick="clearActivity()">مسح السجل</button></div></div></div>`;
+ <label>معرفه (نفس اللي يسجل به — لازم يكون سجّل دخوله أولاً)</label><input id="grantId" placeholder="المعرف">
+ <button class="btn gold" style="width:100%;margin-top:10px" onclick="grantAdmin()">🛡️ إعطاء رتبة إدارية</button>`:''}</div></div>
+ <div class="section"><h2>🛒 سلال الزبائن (${carts.length})</h2><div class="grid">${cartRows}</div></div>
+ <div class="section"><h2>📦 الطلبات (${ord.length})</h2><div class="grid">${orderRows}</div></div>
+ <div class="section"><h2>👀 مين دخل ومين خرج — سجل النشاط</h2><div class="card">${actRows}</div></div>`;
 }
 
 /* ===== الصفحات ===== */
@@ -516,7 +557,9 @@ function pageHome(){
  </div></div></div>`;
 }
 let storeCat='all',storeQ='',storeSort='pop';
+function page404(){return `<div class="page" style="text-align:center"><div style="font-size:64px">🧭</div><h2>الصفحة غير موجودة</h2><p class="sub">الرابط اللي فتحته غير صحيح أو تغيّر.</p><div class="btnrow"><a class="btn gold" href="#/store">تصفّح المتجر</a><a class="btn ghost" href="#/">الرئيسية</a></div></div>`}
 function pageStore(cat){
+ if(cat&&!catOf(cat))return page404();
  storeCat=cat||'all';
  return `<div class="page"><h2>${t('storeT')}</h2><p class="sub">${t('storeS')}</p>
  <div class="chips">
@@ -548,7 +591,7 @@ function renderGrid(){
  $('grid').innerHTML=list.length?list.map(productCard).join(''):'<p class="sub">لا نتائج مطابقة — جرّب كلمة ثانية.</p>';
 }
 function pageProduct(id){
- const p=prod(id);if(!p)return pageStore('all');
+ const p=prod(id);if(!p)return page404();
  const rel=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id);
  return `<div class="page">
  <div class="crumb"><a href="#/">${t('homeCrumb')}</a> / <a href="#/store">${t('store')}</a> /
@@ -640,7 +683,7 @@ function paymentHtml(){return `<div style="text-align:center;margin-top:18px;bor
  <button type="button" class="btn ghost small" onclick="copyIban()">📋 نسخ الآيبان</button>
  <p class="note" style="margin-top:16px;text-align:start">خطوات الاستلام: ١) أكّد السعر النهائي معنا في Discord. ٢) حوّل المبلغ بالكيو آر أو الآيبان. ٣) أرسل صورة الإيصال مع رقم طلبك. ٤) بعد تأكيدنا استلام الدفع نبدأ التنفيذ وتستلم طلبك — لا يُسلَّم أي طلب قبل تأكيد الدفع.</p>
 </div>`}
-function copyIban(){if(navigator.clipboard){navigator.clipboard.writeText(IBAN.replace(/ /g,''));toast('نُسخ الآيبان ✅')}}
+function copyIban(){const v=IBAN.replace(/ /g,'');if(navigator.clipboard)navigator.clipboard.writeText(v).then(()=>toast('نُسخ الآيبان ✅')).catch(()=>toast(v));else toast(v)}
 
 /* ===== إتمام الطلب ===== */
 function pageCheckout(){
@@ -666,26 +709,33 @@ function pageCheckout(){
  <div class="card"><h3>ملخص طلبك</h3>
   ${cart.map((it,i)=>{const p=prod(it.id);return `<div class="lineitem"><span>${p.icon} ${esc(pName(p))}<br><small style="color:var(--muted)">${p.onRequest?'<b style="color:var(--gold)">على حسب الطلب</b>':durLabel(it.dur)+' — <b style="color:var(--gold)">'+durPrice(p,it.dur)+' ر.س</b>'}</small></span>
    <button type="button" class="iconbtn" onclick="removeCart(${i})">${t('remove')}</button></div>`}).join('')}
-  <p class="price">المجموع: ${cartTotal()} ر.س — يُؤكَّد قبل الدفع</p>
+  <p class="price" id="checkoutTotal">المجموع: ${cartTotal()} ر.س — يُؤكَّد قبل الدفع</p>
   <p class="sub">بعد الإرسال: نتحقق من إيصال التحويل ونؤكد استلام الدفع، ثم نبدأ التنفيذ ونتابع معك حتى التسليم.</p>
   <button class="btn ghost small" onclick="shareSite()">🔗 مشاركة الموقع</button>
  </div></div></div>`;
 }
+const orderTotal=()=>Math.round(cartTotal()*(couponApplied?0.9:1));
 function applyCoupon(){
  const c=$('coupon').value.trim().toUpperCase();
  couponApplied=(c==='FAZAA10'||c==='WELCOME');
- $('couponMsg').textContent=couponApplied?'✅ تم تطبيق الكوبون، ويُحتسب عند تأكيد السعر.':'❌ الكوبون غير صحيح.';
+ $('couponMsg').textContent=couponApplied?'✅ تم تطبيق خصم ١٠٪.':'❌ الكوبون غير صحيح.';
+ const el=$('checkoutTotal');if(el)el.textContent='المجموع: '+orderTotal()+' ر.س'+(couponApplied?' (بعد خصم الكوبون)':'')+' — يُؤكَّد قبل الدفع';
 }
-function submitOrder(e){
+async function submitOrder(e){
  e.preventDefault();
- const id='FZ-'+Math.floor(100000+Math.random()*900000);
- orders.unshift({id,name:$('ordName').value,items:cart.map(it=>{const p=prod(it.id);return p.onRequest?p.name+' (على حسب الطلب)':p.name+' ('+durLabel(it.dur)+' — '+durPrice(p,it.dur)+' ر.س)'}),total:cartTotal(),
-  notes:$('ordNotes').value,coupon:couponApplied?'FAZAA10':'',status:1,customer:user?{method:user.method,id:user.id,name:user.name}:null,
-  date:new Date().toLocaleDateString('ar-SA')});
- store.set('orders',orders);try{if(API_BASE&&apiToken())api('/api/orders',{method:'POST',body:{id,items:orders[0].items,total:orders[0].total,notes:orders[0].notes,customerName:orders[0].name}})}catch(e){}logActivity('order','أنشأ طلب '+id+' بمجموع '+cartTotal()+' ر.س');cart=[];customNote='';couponApplied=false;saveCart();
+ if(!user||!apiToken()){toast('سجّل دخولك أولاً عشان يرتبط طلبك بحسابك');openAuth();return}
+ if(!cart.length){toast('سلتك فارغة');return}
+ const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='⏳ جارٍ إرسال الطلب…';
+ const items=cart.map(it=>{const p=prod(it.id);return p.onRequest?p.name+' (على حسب الطلب)':p.name+' ('+durLabel(it.dur)+' — '+durPrice(p,it.dur)+' ر.س)'});
+ const total=orderTotal(),notes=$('ordNotes').value+(couponApplied?' [كوبون FAZAA10 -10%]':'');
+ const r=await api('/api/orders',{method:'POST',body:{items,total,notes,customerName:$('ordName').value}});
+ if(!r||!r.id){btn.disabled=false;btn.textContent='تأكيد الدفع وإرسال الطلب';toast((r&&r.error)||'تعذر إرسال الطلب للخادم، جرّب مرة ثانية');return}
+ const id=r.id;
+ orders.unshift({id,name:$('ordName').value,items,total,notes,status:1,customer:{method:user.method,id:user.id,name:user.name},date:new Date().toLocaleDateString('ar-SA-u-nu-latn')});
+ store.set('orders',orders);logActivity('order','أنشأ طلب '+id+' بمجموع '+total+' ر.س');cart=[];customNote='';couponApplied=false;saveCart();
  $('app').innerHTML=`<div class="page"><div class="card" style="text-align:center;padding:44px 24px">
   <div style="font-size:64px">✅</div><h2>تم استلام طلبك!</h2>
-  <p class="sub">رقم طلبك: <b style="color:var(--gold);font-size:24px">${id}</b></p>
+  <p class="sub">رقم طلبك: <b style="color:var(--gold);font-size:24px">${esc(id)}</b></p>
   <p class="sub">أرسل صورة إيصال التحويل مع رقم طلبك في Discord. بعد تأكيدنا استلام الدفع نبدأ التنفيذ وتستلم طلبك.</p>
   ${paymentHtml()}
   <div class="btnrow"><a class="btn gold" href="#/track">📦 تتبع طلبك</a>
@@ -711,15 +761,18 @@ function pageTrack(){
  <div class="row" style="max-width:640px"><input id="trackId" placeholder="رقم الطلب">
  <button class="btn" style="margin:0" onclick="trackOrder()">تتبع</button></div>
  <div id="trackResult"></div>
- <div class="section"><h2>طلباتك في هذا الجهاز</h2>
+ <div class="section"><h2>طلباتك</h2>
  <div class="grid">${orders.length?orders.slice(0,6).map(orderCard).join(''):'<p class="sub">لا طلبات سابقة بعد.</p>'}</div></div></div>`;
 }
-function trackOrder(){
- const id=$('trackId').value.trim().toUpperCase(),o=orders.find(x=>x.id===id);
+async function trackOrder(){
+ const id=$('trackId').value.trim().toUpperCase();if(!id){toast('اكتب رقم الطلب');return}
+ let o=orders.find(x=>x.id===id);
+ if(!o&&apiToken()){const r=await api('/api/orders');
+  if(r&&Array.isArray(r.orders)){const s=r.orders.find(x=>x.id===id);
+   if(s)o={id:s.id,items:parseItems(s.items),total:s.total,status:s.status,date:fmtAt(s.created_at)}}}
  $('trackResult').innerHTML=o?`<div style="margin-top:18px">${orderCard(o)}</div>`
-  :'<p class="note" style="margin-top:18px">ما لقينا طلباً بهذا الرقم في هذا الجهاز. تأكد من الرقم أو راسلنا في Discord.</p>';
+  :'<p class="note" style="margin-top:18px">ما لقينا طلباً بهذا الرقم في حسابك. تأكد من الرقم وسجّل دخولك بنفس الحساب، أو راسلنا في Discord.</p>';
 }
-
 /* ===== الدعم: ضمان + مرشد اختيار الباقة + محوّل عملات + أسئلة ===== */
 function pageSupport(){
  return `<div class="page"><h2>🛟 الدعم والضمان</h2>
@@ -770,7 +823,7 @@ function quizRecommend(){
  if(goal==='all'||(state==='new'&&goal!=='look')){id='server';why='سيرفرك يحتاج التجهيز والهوية معاً، فباقة تجهيز السيرفر تسلّمك كل شيء متناسقاً.'}
  else if(goal==='look'){id='identity';why='تركيزك على الشكل، فالهوية البصرية هي البداية الصح.'}
  else if(goal==='order'){id='server';why='الترتيب والصلاحيات الآمنة هي أساس أي سيرفر ناجح.'}
- else{id=state==='good'?'tickets':'bots';why='البوتات والتذاكر بتنظّم الدعم وتوفّر وقت فريقك.'}
+ else{id='ai-tickets';why='البوتات والتذاكر بتنظّم الدعم وتوفّر وقت فريقك.'}
  const p=prod(id);
  $('quizResult').innerHTML=`<div class="note" style="color:var(--text)"><b>${p.icon} نرشّح لك: ${esc(p.name)}</b><p class="sub">${why}</p>${durationBlock(p)}<div class="row"><a class="btn small ghost" style="text-align:center" href="#/product/${p.id}">التفاصيل</a><button class="btn small" onclick="addToCart('${p.id}')">🛒 أضف للسلة</button></div></div>`;
 }
@@ -860,7 +913,7 @@ function route(){
  else if(parts[0]==='track'){html=pageTrack();nav='#/track'}
  else if(parts[0]==='support'){html=pageSupport();nav='#/support'}
  else if(parts[0]==='admin'){html=pageAdmin();nav='#/admin'}
- else{html=pageHome()}
+ else{html=page404()}
  $('app').innerHTML=html||pageHome();
  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===nav));
  window.scrollTo(0,0);saveCart();
@@ -881,7 +934,7 @@ window.addEventListener('pageshow',()=>{loadUser();renderAccount();if(user)close
 step(applyLang);step(loadUser);step(renderAccount);step(()=>logActivity('visit','فتح الموقع'));
 step(route);
 if(!$('app').innerHTML.trim()||$('app').innerHTML.includes('جارٍ تحميل'))step(()=>{$('app').innerHTML=pageHome()});
-step(renderAccount);
+step(renderAccount);step(refreshSession);
 if(!user)step(openAuth);
 setTimeout(()=>{step(renderAccount);if(!$('app').innerHTML.trim())step(route)},600);})();
 </script>
