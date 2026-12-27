@@ -326,7 +326,7 @@ let cart=store.get('cart',[]).map(x=>{
 let orders=store.get('orders',[]),couponApplied=false,customNote='';
 function saveCart(){store.set('cart',cart);$('cartCount').textContent=cart.length}
 function toast(m){const el=$('toast');el.textContent=m;el.style.display='block';clearTimeout(el._t);el._t=setTimeout(()=>el.style.display='none',2600)}
-function addToCart(id){const p=prod(id);if(!p)return;const dur=selDur(p);cart.push({id,dur});saveCart();toast(t('added')+pName(p)+(p.onRequest?' — على حسب الطلب':' — '+durLabel(dur)+' ('+durPrice(p,dur)+' ر.س)'))}
+function addToCart(id){const p=prod(id);if(!p)return;const dur=selDur(p);cart.push({id,dur});saveCart();logActivity('cart','أضاف للسلة: '+p.name);toast(t('added')+pName(p)+(p.onRequest?' — على حسب الطلب':' — '+durLabel(dur)+' ('+durPrice(p,dur)+' ر.س)'))}
 function removeCart(i){cart.splice(i,1);saveCart();renderCart();if(location.hash.startsWith('#/checkout'))route()}
 function clearCart(){cart=[];customNote='';saveCart();renderCart()}
 function openCart(){renderCart();$('cartDrawer').classList.add('open')}
@@ -360,6 +360,23 @@ function productCard(p){return `<article class="card">
    رقم الجوال بدون مزود SMS لا يرسل رمز تحقق. */
 const DISCORD_CLIENT_ID='',GOOGLE_CLIENT_ID='';
 let user=store.get('user',null),authSel='discord';
+/* ===== النشاط والرتب الإدارية (هذا الجهاز) ===== */
+let activity=store.get('activity',[]),admins=store.get('admins',[]);
+const userKey=u=>u?(u.method+':'+String(u.id).toLowerCase()):'guest';
+const isAdmin=()=>!!user&&admins.some(a=>a.key===userKey(user));
+function logActivity(type,detail){activity.unshift({type,detail:detail||'',who:user?user.name:'زائر',method:user?user.method:'—',at:new Date().toISOString()});activity=activity.slice(0,300);store.set('activity',activity)}
+function claimAdmin(){if(!user){toast('سجّل دخولك أولاً');return}if(admins.length){toast('الإدارة مفعّلة already');return}
+ admins=[{key:userKey(user),name:user.name,method:user.method,role:'مالك',at:new Date().toISOString()}];store.set('admins',admins);
+ logActivity('role','فعّل نفسه مالكاً للإدارة');toast('صرت مالك الإدارة 👑');route()}
+function grantAdmin(){if(!isAdmin()){toast('ما عندك صلاحية');return}
+ const method=$('grantMethod').value,id=$('grantId').value.trim();if(id.length<3){toast('اكتب معرف الشخص');return}
+ const key=method+':'+id.toLowerCase();if(admins.some(a=>a.key===key)){toast('عنده رتبة إدارية already');return}
+ admins.push({key,name:id,method,role:'إداري',at:new Date().toISOString()});store.set('admins',admins);
+ logActivity('role','أعطى رتبة إدارية إلى '+id+' ('+method+')');toast('أُعطيت الرتبة الإدارية ✅');route()}
+function revokeAdmin(key){if(!isAdmin())return;const a=admins.find(x=>x.key===key);if(!a||a.role==='مالك')return;
+ admins=admins.filter(x=>x.key!==key);store.set('admins',admins);
+ logActivity('role','سحب الرتبة الإدارية من '+a.name);toast('سُحبت الرتبة');route()}
+function clearActivity(){if(!isAdmin())return;activity=[];store.set('activity',activity);route()}
 function authLabelText(m){return m==='discord'?'اسمك في Discord':m==='google'?'بريدك في Google':'رقم جوالك'}
 function renderAccount(){$('accountBtn').textContent=user?'👤 '+String(user.name||'').slice(0,12):'👤 دخول';
  $('authLogged').style.display=user?'block':'none';
@@ -380,16 +397,21 @@ function authSave(){const v=$('authId').value.trim();
  if(authSel==='google'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){toast('اكتب بريد Google صحيح');return}
  if(v.length<3){toast('اكتب معرفك أولاً');return}
  user={method:authSel,id:v,name:v,at:new Date().toISOString()};store.set('user',user);
- renderAccount();closeAuth();toast('أهلاً بك 👋 '+v);route()}
-function authLogout(){user=null;store.set('user',null);renderAccount();toast('تم تسجيل الخروج')}
+ logActivity('login','دخل الموقع');renderAccount();closeAuth();toast('أهلاً بك 👋 '+v);route()}
+function authLogout(){logActivity('logout','خرج من الموقع');user=null;store.set('user',null);renderAccount();toast('تم تسجيل الخروج')}
 (function(){const h=new URLSearchParams(location.hash.replace(/^#/,''));
  const tok=h.get('access_token');
  if(tok){fetch('https://discord.com/api/users/@me',{headers:{Authorization:'Bearer '+tok}})
   .then(r=>r.json()).then(u=>{if(u&&u.id){user={method:'discord',id:u.id,name:u.username,at:new Date().toISOString(),verified:true};
-   store.set('user',user);history.replaceState(null,'',location.pathname);renderAccount();closeAuth();route()}}).catch(()=>{})}})();
+   store.set('user',user);logActivity('login','دخل الموقع عبر Discord');history.replaceState(null,'',location.pathname);renderAccount();closeAuth();route()}}).catch(()=>{})}})();
 
-/* ===== لوحة الإدارة: سلال وطلبات هذا الجهاز ===== */
+/* ===== لوحة الإدارة: رتب، سلال، نشاط الدخول والخروج ===== */
 function pageAdmin(){
+ if(!user)return `<div class="page"><h2>🛡️ لوحة الإدارة</h2><p class="note">سجّل دخولك أولاً.</p><button class="btn" onclick="openAuth()">تسجيل الدخول</button></div>`;
+ if(!admins.length)return `<div class="page"><h2>🛡️ لوحة الإدارة</h2>
+ <p class="note">الإدارة غير مفعّلة على هذا الجهاز. أول من يفعّلها يصير المالك ويقدر يعطي غيره رتبة إدارية.</p>
+ <button class="btn gold" onclick="claimAdmin()">👑 تفعيل الإدارة لي (${esc(user.name)})</button></div>`;
+ if(!isAdmin())return `<div class="page"><h2>🛡️ لوحة الإدارة</h2><p class="note">ما عندك رتبة إدارية. اطلب من المالك يعطيك الصلاحية بمعرفك: <b>${esc(user.id)}</b> (${esc(user.method)}).</p></div>`;
  const cartRows=cart.length?cart.map(it=>{const p=prod(it.id);
   return `<div class="lineitem"><span>${p.icon} ${esc(pName(p))}<br><small style="color:var(--muted)">${p.onRequest?'على حسب الطلب':durLabel(it.dur)+' — '+durPrice(p,it.dur)+' ر.س'}</small></span></div>`}).join('')
   :'<p class="sub">السلة الحالية فارغة.</p>';
@@ -398,11 +420,23 @@ function pageAdmin(){
   ${esc((o.items||[]).join('، '))}<br>المجموع: <b style="color:var(--gold)">${esc(o.total)} ر.س</b></p>
   ${o.notes?'<p class="sub">'+esc(o.notes)+'</p>':''}${statusHtml(o.status||1)}</div>`).join('')
   :'<p class="sub">لا طلبات بعد.</p>';
+ const adminRows=admins.map(a=>`<div class="lineitem"><span>${a.role==='مالك'?'👑':'🛡️'} <b>${esc(a.name)}</b> <span class="adminbadge">${esc(a.role)}</span><br><small style="color:var(--muted)">${esc(a.method)} • منذ ${esc(new Date(a.at).toLocaleString('ar-SA'))}</small></span>
+  ${a.role!=='مالك'?`<button class="iconbtn" onclick="revokeAdmin('${esc(a.key)}')">سحب الرتبة</button>`:''}</div>`).join('');
+ const icons={visit:'👀',login:'🟢',logout:'🔴',cart:'🛒',order:'📦',role:'🛡️'};
+ const actRows=activity.length?activity.slice(0,100).map(a=>`<div class="lineitem"><span>${icons[a.type]||'•'} <b>${esc(a.who)}</b> — ${esc(a.detail)}<br><small style="color:var(--muted)">${esc(a.method)} • ${esc(new Date(a.at).toLocaleString('ar-SA'))}</small></span></div>`).join('')
+  :'<p class="sub">لا نشاط مسجل بعد.</p>';
  return `<div class="page"><h2>🛡️ لوحة الإدارة</h2>
- <p class="note">هذه اللوحة تعرض سلة وطلبات <b>هذا الجهاز فقط</b> لأن الموقع ثابت على GitHub Pages بدون خادم. رؤية سلال كل الزباين من أجهزتهم تحتاج ربط الموقع بقاعدة بيانات/خادم (مثل مساحة متجر فزعة) وتسجيل دخول رسمي.</p>
- <div class="section"><h2>🛒 السلة الحالية ${user?'— '+esc(user.name):''}</h2><div class="card">${cartRows}
+ <p class="note">أهلاً <b>${esc(user.name)}</b>. هنا تعطي رتباً إدارية وتشوف السلة والطلبات وسجل الدخول والخروج والنشاط على <b>هذا الجهاز</b>. الموقع ثابت على GitHub Pages بدون خادم، فسلال ونشاط كل الزباين من أجهزتهم تظهر فعلياً في مساحة متجر فزعة؛ وللموقع الرسمي تحتاج ربطه بخادم/قاعدة بيانات وتسجيل دخول رسمي.</p>
+ <div class="section"><h2>👑 الرتب الإدارية</h2><div class="card">${adminRows}
+ <h3 style="margin-top:18px">إعطاء رتبة إدارية</h3>
+ <label>طريقة دخوله</label><select id="grantMethod"><option value="discord">Discord</option><option value="google">Google</option><option value="phone">رقم الجوال</option></select>
+ <label>معرفه (نفس اللي يسجل به)</label><input id="grantId" placeholder="المعرف">
+ <button class="btn gold" style="width:100%;margin-top:10px" onclick="grantAdmin()">🛡️ إعطاء رتبة إدارية</button></div></div>
+ <div class="section"><h2>🛒 سلة الناس (هذا الجهاز) ${user?'— '+esc(user.name):''}</h2><div class="card">${cartRows}
  <p class="price">المجموع: ${cartTotal()} ر.س</p></div></div>
- <div class="section"><h2>📦 الطلبات</h2><div class="grid">${orderRows}</div></div></div>`;
+ <div class="section"><h2>📦 الطلبات</h2><div class="grid">${orderRows}</div></div>
+ <div class="section"><h2>👀 مين دخل ومين خرج — سجل النشاط</h2><div class="card">${actRows}
+ <button class="btn ghost small" style="margin-top:12px" onclick="clearActivity()">مسح السجل</button></div></div></div>`;
 }
 
 /* ===== الصفحات ===== */
@@ -596,7 +630,7 @@ function submitOrder(e){
  orders.unshift({id,name:$('ordName').value,items:cart.map(it=>{const p=prod(it.id);return p.onRequest?p.name+' (على حسب الطلب)':p.name+' ('+durLabel(it.dur)+' — '+durPrice(p,it.dur)+' ر.س)'}),total:cartTotal(),
   notes:$('ordNotes').value,coupon:couponApplied?'FAZAA10':'',status:1,customer:user?{method:user.method,id:user.id,name:user.name}:null,
   date:new Date().toLocaleDateString('ar-SA')});
- store.set('orders',orders);cart=[];customNote='';couponApplied=false;saveCart();
+ store.set('orders',orders);logActivity('order','أنشأ طلب '+id+' بمجموع '+cartTotal()+' ر.س');cart=[];customNote='';couponApplied=false;saveCart();
  $('app').innerHTML=`<div class="page"><div class="card" style="text-align:center;padding:44px 24px">
   <div style="font-size:64px">✅</div><h2>تم استلام طلبك!</h2>
   <p class="sub">رقم طلبك: <b style="color:var(--gold);font-size:24px">${id}</b></p>
@@ -788,7 +822,7 @@ function route(){
  if(parts[0]==='checkout'&&$('orderForm'))$('orderForm').addEventListener('submit',submitOrder);
 }
 window.addEventListener('hashchange',route);
-applyLang();renderAccount();route();if(!user)openAuth();
+applyLang();renderAccount();logActivity('visit','فتح الموقع');route();if(!user)openAuth();
 </script>
 </body>
 </html>
