@@ -167,9 +167,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);t
 
 <div class="authgate" id="authGate"><div class="authbox">
 <div style="font-size:44px;text-align:center">👋</div>
-<h2 style="text-align:center">سجّل دخولك أولاً</h2>
-<p class="sub" style="text-align:center">عشان نعرفك ونربط سلتك وطلباتك بحسابك، اختر طريقة الدخول:</p>
-<div class="authmethods">
+<h2 style="text-align:center" id="authTitle">سجّل دخولك أولاً</h2>
+<p class="sub" style="text-align:center" id="authIntro">عشان نعرفك ونربط سلتك وطلباتك بحسابك، اختر طريقة الدخول:</p>
+<div class="authmethods" id="authMethods">
 <button class="authbtn discord" onclick="authMethod('discord')">💬 الربط مع Discord</button>
 <button class="authbtn google" onclick="authMethod('google')">🔵 الدخول بحساب Google</button>
 <button class="authbtn" onclick="authMethod('phone')">📱 الدخول برقم الجوال</button>
@@ -364,7 +364,17 @@ function productCard(p){return `<article class="card">
    بدونها يعمل الدخول التعريفي (معرف يكتبه العميل) ولا يُعد تحققاً رسمياً.
    رقم الجوال بدون مزود SMS لا يرسل رمز تحقق. */
 const DISCORD_CLIENT_ID='',GOOGLE_CLIENT_ID='';
-let user=store.get('user',null),authSel='discord';
+function validUser(u){return u&&typeof u==='object'&&u.id&&u.method&&u.name?u:null}
+function cookieUser(){try{const m=document.cookie.match(/(?:^|; )fazaa_user=([^;]*)/);return m?validUser(JSON.parse(decodeURIComponent(m[1]))):null}catch(e){return null}}
+function saveUser(u){user=validUser(u);
+ if(user){store.set('user',user);
+  try{document.cookie='fazaa_user='+encodeURIComponent(JSON.stringify(user))+'; max-age=31536000; path=/; SameSite=Lax'}catch(e){}}
+ else{try{localStorage.removeItem('fazaa_user')}catch(e){}
+  try{document.cookie='fazaa_user=; max-age=0; path=/; SameSite=Lax'}catch(e){}}
+ return user}
+function loadUser(){let u=validUser(store.get('user',null))||cookieUser();
+ if(u)saveUser(u);else user=null;return user}
+let user=loadUser(),authSel='discord';
 /* ===== النشاط والرتب الإدارية (هذا الجهاز) ===== */
 let activity=store.get('activity',[]),admins=store.get('admins',[]);
 const userKey=u=>u?(u.method+':'+String(u.id).toLowerCase()):'guest';
@@ -383,12 +393,18 @@ function revokeAdmin(key){if(!isAdmin())return;const a=admins.find(x=>x.key===ke
  logActivity('role','سحب الرتبة الإدارية من '+a.name);toast('سُحبت الرتبة');route()}
 function clearActivity(){if(!isAdmin())return;activity=[];store.set('activity',activity);route()}
 function authLabelText(m){return m==='discord'?'اسمك في Discord':m==='google'?'بريدك في Google':'رقم جوالك'}
-function renderAccount(){$('accountBtn').textContent=user?'👤 '+String(user.name||'').slice(0,12):'👤 دخول';
+function renderAccount(){if(!user)loadUser();
+ $('accountBtn').textContent=user?'👤 '+String(user.name||'').slice(0,12):'👤 دخول';
+ $('accountBtn').title=user?'حسابي: '+user.name:'حسابي — تسجيل الدخول';
+ $('authTitle').textContent=user?'👤 حسابي':'سجّل دخولك أولاً';
+ $('authIntro').style.display=user?'none':'';
+ $('authMethods').style.display=user?'none':'';
+ if(user)$('authPanel').classList.remove('open');
  $('adminBar').style.display=user?'block':'none';
  if(user)$('adminBarBtn').textContent=!admins.length?'👑 لوحة الإدارة — اضغط هنا لتفعيل الإدارة':isAdmin()?'🛡️ لوحة الإدارة':'🛡️ لوحة الإدارة';
  $('authLogged').style.display=user?'block':'none';
  if(user)$('authWho').textContent='مسجل كـ '+(user.name||'')+' ('+({discord:'Discord',google:'Google',phone:'جوال'}[user.method]||user.method)+')';}
-function openAuth(){renderAccount();$('authGate').classList.add('open')}
+function openAuth(){loadUser();renderAccount();$('authGate').classList.add('open')}
 function closeAuth(){$('authGate').classList.remove('open')}
 function authMethod(m){authSel=m;
  if(m==='discord'&&DISCORD_CLIENT_ID){const r=encodeURIComponent(location.origin+location.pathname);
@@ -403,14 +419,13 @@ function authSave(){const v=$('authId').value.trim();
  if(authSel==='phone'&&!/^\+?[0-9]{9,15}$/.test(v.replace(/[\s-]/g,''))){toast('اكتب رقم جوال صحيح');return}
  if(authSel==='google'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){toast('اكتب بريد Google صحيح');return}
  if(v.length<3){toast('اكتب معرفك أولاً');return}
- user={method:authSel,id:v,name:v,at:new Date().toISOString()};store.set('user',user);
+ saveUser({method:authSel,id:v,name:v,at:new Date().toISOString()});
  logActivity('login','دخل الموقع');renderAccount();closeAuth();toast('أهلاً بك 👋 '+v);route()}
-function authLogout(){logActivity('logout','خرج من الموقع');user=null;store.set('user',null);renderAccount();toast('تم تسجيل الخروج')}
+function authLogout(){logActivity('logout','خرج من الموقع');saveUser(null);renderAccount();closeAuth();openAuth();toast('تم تسجيل الخروج')}
 (function(){const h=new URLSearchParams(location.hash.replace(/^#/,''));
  const tok=h.get('access_token');
  if(tok){fetch('https://discord.com/api/users/@me',{headers:{Authorization:'Bearer '+tok}})
-  .then(r=>r.json()).then(u=>{if(u&&u.id){user={method:'discord',id:u.id,name:u.username,at:new Date().toISOString(),verified:true};
-   store.set('user',user);logActivity('login','دخل الموقع عبر Discord');history.replaceState(null,'',location.pathname);renderAccount();closeAuth();route()}}).catch(()=>{})}})();
+  .then(r=>r.json()).then(u=>{if(u&&u.id){saveUser({method:'discord',id:u.id,name:u.username,at:new Date().toISOString(),verified:true});logActivity('login','دخل الموقع عبر Discord');history.replaceState(null,'',location.pathname);renderAccount();closeAuth();route()}}).catch(()=>{})}})();
 
 /* ===== لوحة الإدارة: رتب، سلال، نشاط الدخول والخروج ===== */
 function pageAdmin(){
@@ -829,7 +844,9 @@ function route(){
  if(parts[0]==='checkout'&&$('orderForm'))$('orderForm').addEventListener('submit',submitOrder);
 }
 window.addEventListener('hashchange',route);
-applyLang();renderAccount();logActivity('visit','فتح الموقع');route();if(!user)openAuth();
+window.addEventListener('storage',e=>{if(e.key==='fazaa_user'){loadUser();renderAccount();if(user)closeAuth()}});
+window.addEventListener('pageshow',()=>{loadUser();renderAccount();if(user)closeAuth()});
+applyLang();loadUser();renderAccount();logActivity('visit','فتح الموقع');route();if(!user)openAuth();
 </script>
 </body>
 </html>
