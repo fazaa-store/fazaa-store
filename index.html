@@ -3,641 +3,586 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>متجر فزعة | هويات وتجهيز سيرفرات Discord</title>
-<meta name="description" content="متجر فزعة: هويات بصرية، تجهيز سيرفرات Discord، بوتات، تذاكر، دعم وضمان. السعر عند الطلب. محوّل عملات دول ولغات متعددة وأدوات طلب.">
+<meta name="description" content="متجر فزعة: هويات بصرية، تجهيز سيرفرات Discord، بوتات وتذاكر، مع دعم وضمان. السعر عند الطلب ويُؤكَّد قبل الدفع.">
 <meta name="theme-color" content="#0b0f14">
 <style>
-:root{--bg:#0b0f14;--card:#121a24;--card2:#162231;--line:#223144;--text:#f3f7fb;--muted:#a9b8c8;--green:#22c55e;--gold:#f5c451;--red:#fb7185;--blue:#38bdf8;--fs:16px}
+:root{--bg:#0b0f14;--card:#121a24;--card2:#172434;--line:#223144;--text:#f3f7fb;--muted:#a9b8c8;--green:#22c55e;--gold:#f5c451;--red:#fb7185;--blue:#38bdf8}
 body.light{--bg:#f4f7fa;--card:#fff;--card2:#eef4f8;--line:#d5e0ea;--text:#12202e;--muted:#52677a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:var(--fs);background:radial-gradient(900px 500px at 80% -10%,#14532d55,transparent),var(--bg);color:var(--text);transition:.25s}
-a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 20px}
-header{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:20}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0}.logo{font-size:26px;font-weight:950}.logo span{color:var(--green)}
-.links{display:flex;gap:15px;color:var(--muted);flex-wrap:wrap;font-size:14px}.links a:hover{color:var(--green)}
-.tools{display:flex;gap:8px}.iconbtn{position:relative;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:9px 12px;cursor:pointer;font-weight:800}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 480px at 85% -10%,#14532d55,transparent),var(--bg);color:var(--text);min-height:100vh}
+a{color:inherit;text-decoration:none}.wrap{max-width:1160px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:13px 0}
+.logo{font-size:25px;font-weight:950;white-space:nowrap}.logo span{color:var(--green)}
+.links{display:flex;gap:6px;margin-inline-start:auto}
+.links a{padding:9px 14px;border-radius:11px;color:var(--muted);font-weight:750;font-size:15px}
+.links a:hover{color:var(--text);background:var(--card2)}
+.links a.on{color:#04150a;background:var(--green)}
+.tools{display:flex;gap:8px;align-items:center}
+.iconbtn{position:relative;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:9px 13px;cursor:pointer;font-weight:850;font:inherit}
 .count{position:absolute;top:-7px;inset-inline-start:-7px;background:var(--red);color:#fff;border-radius:99px;padding:1px 7px;font-size:12px}
-.hero{padding:72px 0 44px;text-align:center}.badge{display:inline-block;border:1px solid #22c55e66;color:#4ade80;padding:6px 14px;border-radius:999px;font-weight:800}
-h1{font-size:clamp(38px,7vw,70px);margin:18px 0 10px;line-height:1.15}.hero p{color:var(--muted);font-size:19px;max-width:800px;margin:auto;line-height:1.9}
-.btn{display:inline-block;margin-top:18px;background:var(--green);color:#04150a;font-weight:950;padding:13px 24px;border-radius:14px;border:0;cursor:pointer;font-size:15px}
-.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}.btn.gold{background:var(--gold);color:#2a1c00}.btn.small{padding:9px 14px;margin-top:10px}.btn:disabled{opacity:.5}
-section{padding:42px 0}h2{font-size:32px;margin:0 0 8px}.sub{color:var(--muted);line-height:1.85}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px;margin-top:22px}
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:23px}
-.card h3{margin:0 0 10px;font-size:21px}.card p,.card li{color:var(--muted);line-height:1.9}.price{color:var(--gold);font-weight:950;font-size:19px}
-ul{padding-inline-start:20px}.icon{font-size:34px;margin-bottom:10px}.tag{display:inline-block;background:#22c55e22;color:#4ade80;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:900}
+select.lang{width:auto;margin:0;padding:9px;border-radius:12px;font-weight:800}
+main{min-height:70vh}.page{padding:44px 0 64px;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(36px,6.5vw,64px);line-height:1.15;margin:16px 0 12px}
+h2{font-size:30px;margin:0 0 8px}h3{margin:0 0 8px}
+.sub{color:var(--muted);line-height:1.9}
+.hero{text-align:center;padding:64px 0 30px}
+.badge{display:inline-block;border:1px solid #22c55e66;color:#4ade80;padding:6px 15px;border-radius:999px;font-weight:800;font-size:14px}
+.hero p{color:var(--muted);font-size:19px;max-width:780px;margin:auto;line-height:1.9}
+.btn{display:inline-block;background:var(--green);color:#04150a;font-weight:950;padding:13px 24px;border-radius:14px;border:0;cursor:pointer;font-size:15px;font:inherit}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.gold{background:var(--gold);color:#2a1c00}.btn.small{padding:10px 16px;font-size:14px}
+.btnrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px;margin-top:24px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:24px}
+.card p,.card li{color:var(--muted);line-height:1.9}
+a.card{display:block;transition:.2s}a.card:hover{transform:translateY(-4px);border-color:#22c55e88}
+.icon{font-size:40px;margin-bottom:12px}
+.price{color:var(--gold);font-weight:950;font-size:18px}
+.tag{display:inline-block;background:#22c55e22;color:#4ade80;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:900}
+.section{margin-top:56px}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:850;font:inherit}
+.chip.on{background:var(--green);color:#04150a;border-color:var(--green)}
+.toolbar{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:8px}
 input,select,textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;margin:6px 0 12px;font:inherit}
-label{font-weight:800;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:150px}
-.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:20px}
-table{width:100%;border-collapse:collapse;margin-top:20px;overflow:hidden}th,td{border:1px solid var(--line);padding:13px;text-align:center}th{background:var(--card2)}td{color:var(--muted)}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px}summary{cursor:pointer;font-weight:850}details p{color:var(--muted);line-height:1.9}
+label{font-weight:800;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:150px}
+.crumb{color:var(--muted);font-size:14px;margin-bottom:18px}.crumb a:hover{color:var(--green)}
+.pdetail{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:start}
+.pvisual{height:340px;border-radius:24px;display:grid;place-items:center;font-size:130px;background:linear-gradient(135deg,#14532d,#0ea5e9);border:1px solid var(--line)}
+ul.tick{list-style:none;padding:0;margin:14px 0}
+ul.tick li{padding:7px 0;color:var(--muted);line-height:1.8}
+ul.tick li::before{content:"✓ ";color:var(--green);font-weight:950}
 .note{border:1px dashed #f5c45188;background:#f5c45114;border-radius:16px;padding:17px;color:var(--gold);line-height:1.9}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.stat{text-align:center}.stat b{font-size:34px;color:var(--green);display:block}
-.stars{color:var(--gold);letter-spacing:2px}.avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--green),var(--blue));font-size:26px}
-.work{height:150px;border-radius:16px;display:grid;place-items:center;font-size:52px;background:linear-gradient(135deg,#14532d,#0ea5e9)}
-.timeline{display:flex;gap:0;margin-top:18px}.tstep{flex:1;text-align:center;color:var(--muted);font-size:13px}.tstep i{display:block;width:24px;height:24px;margin:0 auto 8px;border-radius:50%;background:var(--line)}.tstep.on{color:var(--green);font-weight:900}.tstep.on i{background:var(--green)}
-.drawer{position:fixed;inset:0;background:#000a;z-index:40;display:none}.drawer.open{display:block}.panel{position:absolute;top:0;inset-inline-end:0;height:100%;width:min(420px,94vw);background:var(--bg);border-inline-start:1px solid var(--line);padding:22px;overflow:auto}
-.lineitem{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:12px 0}
-.toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translateX(50%);background:var(--green);color:#04150a;font-weight:950;padding:13px 22px;border-radius:14px;z-index:60;display:none;box-shadow:0 12px 35px #0008}
-.chatbox{height:240px;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}.msg{margin:8px 0;padding:10px 13px;border-radius:14px;background:var(--card2);max-width:88%}.msg.me{margin-inline-start:auto;background:#14532d;color:#fff}
-#topBtn{position:fixed;bottom:20px;inset-inline-end:20px;z-index:30;display:none}
+table{width:100%;border-collapse:collapse;margin-top:18px}th,td{border:1px solid var(--line);padding:13px;text-align:center}th{background:var(--card2)}td{color:var(--muted)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px}
+summary{cursor:pointer;font-weight:850}details p{color:var(--muted);line-height:1.9}
+.stars{color:var(--gold);letter-spacing:2px}
+.timeline{display:flex;margin-top:18px}.tstep{flex:1;text-align:center;color:var(--muted);font-size:13px}
+.tstep i{display:block;width:24px;height:24px;margin:0 auto 8px;border-radius:50%;background:var(--line)}
+.tstep.on{color:var(--green);font-weight:900}.tstep.on i{background:var(--green)}
+.drawer{position:fixed;inset:0;background:#000a;z-index:40;display:none}.drawer.open{display:block}
+.panel{position:absolute;top:0;inset-inline-end:0;height:100%;width:min(420px,94vw);background:var(--bg);border-inline-start:1px solid var(--line);padding:24px;overflow:auto}
+.lineitem{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:13px 0}
+.toast{position:fixed;bottom:24px;inset-inline-start:50%;transform:translateX(50%);background:var(--green);color:#04150a;font-weight:950;padding:13px 24px;border-radius:14px;z-index:60;display:none;box-shadow:0 12px 35px #0008;max-width:92vw;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:24px}
+.stepnum{width:44px;height:44px;border-radius:50%;background:var(--green);color:#04150a;font-weight:950;font-size:20px;display:grid;place-items:center;margin-bottom:12px}
+.player{background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:24px;padding:28px;margin-top:24px}
+.pstage{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;min-height:280px}
+.pmock{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center;min-height:250px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.pmock .big{font-size:84px;line-height:1}
+.pbar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:24px}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .15s linear}
+.pctl{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.dots{display:flex;gap:8px;margin-inline-start:auto}
+.dots button{width:14px;height:14px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0}
+.dots button.on{background:var(--green)}
+.fxbig{font-size:32px;font-weight:950;color:var(--green);text-align:center;padding:10px}
+.fxrow{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:7px 2px;font-size:14px;color:var(--muted)}
 .progress{height:12px;background:var(--line);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold))}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);text-align:center;line-height:2}
-.hidden{display:none!important}.check{display:flex;gap:9px;align-items:center;margin:9px 0;color:var(--muted)}.check input{width:auto;margin:0}
-@media(max-width:760px){.links{display:none}.toolbar{grid-template-columns:1fr}.hero{padding-top:48px}table{font-size:13px}}
-@media print{header,.tools,#topBtn,.btn{display:none!important}body{background:#fff;color:#000}}
+.check{display:flex;gap:9px;align-items:center;margin:10px 0;color:var(--muted)}.check input{width:auto;margin:0}
+footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);text-align:center;line-height:2}
+.footlinks{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.footlinks a:hover{color:var(--green)}
+.bottomnav{display:none}
+@media(max-width:820px){
+ .links{display:none}.pdetail,.pstage{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr}
+ .hero{padding-top:44px}table{font-size:13px}
+ .bottomnav{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:35;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+ .bottomnav a{flex:1;text-align:center;color:var(--muted);font-size:12px;font-weight:800;padding:6px 2px;border-radius:10px}
+ .bottomnav a .bi{display:block;font-size:21px;margin-bottom:2px}
+ .bottomnav a.on{color:var(--green)}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
-<div class="logo">متجر <span>فزعة</span></div>
-<nav class="links"><a href="#howto">كيف تطلب؟</a><a href="#packages">الباقات</a><a href="#compare">المقارنة</a><a href="#calculator">الحاسبة</a><a href="#order">الطلب</a><a href="#track">التتبع</a><a href="#portfolio">الأعمال</a><a href="#blog">المدونة</a><a href="#tools">الأدوات</a><a href="#faq">الأسئلة</a></nav>
-<div class="tools"><select id="langSel" class="langsel" onchange="FZ3.setLang(this.value)" title="اللغة / Language"><option value="ar">🇸🇦 العربية</option><option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option><option value="tr">🇹🇷 Türkçe</option><option value="ur">🇵🇰 اردو</option></select>
+<a class="logo" href="#/">متجر <span>فزعة</span></a>
+<nav class="links" id="mainNav"></nav>
+<div class="tools">
+<select class="lang" id="langSel" onchange="setLang(this.value)" title="اللغة / Language">
+<option value="ar">🇸🇦 العربية</option><option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option>
+<option value="es">🇪🇸 Español</option><option value="tr">🇹🇷 Türkçe</option><option value="ur">🇵🇰 اردو</option></select>
 <button class="iconbtn" onclick="toggleTheme()" title="الوضع الليلي/النهاري">🌗</button>
-<button class="iconbtn" onclick="fontSize(1)" title="تكبير الخط">A+</button>
-<button class="iconbtn" onclick="openDrawer('notifDrawer')" title="الإشعارات">🔔<span class="count" id="notifCount">2</span></button>
-<button class="iconbtn" onclick="openDrawer('cartDrawer')" title="السلة">🛒<span class="count" id="cartCount">0</span></button>
+<button class="iconbtn" onclick="openCart()" title="السلة">🛒<span class="count" id="cartCount">0</span></button>
 </div></div></header>
 
-<main>
-<div class="wrap hero">
-<span class="badge">● متاح للطلبات الآن — منتجات رقمية وتجهيز سيرفرات Discord</span>
-<h1>سيرفرك مرتب…<br>من أول يوم</h1>
-<p>هوية بصرية، قنوات ورتب وصلاحيات، بوتات وتذاكر، ودعم بعد التسليم. اختر باقتك أو صمّم باقة مخصصة، والسعر النهائي يُؤكَّد معك قبل التنفيذ.</p>
-<div class="row" style="max-width:680px;margin:24px auto 0">
-<input id="heroSearch" placeholder="🔎 ابحث عن خدمة… مثال: بوتات، هوية، تذاكر" oninput="syncSearch(this.value)">
-<button class="btn" style="margin:0" onclick="document.getElementById('packages').scrollIntoView()">ابحث</button>
-</div>
-<a class="btn gold" href="#order">طلب سريع ⚡</a> <a class="btn ghost" href="#calculator">احسب احتياجك</a>
-</div>
+<main><div class="wrap" id="app"></div></main>
 
-<section><div class="wrap"><div class="stats">
-<div class="card stat"><b data-count="40">0</b>ميزة في الموقع</div>
-<div class="card stat"><b data-count="12">0</b>خدمة متاحة</div>
-<div class="card stat"><b data-count="24">0</b>ساعة دعم ومتابعة</div>
-<div class="card stat"><b data-count="100">0</b>% تأكيد قبل الدفع</div>
-</div></div></section>
+<footer><div class="wrap">
+<div class="logo" style="font-size:22px">متجر <span>فزعة</span></div>
+<p id="footText"></p>
+<div class="footlinks" id="footLinks"></div>
+</div></footer>
 
-<style>
-.howto-player{background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:24px;padding:28px;margin-top:22px;overflow:hidden}
-.howto-stage{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;min-height:300px}
-.howto-mock{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center;min-height:270px;display:flex;flex-direction:column;justify-content:center;gap:14px}
-.howto-mock .big{font-size:84px;line-height:1}
-.howto-mock .mockbtn{background:var(--green);color:#04150a;font-weight:950;border-radius:14px;padding:12px 22px;display:inline-block;margin:auto}
-.howto-step{display:inline-block;border:1px solid #22c55e66;color:#4ade80;padding:5px 14px;border-radius:999px;font-weight:850}
-.howto-stage h3{font-size:38px;margin:14px 0 6px}
-.howto-stage ul{list-style:none;padding:0;margin:16px 0 0}
-.howto-stage li{padding:8px 0;color:var(--muted);font-size:17px}
-.howto-stage li::before{content:"✓ ";color:var(--green);font-weight:950}
-.howto-bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:24px}
-.howto-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .2s linear}
-.howto-ctl{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
-.howto-dots{display:flex;gap:8px;margin-inline-start:auto}
-.howto-dots button{width:14px;height:14px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0}
-.howto-dots button.on{background:var(--green)}
-.howto-fade{animation:howtoFade .5s ease}
-@keyframes howtoFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media(max-width:760px){.howto-stage{grid-template-columns:1fr}.howto-stage h3{font-size:30px}}
-</style>
-<section id="howto"><div class="wrap">
-<h2>🎬 كيف تطلب من متجر فزعة؟</h2>
-<p class="sub">مقطع شرح متحرك داخل الموقع — خمس خطوات بسيطة، والسعر يُؤكَّد معك قبل أي دفع.</p>
-<div class="howto-player">
-<div class="howto-stage" id="howtoStage"></div>
-<div class="howto-bar"><i id="howtoBar"></i></div>
-<div class="howto-ctl">
-<button class="btn small" id="howtoPlay" onclick="howtoToggle()">⏸️ إيقاف</button>
-<button class="btn small ghost" onclick="howtoGo(howtoI-1)">→ السابق</button>
-<button class="btn small ghost" onclick="howtoGo(howtoI+1)">التالي ←</button>
-<a class="btn small gold" href="#order">ابدأ الطلب الآن ⚡</a>
-<div class="howto-dots" id="howtoDots"></div>
-</div>
-</div>
-<noscript><div class="grid">
-<div class="card"><h3>١) اختر باقتك</h3><p>تصفّح الباقات وأضف اللي يناسبك للسلة.</p></div>
-<div class="card"><h3>٢) قارن واحسب</h3><p>قارن الباقات وجرّب حاسبة الاحتياج ومحوّل العملات.</p></div>
-<div class="card"><h3>٣) عبِّ طلبك</h3><p>اسمك في Discord والباقة وتفاصيل احتياجك.</p></div>
-<div class="card"><h3>٤) أكّد واستلم رقمك</h3><p>السعر يُؤكَّد قبل الدفع، ويطلع لك رقم طلب.</p></div>
-<div class="card"><h3>٥) تتبّع واطمئن</h3><p>تتبّع برقم الطلب، مع دعم وضمان بعد التسليم.</p></div>
-</div></noscript>
-</div></section>
+<nav class="bottomnav" id="bottomNav"></nav>
+
+<div class="drawer" id="cartDrawer"><div class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h2 id="cartTitle">🛒 سلة التسوق</h2>
+<button class="iconbtn" onclick="closeCart()">✕</button></div>
+<div id="cartItems"></div>
+<div id="cartFoot"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
 <script>
-var HOWTO=[
-{step:"الخطوة ١",icon:"🛍️",title:"اختر باقتك",sub:"تصفّح الباقات والخدمات",lines:["ابحث عن الخدمة اللي تحتاجها","صفِّ حسب القسم: هويات، سيرفر، بوتات","اضغط «أضف للسلة»"],btn:"أضف للسلة"},
-{step:"الخطوة ٢",icon:"🧮",title:"قارن واحسب",sub:"قبل ما تقرر",lines:["قارن بين الباقات في جدول واحد","جرّب حاسبة الاحتياج لباقة مخصصة","حوّل العملة: ريال ودولار وغيرها"],btn:"احسب احتياجك"},
-{step:"الخطوة ٣",icon:"📝",title:"عبِّ طلبك",sub:"في قسم «طلب سريع»",lines:["اكتب اسمك في Discord","اختر الباقة واشرح احتياجك","عندك كوبون؟ طبّقه قبل الإرسال"],btn:"إرسال الطلب"},
-{step:"الخطوة ٤",icon:"✅",title:"أكّد واستلم رقمك",sub:"بدون مفاجآت",lines:["السعر يُؤكَّد معك قبل أي دفع","تفاصيل الدفع توصلك بعد التأكيد","يطلع لك رقم طلب للتتبع"],btn:"تم التأكيد"},
-{step:"الخطوة ٥",icon:"📦",title:"تتبّع واطمئن",sub:"معك لين التسليم وبعده",lines:["تتبّع طلبك برقمه في الموقع","دردشة دعم لأي سؤال","ضمان إصلاح للإعدادات المسلّمة"],btn:"تتبّع الطلب"}];
-var howtoI=0,howtoPlaying=true,howtoT=0,howtoTimer=null;
-function howtoRender(){
- var s=HOWTO[howtoI],st=document.getElementById("howtoStage");
- st.innerHTML='<div class="howto-fade"><span class="howto-step">'+s.step+'</span><h3>'+s.title+'</h3><p class="sub">'+s.sub+'</p><ul>'+s.lines.map(function(l){return "<li>"+l+"</li>"}).join("")+'</ul></div>'
- +'<div class="howto-mock howto-fade"><div class="big">'+s.icon+'</div><div class="mockbtn">'+s.btn+'</div><p class="sub">متجر فزعة — السعر عند الطلب</p></div>';
- document.getElementById("howtoDots").innerHTML=HOWTO.map(function(_,i){return '<button class="'+(i===howtoI?"on":"")+'" onclick="howtoGo('+i+')" aria-label="خطوة '+(i+1)+'"></button>'}).join("");
- howtoT=0;howtoBar();
-}
-function howtoBar(){document.getElementById("howtoBar").style.width=((howtoI+howtoT/50)/HOWTO.length*100)+"%"}
-function howtoGo(i){howtoI=(i+HOWTO.length)%HOWTO.length;howtoRender()}
-function howtoToggle(){howtoPlaying=!howtoPlaying;document.getElementById("howtoPlay").textContent=howtoPlaying?"⏸️ إيقاف":"▶️ تشغيل"}
-howtoRender();
-howtoTimer=setInterval(function(){if(!howtoPlaying)return;howtoT++;if(howtoT>=50){howtoGo(howtoI+1)}else{howtoBar()}},100);
-</script>
-
-<section id="offers"><div class="wrap">
-<h2>🔥 عروض فلاش</h2><p class="sub">عرض الأسبوع ينتهي خلال <b id="countdown" style="color:var(--gold)">--:--:--</b> — استخدم كوبون <b>FAZAA10</b> عند الطلب.</p>
-<div class="grid">
-<div class="card"><span class="tag">الأكثر طلباً</span><h3>تجهيز + هوية</h3><p>اجمع الباقتين وخذ أولوية تنفيذ ودعماً ممتداً.</p><button class="btn small" onclick="addToCart('combo')">أضف للسلة</button></div>
-<div class="card"><span class="tag">جديد</span><h3>مراجعة سيرفر مجانية</h3><p>نراجع ترتيب سيرفرك ونقترح التحسينات قبل ما تطلب.</p><button class="btn small" onclick="addToCart('review')">اطلب المراجعة</button></div>
-<div class="card"><span class="tag">إحالة</span><h3>ادعُ صاحبك</h3><p>شارك كود الإحالة واجمع نقاط ولاء مع كل طلب.</p><a class="btn small ghost" href="#loyalty">كودي</a></div>
-</div></div></section>
-
-<section id="packages"><div class="wrap">
-<h2>الباقات والخدمات</h2><p class="sub">ابحث، صفِّ حسب القسم، ورتّب النتائج. كل الأسعار <b>عند الطلب</b> وتُؤكَّد قبل التنفيذ.</p>
-<div class="toolbar">
-<input id="search" placeholder="🔎 بحث فوري…" oninput="renderProducts()">
-<select id="filter" onchange="renderProducts()"><option value="all">كل الأقسام</option><option value="identity">الهويات</option><option value="server">تجهيز السيرفر</option><option value="bots">البوتات</option><option value="extra">إضافات</option></select>
-<select id="sort" onchange="renderProducts()"><option value="pop">الأكثر شعبية</option><option value="name">الاسم</option><option value="points">نقاط الولاء</option></select>
-</div>
-<div class="grid" id="products"></div>
-<p class="sub" id="recent"></p>
-</div></section>
-
-<section id="compare"><div class="wrap">
-<h2>⚖️ مقارنة الباقات</h2><p class="sub">قارن بسرعة واختر الأنسب لمشروعك.</p>
-<div style="overflow:auto"><table>
-<tr><th>الميزة</th><th>الهويات</th><th>تجهيز السيرفر</th><th>المخصصة</th></tr>
-<tr><td>شعار وبنر</td><td>✅</td><td>➖</td><td>اختياري</td></tr>
-<tr><td>قنوات ورتب وصلاحيات</td><td>➖</td><td>✅</td><td>اختياري</td></tr>
-<tr><td>بوتات وتذاكر</td><td>➖</td><td>✅</td><td>اختياري</td></tr>
-<tr><td>دعم بعد التسليم</td><td>✅</td><td>✅</td><td>✅</td></tr>
-<tr><td>أولوية تنفيذ</td><td>➖</td><td>✅</td><td>✅</td></tr>
-<tr><td>السعر</td><td colspan="3">عند الطلب — يُؤكَّد قبل الدفع</td></tr>
-</table></div></div></section>
-
-<section id="calculator"><div class="wrap">
-<h2>🧮 حاسبة الاحتياج وباقة مخصصة</h2><p class="sub">اختر ما تحتاجه ونحسب لك حجم العمل بنقاط تقدير، ثم أضفه كطلب مخصص.</p>
-<div class="grid"><div class="card">
-<label>عدد القنوات التقريبي</label><input type="range" id="calcChannels" min="5" max="100" value="25" oninput="calc()"><b id="calcChannelsVal">25</b>
-<label>عدد الرتب</label><input type="range" id="calcRoles" min="3" max="40" value="10" oninput="calc()"><b id="calcRolesVal">10</b>
-<label class="check"><input type="checkbox" id="calcIdentity" onchange="calc()"> هوية بصرية كاملة</label>
-<label class="check"><input type="checkbox" id="calcBots" checked onchange="calc()"> إعداد بوتات</label>
-<label class="check"><input type="checkbox" id="calcTickets" checked onchange="calc()"> نظام تذاكر</label>
-<label class="check"><input type="checkbox" id="calcRush" onchange="calc()"> تنفيذ مستعجل</label>
-</div>
-<div class="card"><h3>تقدير حجم العمل</h3><p style="font-size:42px;color:var(--gold);font-weight:950" id="calcResult">0</p><p>نقطة تقدير — السعر النهائي عند الطلب بعد مراجعة احتياجك.</p>
-<div class="progress"><i id="calcBar" style="width:20%"></i></div>
-<button class="btn" onclick="addCustom()">أضف الباقة المخصصة للسلة</button></div>
-</div></div></section>
-
-<section id="order"><div class="wrap">
-<h2>⚡ طلب سريع وإتمام الطلب</h2><p class="sub">عبِّ بياناتك، طبِّق كوبوناً إن وجد، وسيتولد رقم طلب للتتبع. تفاصيل الدفع تُرسل بعد تأكيد الطلب حفاظاً على الأمان.</p>
-<div class="grid"><form class="card" id="orderForm">
-<label>اسمك في Discord</label><input id="ordName" required placeholder="مثال: username">
-<label>الباقة</label><select id="ordPack"><option>باقة الهويات</option><option>باقة تجهيز السيرفر</option><option>باقة مخصصة</option><option>من السلة</option></select>
-<label>كوبون خصم</label><div class="row"><input id="coupon" placeholder="FAZAA10"><button type="button" class="btn ghost" style="margin:0" onclick="applyCoupon()">تطبيق</button></div>
-<p class="sub" id="couponMsg"></p>
-<label>تفاصيل طلبك</label><textarea id="ordNotes" rows="3" placeholder="اشرح احتياجك باختصار…"></textarea>
-<label>كود إحالة (اختياري)</label><input id="ordRef" placeholder="FZ-XXXX">
-<button class="btn" type="submit">إرسال الطلب</button>
-</form>
-<div class="card"><h3>ملخصك</h3><div id="summary">سلتك فارغة حالياً.</div>
-<button class="btn ghost small" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
-<button class="btn ghost small" onclick="shareSite()">🔗 مشاركة الموقع</button>
-<div id="lastOrder"></div></div>
-</div></div></section>
-
-<section id="track"><div class="wrap">
-<h2>📦 تتبع الطلب وسجل الطلبات</h2><p class="sub">أدخل رقم طلبك (مثال FZ-123456) لعرض حالته.</p>
-<div class="row" style="max-width:640px"><input id="trackId" placeholder="رقم الطلب"><button class="btn" style="margin:0" onclick="trackOrder()">تتبع</button></div>
-<div id="trackResult"></div><div class="grid" id="orderHistory"></div>
-</div></section>
-
-<section id="loyalty"><div class="wrap">
-<h2>🏆 الولاء والمحفظة والإحالة</h2>
-<div class="grid">
-<div class="card"><div class="icon">⭐</div><h3>نقاط الولاء</h3><p style="font-size:36px;color:var(--gold);font-weight:950" id="points">0</p><p>تكسب نقاطاً مع كل طلب، وتستبدلها بمزايا عند التأكيد.</p><div class="progress"><i id="pointsBar" style="width:0%"></i></div><p class="sub" id="pointsNext"></p></div>
-<div class="card"><div class="icon">👛</div><h3>المحفظة</h3><p>رصيدك المحفوظ محلياً للعرض: <b id="wallet">0</b> نقطة رصيد.</p><button class="btn small" onclick="topWallet()">اشحن 50 نقطة تجريبية</button><button class="btn small ghost" onclick="spendWallet()">استخدم الرصيد</button></div>
-<div class="card"><div class="icon">🎁</div><h3>برنامج الإحالة</h3><p>كودك الخاص:</p><p style="font-size:26px;font-weight:950;color:var(--green)" id="refCode">FZ-0000</p><button class="btn small" onclick="copyRef()">نسخ الكود</button></div>
-<div class="card"><div class="icon">🎟️</div><h3>بطاقة هدية</h3><input id="gift" placeholder="أدخل كود البطاقة"><button class="btn small" onclick="checkGift()">تحقق</button><p class="sub" id="giftMsg"></p></div>
-</div></div></section>
-
-<section id="portfolio"><div class="wrap">
-<h2>🖼️ معرض الأعمال</h2><p class="sub">نماذج من نوعية الشغل اللي نقدمه.</p>
-<div class="grid" id="works"></div>
-</div></section>
-
-<section id="reviews"><div class="wrap">
-<h2>💬 التقييمات وشهادات العملاء</h2>
-<div class="grid" id="reviewList"></div>
-<form class="card" id="reviewForm" style="margin-top:20px"><h3>قيّم تجربتك</h3>
-<div class="row"><input id="revName" required placeholder="اسمك"><select id="revStars"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option></select></div>
-<textarea id="revText" required rows="2" placeholder="رأيك…"></textarea><button class="btn small">نشر التقييم</button></form>
-</div></section>
-
-<section id="support"><div class="wrap">
-<h2>🛟 الدعم والضمان</h2>
-<div class="grid">
-<div class="card"><h3>دردشة دعم فورية</h3><div class="chatbox" id="chatBox"><div class="msg">هلا فيك في متجر فزعة 👋 اسألني عن الباقات أو الطلب أو الضمان.</div></div>
-<div class="row" style="margin-top:10px"><input id="chatInput" placeholder="اكتب سؤالك…" onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" style="margin:0" onclick="sendChat()">إرسال</button></div></div>
-<div class="card"><h3>🛡️ الضمان ومطالبة</h3><p>نضمن إصلاح أي خلل في الإعدادات اللي سلّمناها خلال فترة الدعم المتفق عليها.</p>
-<form id="warrantyForm"><input id="warOrder" required placeholder="رقم الطلب"><textarea id="warText" required rows="3" placeholder="اشرح المشكلة…"></textarea><button class="btn small">رفع مطالبة ضمان</button></form><p class="sub" id="warMsg"></p></div>
-</div></div></section>
-
-<section id="blog"><div class="wrap">
-<h2>📝 المدونة</h2><p class="sub">نصائح سريعة لسيرفر مرتب وآمن.</p>
-<div class="grid" id="posts"></div>
-</div></section>
-
-<section id="about"><div class="wrap">
-<h2>من نحن</h2><p class="sub" style="max-width:820px">متجر فزعة متخصص في المنتجات الرقمية وتجهيز سيرفرات Discord: هويات بصرية، ترتيب قنوات ورتب وصلاحيات، إعداد بوتات وتذاكر، مع تنفيذ سريع ودعم بعد التسليم وتجربة شراء سهلة وآمنة.</p>
-<div class="grid">
-<div class="card"><div class="icon">⚡</div><h3>تنفيذ سريع</h3><p>نبدأ بسرعة ونسلّم بجودة.</p></div>
-<div class="card"><div class="icon">🔒</div><h3>أمان وصلاحيات</h3><p>ترتيب يحمي سيرفرك من العبث.</p></div>
-<div class="card"><div class="icon">🤝</div><h3>دعم مستمر</h3><p>معك بعد التسليم لأي تعديل.</p></div>
-<div class="card"><div class="icon">✉️</div><h3>النشرة البريدية</h3><input id="newsEmail" type="email" placeholder="بريدك الإلكتروني"><button class="btn small" onclick="subscribe()">اشترك</button><p class="sub" id="newsMsg"></p></div>
-</div></div></section>
-
-<section id="faq"><div class="wrap">
-<h2>الأسئلة الشائعة</h2>
-<details><summary>كم تستغرق مدة التنفيذ؟</summary><p>تعتمد على حجم الباقة، ونأكّد لك المدة قبل البدء.</p></details>
-<details><summary>هل تطوّرون سيرفراً موجوداً؟</summary><p>نعم، نرتّبه ونضيف الناقص بدون خسارة أعضائك أو محتواك.</p></details>
-<details><summary>كيف أدفع؟</summary><p>تفاصيل الدفع تُرسل لك بعد تأكيد الطلب، والسعر يُؤكَّد قبل أي دفع.</p></details>
-<details><summary>فيه ضمان ودعم؟</summary><p>نعم، دعم وضمان إصلاح للإعدادات المسلّمة خلال الفترة المتفق عليها.</p></details>
-<details><summary>كيف أتتبع طلبي؟</summary><p>برقم الطلب اللي يطلع لك بعد الإرسال، من قسم التتبع في هذا الموقع.</p></details>
-</div></section>
-<style>
-.fz3grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:20px}
-.fz3card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px}
-.fz3card h3{margin:0 0 8px;font-size:18px}.fz3card p{color:var(--muted);font-size:14px;line-height:1.8}
-.fz3out{white-space:pre-wrap;word-break:break-word;background:var(--card2);border:1px dashed var(--line);border-radius:10px;padding:10px;margin-top:8px;font-size:14px;line-height:1.85;min-height:22px}
-.fz3big{font-size:34px;font-weight:950;color:var(--green);text-align:center;padding:8px}
-.langsel{width:auto;margin:0;padding:8px 10px;border-radius:12px;font-weight:800}
-.fxrow{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:7px 2px;font-size:14px}
-.swatches{display:flex;gap:8px;flex-wrap:wrap}.sw{width:52px;height:52px;border-radius:12px;border:1px solid var(--line);cursor:pointer}
-.checkline{display:block;padding:6px 0;color:var(--muted)}
-</style>
-<section id="tools"><div class="wrap">
-<h2 data-i18n="toolsTitle">🧰 أدوات تفيدك قبل الطلب</h2>
-<p class="sub" data-i18n="toolsSub">محوّل عملات دول، تقدير مدة التنفيذ، فحص جاهزية سيرفرك، وتجهيز ملخص طلبك — كلها مجاناً داخل الموقع.</p>
-
-<div class="card" style="margin-top:22px">
-<h3 data-i18n="fxTitle">💱 محوّل عملات الدول</h3>
-<p class="sub" data-i18n="fxSub">حوّل بين الريال السعودي وعملات الدول. الأسعار تقريبية للاسترشاد فقط، والسعر النهائي لطلبك يُؤكَّد عند الطلب.</p>
-<div class="row">
-<div><label data-i18n="amount">المبلغ</label><input id="fxAmt" type="number" value="100" min="0" oninput="FZ3.fx()"></div>
-<div><label data-i18n="from">من عملة</label><select id="fxFrom" onchange="FZ3.fx()"></select></div>
-<div><label data-i18n="to">إلى عملة</label><select id="fxTo" onchange="FZ3.fx()"></select></div>
-</div>
-<div class="row">
-<button class="btn small" onclick="FZ3.swap()" data-i18n="swap">⇄ عكس العملتين</button>
-<button class="btn small ghost" onclick="FZ3.fxQuick(50)">50</button>
-<button class="btn small ghost" onclick="FZ3.fxQuick(100)">100</button>
-<button class="btn small ghost" onclick="FZ3.fxQuick(500)">500</button>
-<button class="btn small ghost" onclick="FZ3.fxQuick(1000)">1000</button>
-<button class="btn small ghost" onclick="FZ3.copyFx()" data-i18n="copyResult">نسخ النتيجة</button>
-</div>
-<div class="fz3big" id="fxResult">—</div>
-<div id="fxTable"></div>
-</div>
-
-<div class="fz3grid" id="fz3grid"></div>
-</div></section>
-<script>
-(function(){
 "use strict";
-var $=function(id){return document.getElementById(id)};
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function copy(t){if(navigator.clipboard)navigator.clipboard.writeText(t);return t+"\n\n✅ نُسخ، الصقه وين ما تبي."}
-function out(id,t){$(id).textContent=t}
-function val(id){var e=$(id);return e?e.value.trim():""}
-function num(id,d){var n=parseFloat(val(id));return isNaN(n)?(d||0):n}
-var F={};window.FZ3=F;
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem('fazaa_'+k));return v??d}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('fazaa_'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* ===== محوّل عملات الدول (أسعار تقريبية مقابل الريال السعودي) ===== */
-var CUR=[
-["SAR","🇸🇦 ريال سعودي",1],["USD","🇺🇸 دولار أمريكي",0.2667],["EUR","🇪🇺 يورو",0.245],
+/* ===== الأقسام والمنتجات ===== */
+const CATS=[
+{id:'identity',icon:'🎨',ar:'الهويات البصرية',en:'Visual identity',desc:'شعارات وبنرات وألوان متناسقة لسيرفرك.'},
+{id:'server',icon:'🛠️',ar:'تجهيز السيرفر',en:'Server setup',desc:'قنوات ورتب وصلاحيات مرتبة وآمنة.'},
+{id:'bots',icon:'🤖',ar:'البوتات والتذاكر',en:'Bots & tickets',desc:'بوتات مضبوطة ونظام دعم منظم.'},
+{id:'extra',icon:'⭐',ar:'خدمات إضافية',en:'Extra services',desc:'مراجعة ودعم ممتد وباقات مخصصة.'}];
+const PRODUCTS=[
+{id:'identity',cat:'identity',icon:'🎨',pop:9,name:'باقة الهويات',en:'Identity package',
+ desc:'شعار وبنر وألوان وخطوط وصور قنوات متناسقة.',endesc:'Logo, banner, colors, fonts and matching channel art.',
+ includes:['شعار احترافي بأحجام متعددة','بنر سيرفر وقوالب إعلانات','لوحة ألوان وخطوط متناسقة','صور وأيقونات قنوات'],time:'حسب حجم الهوية، يُؤكَّد قبل البدء'},
+{id:'logo',cat:'identity',icon:'✏️',pop:5,name:'شعار فقط',en:'Logo only',
+ desc:'شعار احترافي بألوان هويتك وبأحجام متعددة.',endesc:'A professional logo in your brand colors, multiple sizes.',
+ includes:['تصميم شعار واحد مع تعديلات','نسخ بأحجام للسيرفر والبروفايل','ملفات جاهزة للرفع مباشرة'],time:'تنفيذ سريع، يُؤكَّد قبل البدء'},
+{id:'banner',cat:'identity',icon:'🖼️',pop:5,name:'بنر وإعلانات',en:'Banner & ads',
+ desc:'بنر سيرفر وقوالب إعلانات جاهزة.',endesc:'Server banner and ready announcement templates.',
+ includes:['بنر سيرفر بمقاس Discord','قوالب إعلانات قابلة للتعديل','تناسق كامل مع ألوان هويتك'],time:'تنفيذ سريع، يُؤكَّد قبل البدء'},
+{id:'server',cat:'server',icon:'🛠️',pop:10,name:'باقة تجهيز السيرفر',en:'Server setup package',
+ desc:'قنوات وتصنيفات ورتب وصلاحيات وبوتات وتذاكر وقوانين.',endesc:'Channels, categories, roles, permissions, bots, tickets and rules.',
+ includes:['ترتيب قنوات وتصنيفات كامل','هيكل رتب وصلاحيات آمن','إعداد بوتات أساسية','نظام تذاكر دعم','قوانين ورسائل ترحيب جاهزة'],time:'حسب حجم السيرفر، يُؤكَّد قبل البدء'},
+{id:'combo',cat:'server',icon:'👑',pop:8,name:'تجهيز + هوية',en:'Setup + identity',
+ desc:'الباقتان معاً مع أولوية تنفيذ ودعم ممتد.',endesc:'Both packages together with priority delivery and extended support.',
+ includes:['كل ما في باقة تجهيز السيرفر','كل ما في باقة الهويات','أولوية في جدول التنفيذ','دعم ممتد بعد التسليم'],time:'أولوية تنفيذ، المدة تُؤكَّد قبل البدء'},
+{id:'roles',cat:'server',icon:'🛡️',pop:6,name:'الرتب والصلاحيات',en:'Roles & permissions',
+ desc:'هيكل رتب آمن يمنع العبث ويحمي سيرفرك.',endesc:'A safe role structure that protects your server.',
+ includes:['مراجعة صلاحيات كل رتبة','ترتيب هرمية الرتب','إغلاق ثغرات الصلاحيات الخطرة','رتب فريق وإشراف واضحة'],time:'تنفيذ سريع، يُؤكَّد قبل البدء'},
+{id:'bots',cat:'bots',icon:'🤖',pop:7,name:'إعداد البوتات',en:'Bot setup',
+ desc:'بوتات ترحيب وحماية وموسيقى وإدارة، مضبوطة على سيرفرك.',endesc:'Welcome, protection, music and management bots tuned to your server.',
+ includes:['اختيار البوتات المناسبة لاحتياجك','ضبط الترحيب والحماية','صلاحيات بوتات آمنة','شرح سريع لأهم الأوامر'],time:'حسب عدد البوتات، يُؤكَّد قبل البدء'},
+{id:'tickets',cat:'bots',icon:'🎫',pop:6,name:'نظام التذاكر',en:'Ticket system',
+ desc:'لوحة تذاكر وأقسام دعم وصلاحيات فريق مرتبة.',endesc:'Ticket panel, support sections and tidy team permissions.',
+ includes:['لوحة فتح تذاكر جاهزة','أقسام دعم حسب نوع الطلب','صلاحيات فريق الدعم','أرشفة وإغلاق منظم للتذاكر'],time:'تنفيذ سريع، يُؤكَّد قبل البدء'},
+{id:'review',cat:'extra',icon:'🔍',pop:4,name:'مراجعة سيرفر',en:'Server review',
+ desc:'فحص شامل واقتراحات تحسين قبل التطوير.',endesc:'A full check with improvement suggestions before upgrading.',
+ includes:['فحص القنوات والرتب والصلاحيات','فحص البوتات والإعدادات','قائمة تحسينات مرتبة بالأولوية'],time:'تقرير سريع، يُؤكَّد قبل البدء'},
+{id:'support+',cat:'extra',icon:'🤝',pop:4,name:'دعم ممتد',en:'Extended support',
+ desc:'متابعة وتعديلات إضافية بعد التسليم.',endesc:'Follow-up and extra tweaks after delivery.',
+ includes:['متابعة بعد التسليم','تعديلات إضافية على الإعدادات','رد أولوية على الاستفسارات'],time:'فترة الدعم تُتفق عند الطلب'},
+{id:'custom',cat:'extra',icon:'⭐',pop:7,name:'باقة مخصصة',en:'Custom package',
+ desc:'ركّب باقتك على مقاس مشروعك من الحاسبة.',endesc:'Build a package tailored to your project with the calculator.',
+ includes:['اختر فقط ما تحتاجه','تقدير فوري لحجم العمل','سعر يُؤكَّد قبل التنفيذ'],time:'حسب اختياراتك، يُؤكَّد قبل البدء'},
+{id:'rush',cat:'extra',icon:'⚡',pop:3,name:'تنفيذ مستعجل',en:'Rush delivery',
+ desc:'أولوية قصوى في جدول التنفيذ.',endesc:'Top priority in the delivery queue.',
+ includes:['تقديم طلبك لأول الجدول','متابعة مكثفة حتى التسليم'],time:'يُضاف لأي باقة ثانية'}];
+const prod=id=>PRODUCTS.find(p=>p.id===id);
+const catOf=id=>CATS.find(c=>c.id===id);
+
+/* ===== اللغات ===== */
+const I18N={
+ar:{home:'الرئيسية',store:'المتجر',howto:'كيف تطلب؟',track:'تتبع الطلب',support:'الدعم',cart:'سلة التسوق',
+ badge:'● متاح للطلبات الآن — منتجات رقمية وتجهيز سيرفرات Discord',heroT:'سيرفرك مرتب…<br>من أول يوم',
+ heroP:'هوية بصرية، قنوات ورتب وصلاحيات، بوتات وتذاكر، ودعم بعد التسليم. اختر باقتك أو صمّم باقة مخصصة، والسعر النهائي يُؤكَّد معك قبل التنفيذ.',
+ shopNow:'تصفّح المتجر 🛍️',howBtn:'كيف تطلب؟ 🎬',catsT:'أقسام المتجر',catsS:'اختر القسم وتصفّح منتجاته في صفحته الخاصة.',
+ featT:'الأكثر طلباً',featS:'باقات يختارها أغلب عملائنا.',whyT:'ليش متجر فزعة؟',
+ priceReq:'السعر عند الطلب',addCart:'🛒 أضف للسلة',details:'التفاصيل',orderNow:'⚡ اطلب الآن',
+ storeT:'المتجر',storeS:'كل منتج له صفحته الخاصة بالتفاصيل. الأسعار عند الطلب وتُؤكَّد قبل التنفيذ.',
+ all:'كل الأقسام',searchPh:'🔎 ابحث عن خدمة…',sortPop:'الأكثر شعبية',sortName:'الاسم',
+ includes:'وش تشمل؟',delivery:'مدة التنفيذ',related:'منتجات مشابهة',backStore:'← رجوع للمتجر',homeCrumb:'الرئيسية',
+ added:'أُضيف للسلة: ',emptyCart:'سلتك فارغة.',checkout:'إتمام الطلب ←',clearCart:'إفراغ السلة',remove:'حذف',
+ foot:'هويات بصرية وتجهيز سيرفرات Discord — تنفيذ سريع ودعم بعد التسليم. السعر عند الطلب ويُؤكَّد قبل الدفع.'},
+en:{home:'Home',store:'Store',howto:'How to order',track:'Track order',support:'Support',cart:'Cart',
+ badge:'● Taking orders now — digital products & Discord server setup',heroT:'Your server, organized…<br>from day one',
+ heroP:'Visual identity, channels, roles & permissions, bots & tickets, and after-delivery support. Final price is confirmed before we start.',
+ shopNow:'Browse the store 🛍️',howBtn:'How to order 🎬',catsT:'Store categories',catsS:'Pick a category and browse its products on their own page.',
+ featT:'Most popular',featS:'Packages most customers choose.',whyT:'Why Fazaa Store?',
+ priceReq:'Price on request',addCart:'🛒 Add to cart',details:'Details',orderNow:'⚡ Order now',
+ storeT:'Store',storeS:'Every product has its own page with full details. Prices are confirmed before we start.',
+ all:'All categories',searchPh:'🔎 Search services…',sortPop:'Most popular',sortName:'Name',
+ includes:'What is included?',delivery:'Delivery time',related:'Related products',backStore:'← Back to store',homeCrumb:'Home',
+ added:'Added to cart: ',emptyCart:'Your cart is empty.',checkout:'Checkout ←',clearCart:'Clear cart',remove:'Remove',
+ foot:'Visual identities and Discord server setup — fast delivery and after-delivery support. Price confirmed before payment.'},
+fr:{home:'Accueil',store:'Boutique',howto:'Commander',track:'Suivi',support:'Support',cart:'Panier',
+ badge:'● Commandes ouvertes — produits numériques & serveurs Discord',heroT:'Votre serveur, organisé…<br>dès le premier jour',
+ heroP:'Identité visuelle, canaux, rôles et permissions, bots et tickets, support après livraison. Prix final confirmé avant le début.',
+ shopNow:'Voir la boutique 🛍️',howBtn:'Comment commander 🎬',catsT:'Catégories',catsS:'Choisissez une catégorie et ses produits.',
+ featT:'Les plus demandés',featS:'Les formules préférées de nos clients.',whyT:'Pourquoi Fazaa ?',
+ priceReq:'Prix sur demande',addCart:'🛒 Ajouter',details:'Détails',orderNow:'⚡ Commander',
+ storeT:'Boutique',storeS:'Chaque produit a sa page détaillée. Prix confirmés avant le début.',
+ all:'Toutes catégories',searchPh:'🔎 Rechercher…',sortPop:'Popularité',sortName:'Nom',
+ includes:'Contenu',delivery:'Délai',related:'Produits similaires',backStore:'← Retour',homeCrumb:'Accueil',
+ added:'Ajouté : ',emptyCart:'Panier vide.',checkout:'Commander ←',clearCart:'Vider',remove:'Retirer',
+ foot:'Identités visuelles et serveurs Discord — livraison rapide et support. Prix confirmé avant paiement.'},
+es:{home:'Inicio',store:'Tienda',howto:'Cómo pedir',track:'Seguimiento',support:'Soporte',cart:'Carrito',
+ badge:'● Pedidos abiertos — productos digitales y servidores de Discord',heroT:'Tu servidor, organizado…<br>desde el primer día',
+ heroP:'Identidad visual, canales, roles y permisos, bots y tickets, soporte tras la entrega. Precio final confirmado antes de empezar.',
+ shopNow:'Ver la tienda 🛍️',howBtn:'Cómo pedir 🎬',catsT:'Categorías',catsS:'Elige una categoría y sus productos.',
+ featT:'Los más pedidos',featS:'Los paquetes favoritos de los clientes.',whyT:'¿Por qué Fazaa?',
+ priceReq:'Precio a consultar',addCart:'🛒 Añadir',details:'Detalles',orderNow:'⚡ Pedir ahora',
+ storeT:'Tienda',storeS:'Cada producto tiene su página con detalles. Precios confirmados antes de empezar.',
+ all:'Todas las categorías',searchPh:'🔎 Buscar…',sortPop:'Popularidad',sortName:'Nombre',
+ includes:'Qué incluye',delivery:'Plazo',related:'Productos similares',backStore:'← Volver',homeCrumb:'Inicio',
+ added:'Añadido: ',emptyCart:'Carrito vacío.',checkout:'Finalizar ←',clearCart:'Vaciar',remove:'Quitar',
+ foot:'Identidades visuales y servidores de Discord — entrega rápida y soporte. Precio confirmado antes del pago.'},
+tr:{home:'Ana sayfa',store:'Mağaza',howto:'Nasıl sipariş',track:'Takip',support:'Destek',cart:'Sepet',
+ badge:'● Sipariş alınıyor — dijital ürünler ve Discord sunucu kurulumu',heroT:'Sunucunuz, ilk günden<br>düzenli…',
+ heroP:'Görsel kimlik, kanallar, roller ve izinler, botlar ve biletler, teslim sonrası destek. Nihai fiyat başlamadan onaylanır.',
+ shopNow:'Mağazaya bak 🛍️',howBtn:'Nasıl sipariş 🎬',catsT:'Kategoriler',catsS:'Bir kategori seçin ve ürünlerine bakın.',
+ featT:'En çok istenenler',featS:'Müşterilerin en çok seçtiği paketler.',whyT:'Neden Fazaa?',
+ priceReq:'Fiyat sorulur',addCart:'🛒 Sepete ekle',details:'Detaylar',orderNow:'⚡ Şimdi sipariş',
+ storeT:'Mağaza',storeS:'Her ürünün kendi detay sayfası var. Fiyatlar başlamadan onaylanır.',
+ all:'Tüm kategoriler',searchPh:'🔎 Ara…',sortPop:'Popülerlik',sortName:'İsim',
+ includes:'Neler dahil?',delivery:'Teslim süresi',related:'Benzer ürünler',backStore:'← Geri',homeCrumb:'Ana sayfa',
+ added:'Eklendi: ',emptyCart:'Sepet boş.',checkout:'Siparişi tamamla ←',clearCart:'Sepeti boşalt',remove:'Kaldır',
+ foot:'Görsel kimlik ve Discord sunucu kurulumu — hızlı teslim ve destek. Fiyat ödemeden önce onaylanır.'},
+ur:{home:'ہوم',store:'اسٹور',howto:'آرڈر کیسے کریں',track:'ٹریکنگ',support:'سپورٹ',cart:'کارٹ',
+ badge:'● آرڈر جاری ہیں — ڈیجیٹل مصنوعات اور Discord سرور سیٹ اپ',heroT:'آپ کا سرور، پہلے دن سے<br>منظم…',
+ heroP:'بصری شناخت، چینلز، رولز اور اجازتیں، بوٹس اور ٹکٹس، ڈیلیوری کے بعد سپورٹ۔ حتمی قیمت شروع کرنے سے پہلے طے ہوتی ہے۔',
+ shopNow:'اسٹور دیکھیں 🛍️',howBtn:'آرڈر کیسے کریں 🎬',catsT:'اقسام',catsS:'قسم منتخب کریں اور اس کی مصنوعات دیکھیں۔',
+ featT:'سب سے زیادہ مانگ',featS:'گاہکوں کے پسندیدہ پیکیجز۔',whyT:'فزعہ اسٹور کیوں؟',
+ priceReq:'قیمت درخواست پر',addCart:'🛒 کارٹ میں ڈالیں',details:'تفصیلات',orderNow:'⚡ ابھی آرڈر کریں',
+ storeT:'اسٹور',storeS:'ہر پروڈکٹ کا اپنا تفصیلی صفحہ ہے۔ قیمتیں شروع کرنے سے پہلے طے ہوتی ہیں۔',
+ all:'تمام اقسام',searchPh:'🔎 تلاش کریں…',sortPop:'مقبولیت',sortName:'نام',
+ includes:'کیا شامل ہے؟',delivery:'ڈیلیوری کا وقت',related:'متعلقہ مصنوعات',backStore:'← واپس',homeCrumb:'ہوم',
+ added:'شامل ہو گیا: ',emptyCart:'کارٹ خالی ہے۔',checkout:'آرڈر مکمل کریں ←',clearCart:'کارٹ خالی کریں',remove:'ہٹائیں',
+ foot:'بصری شناخت اور Discord سرور سیٹ اپ — تیز ڈیلیوری اور سپورٹ۔ قیمت ادائیگی سے پہلے طے ہوتی ہے۔'}};
+let lang=store.get('lang','ar');if(!I18N[lang])lang='ar';
+const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.ar[k]||k;
+const pName=p=>lang==='ar'?p.name:p.en;
+const pDesc=p=>lang==='ar'?p.desc:p.endesc;
+const cName=c=>lang==='ar'?c.ar:c.en;
+function setLang(l){lang=I18N[l]?l:'ar';store.set('lang',lang);applyLang();route()}
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.documentElement.dir=(lang==='ar'||lang==='ur')?'rtl':'ltr';
+ $('langSel').value=lang;$('footText').textContent=t('foot');$('cartTitle').textContent='🛒 '+t('cart');
+ const items=[['#/','🏠',t('home')],['#/store','🛍️',t('store')],['#/howto','🎬',t('howto')],['#/track','📦',t('track')],['#/support','🛟',t('support')]];
+ $('mainNav').innerHTML=items.map(i=>`<a href="${i[0]}" data-nav="${i[0]}">${i[2]}</a>`).join('');
+ $('bottomNav').innerHTML=items.map(i=>`<a href="${i[0]}" data-nav="${i[0]}"><span class="bi">${i[1]}</span>${i[2]}</a>`).join('');
+ $('footLinks').innerHTML=items.map(i=>`<a href="${i[0]}">${i[2]}</a>`).join('');
+}
+function toggleTheme(){document.body.classList.toggle('light');store.set('theme',document.body.classList.contains('light')?'light':'dark')}
+if(store.get('theme','dark')==='light')document.body.classList.add('light');
+
+/* ===== السلة والطلبات ===== */
+let cart=store.get('cart',[]).map(x=>typeof x==='string'?(PRODUCTS.find(p=>p.name===x)||{}).id:x).filter(id=>prod(id));
+let orders=store.get('orders',[]),couponApplied=false,customNote='';
+function saveCart(){store.set('cart',cart);$('cartCount').textContent=cart.length}
+function toast(m){const el=$('toast');el.textContent=m;el.style.display='block';clearTimeout(el._t);el._t=setTimeout(()=>el.style.display='none',2600)}
+function addToCart(id){if(!prod(id))return;cart.push(id);saveCart();toast(t('added')+pName(prod(id)))}
+function removeCart(i){cart.splice(i,1);saveCart();renderCart();if(location.hash.startsWith('#/checkout'))route()}
+function clearCart(){cart=[];customNote='';saveCart();renderCart()}
+function openCart(){renderCart();$('cartDrawer').classList.add('open')}
+function closeCart(){$('cartDrawer').classList.remove('open')}
+$('cartDrawer').addEventListener('click',e=>{if(e.target===$('cartDrawer'))closeCart()});
+function renderCart(){
+ saveCart();
+ $('cartItems').innerHTML=cart.length?cart.map((id,i)=>{const p=prod(id);
+  return `<div class="lineitem"><span>${p.icon} ${esc(pName(p))}</span><button class="iconbtn" onclick="removeCart(${i})">${t('remove')}</button></div>`}).join('')
+  :`<p class="sub">${t('emptyCart')}</p>`;
+ $('cartFoot').innerHTML=cart.length?`<p class="price">${t('priceReq')}</p>
+  <a class="btn" style="display:block;text-align:center" href="#/checkout" onclick="closeCart()">${t('checkout')}</a>
+  <button class="btn ghost small" style="margin-top:12px" onclick="clearCart()">${t('clearCart')}</button>`
+  :`<a class="btn" href="#/store" onclick="closeCart()">${t('shopNow')}</a>`;
+}
+function orderNow(id){if(!cart.includes(id))cart.push(id);saveCart();location.hash='#/checkout'}
+
+/* ===== بطاقة منتج ===== */
+function productCard(p){return `<article class="card">
+ <div class="icon">${p.icon}</div><span class="tag">${esc(cName(catOf(p.cat)))}</span>
+ <h3 style="margin-top:10px">${esc(pName(p))}</h3><p>${esc(pDesc(p))}</p>
+ <p class="price">${t('priceReq')}</p>
+ <div class="row"><a class="btn small ghost" style="text-align:center" href="#/product/${p.id}">${t('details')}</a>
+ <button class="btn small" onclick="addToCart('${p.id}')">${t('addCart')}</button></div></article>`}
+
+/* ===== الصفحات ===== */
+function pageHome(){
+ const feat=[...PRODUCTS].sort((a,b)=>b.pop-a.pop).slice(0,3);
+ return `<div class="page">
+ <div class="hero"><span class="badge">${t('badge')}</span><h1>${t('heroT')}</h1><p>${t('heroP')}</p>
+ <div class="btnrow"><a class="btn gold" href="#/store">${t('shopNow')}</a><a class="btn ghost" href="#/howto">${t('howBtn')}</a></div></div>
+ <div class="section"><h2>${t('catsT')}</h2><p class="sub">${t('catsS')}</p>
+ <div class="grid">${CATS.map(c=>`<a class="card" href="#/store/${c.id}"><div class="icon">${c.icon}</div>
+  <h3>${esc(cName(c))}</h3><p>${lang==='ar'?c.desc:''}</p>
+  <p class="price">${PRODUCTS.filter(p=>p.cat===c.id).length} ${lang==='ar'?'منتجات':'products'} ←</p></a>`).join('')}</div></div>
+ <div class="section"><h2>${t('featT')}</h2><p class="sub">${t('featS')}</p>
+ <div class="grid">${feat.map(productCard).join('')}</div></div>
+ <div class="section"><h2>${t('whyT')}</h2><div class="grid">
+  <div class="card"><div class="icon">⚡</div><h3>تنفيذ سريع</h3><p>نبدأ بسرعة ونسلّم بجودة، والمدة تُؤكَّد معك قبل البدء.</p></div>
+  <div class="card"><div class="icon">🔒</div><h3>أمان وصلاحيات</h3><p>ترتيب رتب وصلاحيات يحمي سيرفرك من العبث.</p></div>
+  <div class="card"><div class="icon">🤝</div><h3>دعم وضمان</h3><p>معك بعد التسليم، وضمان إصلاح للإعدادات المسلّمة.</p></div>
+  <div class="card"><div class="icon">✅</div><h3>تأكيد قبل الدفع</h3><p>السعر النهائي يُؤكَّد معك قبل أي دفع، بدون مفاجآت.</p></div>
+ </div></div>
+ <div class="section"><h2>💬 آراء العملاء</h2><div class="grid">
+  <div class="card"><p class="stars">★★★★★</p><p>ترتيب القنوات والرتب صار واضحاً، والتسليم أسرع مما توقعت.</p><p><b>عميل سيرفر مجتمع</b></p></div>
+  <div class="card"><p class="stars">★★★★★</p><p>الهوية متناسقة والتذاكر اشتغلت من أول يوم.</p><p><b>صاحب متجر رقمي</b></p></div>
+  <div class="card"><p class="stars">★★★★☆</p><p>دعم متعاون وتعديلات سريعة بعد التسليم.</p><p><b>مدير مجتمع</b></p></div>
+ </div></div></div>`;
+}
+let storeCat='all',storeQ='',storeSort='pop';
+function pageStore(cat){
+ storeCat=cat||'all';
+ return `<div class="page"><h2>${t('storeT')}</h2><p class="sub">${t('storeS')}</p>
+ <div class="chips">
+  <button class="chip ${storeCat==='all'?'on':''}" onclick="setCat('all')">${t('all')}</button>
+  ${CATS.map(c=>`<button class="chip ${storeCat===c.id?'on':''}" onclick="setCat('${c.id}')">${c.icon} ${esc(cName(c))}</button>`).join('')}
+ </div>
+ <div class="toolbar">
+  <input id="search" placeholder="${t('searchPh')}" value="${esc(storeQ)}" oninput="storeQ=this.value;renderGrid()">
+  <select onchange="storeSort=this.value;renderGrid()">
+   <option value="pop" ${storeSort==='pop'?'selected':''}>${t('sortPop')}</option>
+   <option value="name" ${storeSort==='name'?'selected':''}>${t('sortName')}</option></select>
+ </div>
+ <div class="grid" id="grid"></div>
+ <div class="section"><details><summary>⚖️ مقارنة الباقات الرئيسية</summary>
+ <div style="overflow:auto"><table>
+ <tr><th>الميزة</th><th>الهويات</th><th>تجهيز السيرفر</th><th>تجهيز + هوية</th><th>مخصصة</th></tr>
+ <tr><td>شعار وبنر</td><td>✅</td><td>➖</td><td>✅</td><td>اختياري</td></tr>
+ <tr><td>قنوات ورتب وصلاحيات</td><td>➖</td><td>✅</td><td>✅</td><td>اختياري</td></tr>
+ <tr><td>بوتات وتذاكر</td><td>➖</td><td>✅</td><td>✅</td><td>اختياري</td></tr>
+ <tr><td>أولوية تنفيذ ودعم ممتد</td><td>➖</td><td>➖</td><td>✅</td><td>اختياري</td></tr>
+ <tr><td>السعر</td><td colspan="4">عند الطلب — يُؤكَّد قبل الدفع</td></tr>
+ </table></div></details></div></div>`;
+}
+function setCat(c){location.hash=c==='all'?'#/store':'#/store/'+c}
+function renderGrid(){
+ let list=PRODUCTS.filter(p=>(storeCat==='all'||p.cat===storeCat)&&
+  (p.name.includes(storeQ)||p.desc.includes(storeQ)||p.en.toLowerCase().includes(storeQ.toLowerCase())));
+ list.sort((a,b)=>storeSort==='name'?pName(a).localeCompare(pName(b)):b.pop-a.pop);
+ $('grid').innerHTML=list.length?list.map(productCard).join(''):'<p class="sub">لا نتائج مطابقة — جرّب كلمة ثانية.</p>';
+}
+function pageProduct(id){
+ const p=prod(id);if(!p)return pageStore('all');
+ const rel=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id);
+ return `<div class="page">
+ <div class="crumb"><a href="#/">${t('homeCrumb')}</a> / <a href="#/store">${t('store')}</a> /
+ <a href="#/store/${p.cat}">${esc(cName(catOf(p.cat)))}</a> / <b>${esc(pName(p))}</b></div>
+ <div class="pdetail">
+  <div class="pvisual">${p.icon}</div>
+  <div><span class="tag">${esc(cName(catOf(p.cat)))}</span>
+  <h1 style="font-size:42px">${esc(pName(p))}</h1><p class="sub" style="font-size:18px">${esc(pDesc(p))}</p>
+  <p class="price" style="font-size:24px">${t('priceReq')}</p>
+  <h3 style="margin-top:22px">${t('includes')}</h3>
+  <ul class="tick">${p.includes.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+  <p class="sub">⏱️ <b>${t('delivery')}:</b> ${esc(p.time)}</p>
+  <p class="sub">🛡️ دعم بعد التسليم وضمان إصلاح للإعدادات المسلّمة.</p>
+  ${p.id==='custom'?customCalc():''}
+  <div class="btnrow" style="justify-content:flex-start">
+   <button class="btn gold" onclick="orderNow('${p.id}')">${t('orderNow')}</button>
+   <button class="btn ghost" onclick="addToCart('${p.id}')">${t('addCart')}</button>
+   <a class="btn ghost" href="#/store/${p.cat}">${t('backStore')}</a></div>
+  </div></div>
+ ${rel.length?`<div class="section"><h2>${t('related')}</h2><div class="grid">${rel.map(productCard).join('')}</div></div>`:''}
+ </div>`;
+}
+function customCalc(){return `<div class="card" style="margin:20px 0">
+ <h3>🧮 حاسبة الباقة المخصصة</h3><p>اختر احتياجك ونقدّر حجم العمل، وينضاف لطلبك تلقائياً.</p>
+ <label>عدد القنوات التقريبي: <b id="ccVal">25</b></label>
+ <input type="range" id="cc" min="5" max="100" value="25" oninput="calcCustom()">
+ <label>عدد الرتب: <b id="crVal">10</b></label>
+ <input type="range" id="cr" min="3" max="40" value="10" oninput="calcCustom()">
+ <label class="check"><input type="checkbox" id="ci" onchange="calcCustom()"> هوية بصرية كاملة</label>
+ <label class="check"><input type="checkbox" id="cb" checked onchange="calcCustom()"> إعداد بوتات</label>
+ <label class="check"><input type="checkbox" id="ct" checked onchange="calcCustom()"> نظام تذاكر</label>
+ <label class="check"><input type="checkbox" id="cu" onchange="calcCustom()"> تنفيذ مستعجل</label>
+ <p style="font-size:34px;color:var(--gold);font-weight:950;margin:10px 0"><span id="cResult">0</span> <span style="font-size:16px">نقطة تقدير</span></p>
+ <div class="progress"><i id="cBar" style="width:20%"></i></div></div>`}
+function calcCustom(){
+ const ch=+$('cc').value,ro=+$('cr').value;$('ccVal').textContent=ch;$('crVal').textContent=ro;
+ const v=ch*2+ro*3+($('ci').checked?80:0)+($('cb').checked?50:0)+($('ct').checked?40:0)+($('cu').checked?60:0);
+ $('cResult').textContent=v;$('cBar').style.width=Math.min(100,v/4)+'%';
+ customNote=`باقة مخصصة: ${ch} قناة، ${ro} رتبة${$('ci').checked?'، هوية كاملة':''}${$('cb').checked?'، بوتات':''}${$('ct').checked?'، تذاكر':''}${$('cu').checked?'، مستعجل':''} (${v} نقطة تقدير)`;
+}
+
+/* ===== كيف تطلب ===== */
+const HOWTO=[
+{icon:'🛍️',title:'اختر باقتك',sub:'من صفحة المتجر',lines:['تصفّح الأقسام: هويات، سيرفر، بوتات','افتح صفحة المنتج وشوف وش يشمل','اضغط «أضف للسلة» أو «اطلب الآن»'],btn:'أضف للسلة'},
+{icon:'🧮',title:'قارن واحسب',sub:'قبل ما تقرر',lines:['قارن الباقات من جدول المقارنة في المتجر','الباقة المخصصة فيها حاسبة احتياج','حوّل العملة من صفحة الدعم'],btn:'احسب احتياجك'},
+{icon:'📝',title:'عبِّ طلبك',sub:'في صفحة إتمام الطلب',lines:['اكتب اسمك في Discord','اشرح احتياجك باختصار','عندك كوبون؟ طبّقه قبل الإرسال'],btn:'إرسال الطلب'},
+{icon:'✅',title:'أكّد واستلم رقمك',sub:'بدون مفاجآت',lines:['السعر يُؤكَّد معك قبل أي دفع','تفاصيل الدفع توصلك بعد التأكيد','يطلع لك رقم طلب للتتبع'],btn:'تم التأكيد'},
+{icon:'📦',title:'تتبّع واطمئن',sub:'معك لين التسليم وبعده',lines:['تتبّع طلبك برقمه من صفحة التتبع','دعم وضمان بعد التسليم'],btn:'تتبّع الطلب'}];
+let howI=0,howPlaying=true,howT=0,howTimer=null;
+function pageHowto(){
+ return `<div class="page"><h2>🎬 كيف تطلب من متجر فزعة؟</h2>
+ <p class="sub">شرح متحرك بخمس خطوات بسيطة، والسعر يُؤكَّد معك قبل أي دفع.</p>
+ <div class="player"><div class="pstage" id="pStage"></div>
+ <div class="pbar"><i id="pBar"></i></div>
+ <div class="pctl">
+  <button class="btn small" id="pPlay" onclick="howToggle()">⏸️ إيقاف</button>
+  <button class="btn small ghost" onclick="howGo(howI-1)">→ السابق</button>
+  <button class="btn small ghost" onclick="howGo(howI+1)">التالي ←</button>
+  <a class="btn small gold" href="#/store">ابدأ من المتجر 🛍️</a>
+  <div class="dots" id="pDots"></div></div></div>
+ <div class="steps">${HOWTO.map((s,i)=>`<div class="card"><div class="stepnum">${i+1}</div>
+  <h3>${s.icon} ${s.title}</h3><p>${s.lines.join('، ')}.</p></div>`).join('')}</div></div>`;
+}
+function howRender(){
+ const st=$('pStage');if(!st)return;const s=HOWTO[howI];
+ st.innerHTML=`<div><span class="tag">الخطوة ${howI+1} من ${HOWTO.length}</span>
+  <h3 style="font-size:36px;margin-top:14px">${s.title}</h3><p class="sub">${s.sub}</p>
+  <ul class="tick">${s.lines.map(l=>`<li>${l}</li>`).join('')}</ul></div>
+  <div class="pmock"><div class="big">${s.icon}</div><div><span class="btn">${s.btn}</span></div>
+  <p class="sub">متجر فزعة — السعر عند الطلب</p></div>`;
+ $('pDots').innerHTML=HOWTO.map((_,i)=>`<button class="${i===howI?'on':''}" onclick="howGo(${i})" aria-label="خطوة ${i+1}"></button>`).join('');
+ howT=0;howBar();
+}
+function howBar(){const b=$('pBar');if(b)b.style.width=((howI+howT/50)/HOWTO.length*100)+'%'}
+function howGo(i){howI=(i+HOWTO.length)%HOWTO.length;howRender()}
+function howToggle(){howPlaying=!howPlaying;const b=$('pPlay');if(b)b.textContent=howPlaying?'⏸️ إيقاف':'▶️ تشغيل'}
+function startHow(){stopHow();howI=0;howPlaying=true;howRender();
+ howTimer=setInterval(()=>{if(!howPlaying||!$('pStage'))return;howT++;howT>=50?howGo(howI+1):howBar()},100)}
+function stopHow(){if(howTimer)clearInterval(howTimer);howTimer=null}
+
+/* ===== إتمام الطلب ===== */
+function pageCheckout(){
+ if(!cart.length)return `<div class="page"><h2>⚡ إتمام الطلب</h2>
+  <p class="note">سلتك فارغة. اختر منتجاً من المتجر أولاً.</p>
+  <div class="btnrow" style="justify-content:flex-start"><a class="btn gold" href="#/store">${t('shopNow')}</a></div></div>`;
+ return `<div class="page"><h2>⚡ إتمام الطلب</h2>
+ <p class="sub">عبِّ بياناتك وسيتولد رقم طلب للتتبع. السعر وتفاصيل الدفع تُؤكَّد معك في Discord قبل أي دفع.</p>
+ <div class="grid">
+ <form class="card" id="orderForm">
+  <label>اسمك في Discord</label><input id="ordName" required placeholder="مثال: username">
+  <label>كوبون خصم (اختياري)</label>
+  <div class="row"><input id="coupon" placeholder="FAZAA10">
+  <button type="button" class="btn ghost" style="margin:0" onclick="applyCoupon()">تطبيق</button></div>
+  <p class="sub" id="couponMsg"></p>
+  <label>تفاصيل طلبك</label>
+  <textarea id="ordNotes" rows="4" placeholder="اشرح احتياجك: نوع السيرفر، الألوان، عدد القنوات…">${esc(customNote)}</textarea>
+  <button class="btn" type="submit" style="width:100%">إرسال الطلب</button>
+  <div id="lastOrder"></div>
+ </form>
+ <div class="card"><h3>ملخص طلبك</h3>
+  ${cart.map((id,i)=>{const p=prod(id);return `<div class="lineitem"><span>${p.icon} ${esc(pName(p))}</span>
+   <button type="button" class="iconbtn" onclick="removeCart(${i})">${t('remove')}</button></div>`}).join('')}
+  <p class="price">${t('priceReq')} — يُؤكَّد قبل الدفع</p>
+  <p class="sub">بعد الإرسال: نراجع طلبك، نأكّد السعر والمدة، ثم نبدأ التنفيذ ونتابع معك حتى التسليم.</p>
+  <button class="btn ghost small" onclick="shareSite()">🔗 مشاركة الموقع</button>
+ </div></div></div>`;
+}
+function applyCoupon(){
+ const c=$('coupon').value.trim().toUpperCase();
+ couponApplied=(c==='FAZAA10'||c==='WELCOME');
+ $('couponMsg').textContent=couponApplied?'✅ تم تطبيق الكوبون، ويُحتسب عند تأكيد السعر.':'❌ الكوبون غير صحيح.';
+}
+function submitOrder(e){
+ e.preventDefault();
+ const id='FZ-'+Math.floor(100000+Math.random()*900000);
+ orders.unshift({id,name:$('ordName').value,items:cart.map(x=>prod(x).name),
+  notes:$('ordNotes').value,coupon:couponApplied?'FAZAA10':'',status:1,
+  date:new Date().toLocaleDateString('ar-SA')});
+ store.set('orders',orders);cart=[];customNote='';couponApplied=false;saveCart();
+ $('app').innerHTML=`<div class="page"><div class="card" style="text-align:center;padding:44px 24px">
+  <div style="font-size:64px">✅</div><h2>تم استلام طلبك!</h2>
+  <p class="sub">رقم طلبك: <b style="color:var(--gold);font-size:24px">${id}</b></p>
+  <p class="sub">سنؤكد معك السعر والمدة وتفاصيل الدفع في Discord قبل أي دفع.</p>
+  <div class="btnrow"><a class="btn gold" href="#/track">📦 تتبع طلبك</a>
+  <a class="btn ghost" href="#/store">رجوع للمتجر</a></div></div></div>`;
+ window.scrollTo(0,0);
+}
+function shareSite(){
+ const url=location.origin+location.pathname;
+ if(navigator.share)navigator.share({title:'متجر فزعة',url}).catch(()=>{});
+ else if(navigator.clipboard){navigator.clipboard.writeText(url);toast('نُسخ رابط الموقع ✅')}
+}
+
+/* ===== التتبع ===== */
+function statusHtml(st){
+ const steps=['استلام','مراجعة وتأكيد سعر','تنفيذ','تسليم ودعم'];
+ return `<div class="timeline">${steps.map((s,i)=>`<div class="tstep ${i<st?'on':''}"><i></i>${s}</div>`).join('')}</div>`;
+}
+function orderCard(o){return `<div class="card"><h3>📦 ${esc(o.id)}</h3>
+ <p>${esc((o.items||[]).join('، ')||o.pack||'')} • ${esc(o.date||'')}</p>${statusHtml(o.status||1)}</div>`}
+function pageTrack(){
+ return `<div class="page"><h2>📦 تتبع الطلب</h2>
+ <p class="sub">أدخل رقم طلبك (مثال FZ-123456) لعرض حالته.</p>
+ <div class="row" style="max-width:640px"><input id="trackId" placeholder="رقم الطلب">
+ <button class="btn" style="margin:0" onclick="trackOrder()">تتبع</button></div>
+ <div id="trackResult"></div>
+ <div class="section"><h2>طلباتك في هذا الجهاز</h2>
+ <div class="grid">${orders.length?orders.slice(0,6).map(orderCard).join(''):'<p class="sub">لا طلبات سابقة بعد.</p>'}</div></div></div>`;
+}
+function trackOrder(){
+ const id=$('trackId').value.trim().toUpperCase(),o=orders.find(x=>x.id===id);
+ $('trackResult').innerHTML=o?`<div style="margin-top:18px">${orderCard(o)}</div>`
+  :'<p class="note" style="margin-top:18px">ما لقينا طلباً بهذا الرقم في هذا الجهاز. تأكد من الرقم أو راسلنا في Discord.</p>';
+}
+
+/* ===== الدعم: أسئلة + ضمان + عملات + من نحن ===== */
+const CUR=[["SAR","🇸🇦 ريال سعودي",1],["USD","🇺🇸 دولار أمريكي",0.2667],["EUR","🇪🇺 يورو",0.245],
 ["GBP","🇬🇧 جنيه إسترليني",0.210],["AED","🇦🇪 درهم إماراتي",0.980],["KWD","🇰🇼 دينار كويتي",0.082],
 ["QAR","🇶🇦 ريال قطري",0.971],["BHD","🇧🇭 دينار بحريني",0.100],["OMR","🇴🇲 ريال عماني",0.103],
 ["EGP","🇪🇬 جنيه مصري",12.9],["JOD","🇯🇴 دينار أردني",0.189],["MAD","🇲🇦 درهم مغربي",2.65],
 ["TRY","🇹🇷 ليرة تركية",11.4],["INR","🇮🇳 روبية هندية",23.8],["PKR","🇵🇰 روبية باكستانية",74.5],
 ["BDT","🇧🇩 تاكا بنغلاديشي",32.5],["PHP","🇵🇭 بيزو فلبيني",15.6],["IDR","🇮🇩 روبية إندونيسية",4350],
 ["JPY","🇯🇵 ين ياباني",41.5],["CAD","🇨🇦 دولار كندي",0.372],["AUD","🇦🇺 دولار أسترالي",0.410]];
-function rate(c){for(var i=0;i<CUR.length;i++)if(CUR[i][0]===c)return CUR[i][2];return 1}
-function fmt(n){return n.toLocaleString("en-US",{maximumFractionDigits:n<1?4:2})}
-["fxFrom","fxTo"].forEach(function(id){$(id).innerHTML=CUR.map(function(c){return '<option value="'+c[0]+'">'+c[1]+" ("+c[0]+")</option>"}).join("")});
-$("fxFrom").value="SAR";$("fxTo").value="USD";
-F.fx=function(){var a=num("fxAmt",0),f=$("fxFrom").value,t=$("fxTo").value;
- var r=a/rate(f)*rate(t);
- $("fxResult").textContent=fmt(a)+" "+f+" = "+fmt(r)+" "+t;
- var sar=a/rate(f);
- $("fxTable").innerHTML=CUR.map(function(c){return '<div class="fxrow"><span>'+c[1]+'</span><b>'+fmt(sar*c[2])+" "+c[0]+"</b></div>"}).join("")};
-F.swap=function(){var a=$("fxFrom").value;$("fxFrom").value=$("fxTo").value;$("fxTo").value=a;F.fx()};
-F.fxQuick=function(n){$("fxAmt").value=n;F.fx()};
-F.copyFx=function(){copy($("fxResult").textContent);$("fxResult").textContent+=" ✅"};
-
-/* ===== بطاقات أدوات المتجر ===== */
-var cards=[];
-function card(t,d,b){cards.push({t:t,d:d,b:b})}
-function btn(l,fn,alt){return '<button class="btn small'+(alt?" ghost":"")+'" onclick="'+fn+'">'+l+"</button>"}
-function inp(id,ph,type){return '<input id="'+id+'" placeholder="'+ph+'"'+(type?' type="'+type+'"':"")+">"}
-function sel(id,opts){return '<select id="'+id+'">'+opts.map(function(o){return '<option value="'+o[0]+'">'+o[1]+"</option>"}).join("")+"</select>"}
-function box(id){return '<div class="fz3out" id="'+id+'"></div>'}
-
-card("🎯 وش الباقة المناسبة لي؟","جاوب 3 أسئلة ونرشّح لك الباقة.",
- sel("fz3q1",[["new","سيرفر جديد من الصفر"],["fix","سيرفر موجود يحتاج ترتيب"],["look","أبي شكل وهوية بس"]])+
- sel("fz3q2",[["small","أقل من 100 عضو"],["mid","100 - 1000 عضو"],["big","أكثر من 1000 عضو"]])+
- sel("fz3q3",[["yes","أحتاج بوتات وتذاكر"],["no","ما أحتاج بوتات"]])+
- btn("رشّح لي","FZ3.recommend()")+box("fz3recout"));
-F.recommend=function(){var a=val("fz3q1"),b=val("fz3q2"),c=val("fz3q3"),r;
- if(a==="look")r="🎨 باقة الهويات — شعار وبنر وألوان متناسقة.";
- else if(a==="new"&&b!=="small")r="👑 تجهيز + هوية — سيرفر كامل مع أولوية تنفيذ.";
- else if(a==="new")r="🛠️ باقة تجهيز السيرفر — قنوات ورتب وصلاحيات مرتبة.";
- else r="🛡️ الرتب والصلاحيات + إعادة ترتيب القنوات.";
- if(c==="yes")r+="\n🤖 وأضف إعداد البوتات ونظام التذاكر.";
- out("fz3recout",r+"\nالسعر عند الطلب، ويُؤكَّد قبل التنفيذ.")};
-
-card("⏱️ تقدير مدة التنفيذ","كم ياخذ تجهيز سيرفرك تقريباً؟",
- inp("fz3ch","عدد القنوات التقريبي","number")+inp("fz3ro","عدد الرتب","number")+
- sel("fz3rush",[["0","تنفيذ عادي"],["1","تنفيذ مستعجل"]])+
- btn("قدّر المدة","FZ3.eta()")+box("fz3etaout"));
-F.eta=function(){var h=2+num("fz3ch",20)*0.12+num("fz3ro",10)*0.25;
- if(val("fz3rush")==="1")h*=0.6;
- out("fz3etaout","⏱️ المدة التقديرية: "+Math.max(2,Math.round(h))+" - "+Math.max(3,Math.round(h*1.6))+" ساعة عمل.\nتبدأ بعد تأكيد الطلب وتفاصيل الدفع.")};
-
-card("🔍 فحص جاهزية سيرفرك","علّم على الموجود عندك ونعطيك درجة الجاهزية.",
- ["قوانين واضحة","قناة ترحيب","رتب وصلاحيات مرتبة","بوت حماية","نظام تذاكر","هوية بصرية (شعار وبنر)","قناة إعلانات","فريق إشراف"].map(function(x,i){
-  return '<label class="checkline"><input type="checkbox" class="fz3chk" value="'+x+'" style="width:auto"> '+x+"</label>"}).join("")+
- btn("افحص","FZ3.audit()")+box("fz3auditout"));
-F.audit=function(){var all=document.querySelectorAll(".fz3chk"),done=[],miss=[];
- all.forEach(function(c){(c.checked?done:miss).push(c.value)});
- var pct=Math.round(done.length/all.length*100);
- out("fz3auditout","درجة جاهزية سيرفرك: "+pct+"%\n"+(miss.length?"الناقص: "+miss.join("، ")+"\nنقدر نجهّزه لك كله في باقة وحدة.":"ممتاز! سيرفرك جاهز من كل النواحي ✅"))};
-
-card("🧾 ملخص طلب جاهز للإرسال","عبّي بياناتك وانسخ ملخص طلبك مرتب.",
- inp("fz3name","اسمك في Discord")+inp("fz3srv","اسم سيرفرك أو فكرته")+
- sel("fz3pack",[["باقة الهويات","باقة الهويات"],["باقة تجهيز السيرفر","باقة تجهيز السيرفر"],["تجهيز + هوية","تجهيز + هوية"],["باقة مخصصة","باقة مخصصة"]])+
- '<textarea id="fz3notes" rows="2" placeholder="تفاصيل إضافية (ألوان، أقسام، بوتات…)"></textarea>'+
- btn("جهّز وانسخ الملخص","FZ3.brief()")+box("fz3briefout"));
-F.brief=function(){out("fz3briefout",copy("📦 طلب جديد — متجر فزعة\nالاسم: "+(val("fz3name")||"-")+
- "\nالسيرفر: "+(val("fz3srv")||"-")+"\nالباقة: "+val("fz3pack")+
- "\nالتفاصيل: "+(val("fz3notes")||"-")+"\nالسعر: عند الطلب"))};
-
-card("📅 حجز موعد استشارة","اختر يوم ووقت يناسبك، واحفظه عندك.",
- inp("fz3date","","date")+sel("fz3time",[["16:00","4 مساءً"],["18:00","6 مساءً"],["20:00","8 مساءً"],["22:00","10 مساءً"]])+
- btn("احجز","FZ3.book()")+box("fz3bookout"));
-F.book=function(){if(!val("fz3date")){out("fz3bookout","اختر اليوم أولاً.");return}
- try{localStorage.setItem("fz3_booking",val("fz3date")+" "+val("fz3time"))}catch(e){}
- out("fz3bookout","✅ حُفظ موعدك: "+val("fz3date")+" الساعة "+val("fz3time")+" (بتوقيت السعودية).\nأرسل ملخص طلبك مع الموعد عند التواصل.")};
-
-card("🎨 لوحة ألوان لهويتك","اختر لوناً أساسياً ونولّد لك لوحة متناسقة.",
- '<input id="fz3color" type="color" value="#22c55e" style="height:48px;padding:4px">'+
- btn("ولّد اللوحة","FZ3.palette()")+'<div class="swatches" id="fz3sw"></div>'+box("fz3palout"));
-F.palette=function(){var h=val("fz3color")||"#22c55e";
- var n=parseInt(h.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;
- function sh(f){function c(x){return Math.max(0,Math.min(255,Math.round(x*f))).toString(16).padStart(2,"0")}return "#"+c(r)+c(g)+c(b)}
- var cols=[sh(0.45),sh(0.75),h,sh(1.35),sh(1.8)];
- $("fz3sw").innerHTML=cols.map(function(c){return '<div class="sw" title="'+c+'" style="background:'+c+'" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+c+'\')"></div>'}).join("");
- out("fz3palout","ألوانك: "+cols.join("  ")+"\nاضغط أي لون لنسخه، وأرسلها مع طلب الهوية.")};
-
-card("🏷️ مولّد أسماء قنوات ورتب","أسماء مرتبة جاهزة لسيرفرك.",
- sel("fz3kind",[["chan","أسماء قنوات"],["role","أسماء رتب"]])+
- btn("ولّد","FZ3.names()")+box("fz3namesout"));
-F.names=function(){var t=val("fz3kind")==="chan"
- ?["📢-الإعلانات","👋-الترحيب","📜-القوانين","💬-السوالف","🎫-اطلب-الآن","🖼️-الوسائط","🔊-الصوتيات","🛡️-الإدارة","⭐-المميزين","🎉-الفعاليات"]
- :["👑 المؤسس","🛡️ الإدارة","⚔️ المشرفون","🎫 فريق الدعم","⭐ الأعضاء المميزون","💎 VIP","👥 الأعضاء","🌱 الجدد"];
- out("fz3namesout",copy(t.join("\n")))};
-
-card("👋 قالب ترحيب وقوانين","نصوص جاهزة تنسخها لسيرفرك.",
- inp("fz3srv2","اسم سيرفرك")+btn("قالب الترحيب","FZ3.welcome()")+btn("قالب القوانين","FZ3.rules()",1)+box("fz3tplout"));
-F.welcome=function(){out("fz3tplout",copy("👋 هلا فيك في "+(val("fz3srv2")||"سيرفرنا")+"!\nاقرأ القوانين، عرّف بنفسك، واستمتع معنا 🎉"))};
-F.rules=function(){out("fz3tplout",copy("📜 قوانين "+(val("fz3srv2")||"السيرفر")+"\n1) الاحترام قبل كل شيء.\n2) ممنوع الإزعاج والسبام.\n3) ممنوع نشر روابط بدون إذن الإدارة.\n4) أي مشكلة؟ افتح تذكرة دعم 🎫"))};
-
-card("🕐 موعد التسليم بتوقيتك","حوّل وقت التسليم (السعودية) لتوقيت دولتك.",
- sel("fz3tz",[["Asia/Riyadh","🇸🇦 السعودية"],["Asia/Dubai","🇦🇪 الإمارات"],["Africa/Cairo","🇪🇬 مصر"],["Europe/London","🇬🇧 بريطانيا"],["America/New_York","🇺🇸 نيويورك"],["Asia/Karachi","🇵🇰 باكستان"],["Asia/Kolkata","🇮🇳 الهند"]])+
- btn("اعرض الوقت الآن","FZ3.tz()")+box("fz3tzout"));
-F.tz=function(){var tz=val("fz3tz"),now=new Date();
- function t(z){return now.toLocaleString("ar",{timeZone:z,hour:"2-digit",minute:"2-digit",weekday:"long"})}
- out("fz3tzout","🇸🇦 السعودية الآن: "+t("Asia/Riyadh")+"\nتوقيتك المختار: "+t(tz)+"\nالدعم والمتابعة على مدار الساعة.")};
-
-card("🚨 أولوية طلب الدعم","صف مشكلتك ونصنّف أولويتها.",
- '<textarea id="fz3issue" rows="2" placeholder="مثال: البوت ما يرد / السيرفر تعطل / سؤال عن باقة"></textarea>'+
- btn("صنّف","FZ3.prio()")+box("fz3prioout"));
-F.prio=function(){var s=val("fz3issue");
- var hi=/تعطل|خرب|ما يشتغل|اختراق|حذف|عاجل/.test(s),mid=/بطيء|خطأ|مشكلة|ما يرد/.test(s);
- out("fz3prioout",hi?"🔴 أولوية عالية — افتح تذكرة دعم فوراً واكتب رقم طلبك."
-  :mid?"🟠 أولوية متوسطة — افتح تذكرة وسيرد عليك الفريق قريباً."
-  :"🟢 استفسار عام — اسأل في دردشة الدعم فوق أو افتح تذكرة.")};
-
-card("💾 حفظ مسودة طلبك","مسودتك محفوظة على جهازك، ارجع لها متى ما بغيت.",
- '<textarea id="fz3draft" rows="3" placeholder="اكتب مسودة طلبك هنا…"></textarea>'+
- btn("احفظ المسودة","FZ3.draft(1)")+btn("استرجعها","FZ3.draft(0)",1)+box("fz3draftout"));
-F.draft=function(save){try{
- if(save){localStorage.setItem("fz3_draft",val("fz3draft"));out("fz3draftout","✅ حُفظت المسودة على جهازك.")}
- else{$("fz3draft").value=localStorage.getItem("fz3_draft")||"";out("fz3draftout",$("fz3draft").value?"✅ استرجعنا مسودتك.":"لا مسودة محفوظة بعد.")}
-}catch(e){out("fz3draftout","تعذر الحفظ على هذا الجهاز.")}};
-
-card("❓ بحث سريع في الأسئلة","اكتب كلمة ونبحث لك في الأسئلة الشائعة.",
- inp("fz3faq","مثال: ضمان، دفع، مدة")+btn("ابحث","FZ3.faq()")+box("fz3faqout"));
-F.faq=function(){var q=val("fz3faq"),hits=[];
- document.querySelectorAll("#faq details").forEach(function(d){
-  if(!q||d.textContent.indexOf(q)>-1)hits.push("• "+d.querySelector("summary").textContent)});
- out("fz3faqout",hits.length?hits.join("\n")+"\n\nافتح قسم الأسئلة الشائعة تحت لقراءة الإجابات.":"ما لقينا نتيجة، جرّب كلمة ثانية أو اسأل الدعم.")};
-
-card("🖨️ طباعة / حفظ ملخصك PDF","اطبع صفحة المتجر أو احفظها ملفاً عندك.",
- btn("اطبع الآن","window.print()")+box("fz3printout"));
-$("fz3grid").innerHTML=cards.map(function(c){return '<div class="fz3card"><h3>'+c.t+"</h3><p>"+c.d+"</p>"+c.b+"</div>"}).join("");
-F.fx();
-
-/* ===== اللغات ===== */
-var I18N={
-en:{toolsTitle:"🧰 Helpful tools before you order",toolsSub:"Currency converter, delivery estimate, server readiness check, and an order summary — free, right here.",fxTitle:"💱 World currency converter",fxSub:"Convert between the Saudi Riyal and world currencies. Rates are indicative only; your order price is confirmed when you order.",amount:"Amount",from:"From",to:"To",swap:"⇄ Swap currencies",copyResult:"Copy result",
- nav:["Packages","Compare","Calculator","Order","Tracking","Portfolio","Blog","Tools","FAQ"],heroBadge:"● Taking orders now — digital products & Discord server setup",heroTitle:"Your server, organized… from day one",heroSub:"Visual identity, channels, roles & permissions, bots & tickets, and after-delivery support. Pick a package or design your own — final price confirmed before we start.",search:"Search",quickOrder:"Quick order ⚡",calcNeed:"Calculate your needs",
- h2:{"🔥 عروض فلاش":"🔥 Flash offers","الباقات والخدمات":"Packages & services","⚖️ مقارنة الباقات":"⚖️ Compare packages","🧮 حاسبة الاحتياج وباقة مخصصة":"🧮 Needs calculator & custom package","⚡ طلب سريع وإتمام الطلب":"⚡ Quick order & checkout","📦 تتبع الطلب وسجل الطلبات":"📦 Order tracking & history","🏆 الولاء والمحفظة والإحالة":"🏆 Loyalty, wallet & referrals","🖼️ معرض الأعمال":"🖼️ Portfolio","💬 التقييمات وشهادات العملاء":"💬 Reviews & testimonials","🛟 الدعم والضمان":"🛟 Support & warranty","📝 المدونة":"📝 Blog","من نحن":"About us","الأسئلة الشائعة":"FAQ"}},
-fr:{toolsTitle:"🧰 Outils utiles avant de commander",toolsSub:"Convertisseur de devises, délai estimé, état de votre serveur et résumé de commande — gratuit, ici même.",fxTitle:"💱 Convertisseur de devises",fxSub:"Convertissez entre le riyal saoudien et les devises du monde. Taux indicatifs ; le prix final est confirmé à la commande.",amount:"Montant",from:"De",to:"Vers",swap:"⇄ Inverser",copyResult:"Copier le résultat",
- nav:["Formules","Comparer","Calculateur","Commander","Suivi","Réalisations","Blog","Outils","FAQ"],heroBadge:"● Commandes ouvertes — produits numériques & serveurs Discord",heroTitle:"Votre serveur, organisé… dès le premier jour",heroSub:"Identité visuelle, canaux, rôles et permissions, bots et tickets, support après livraison. Prix final confirmé avant le début.",search:"Rechercher",quickOrder:"Commande rapide ⚡",calcNeed:"Estimer vos besoins",
- h2:{"🔥 عروض فلاش":"🔥 Offres flash","الباقات والخدمات":"Formules & services","⚖️ مقارنة الباقات":"⚖️ Comparer les formules","🧮 حاسبة الاحتياج وباقة مخصصة":"🧮 Calculateur de besoins","⚡ طلب سريع وإتمام الطلب":"⚡ Commande rapide","📦 تتبع الطلب وسجل الطلبات":"📦 Suivi de commande","🏆 الولاء والمحفظة والإحالة":"🏆 Fidélité & parrainage","🖼️ معرض الأعمال":"🖼️ Réalisations","💬 التقييمات وشهادات العملاء":"💬 Avis clients","🛟 الدعم والضمان":"🛟 Support & garantie","📝 المدونة":"📝 Blog","من نحن":"À propos","الأسئلة الشائعة":"FAQ"}},
-es:{toolsTitle:"🧰 Herramientas útiles antes de pedir",toolsSub:"Conversor de divisas, plazo estimado, estado de tu servidor y resumen del pedido — gratis, aquí mismo.",fxTitle:"💱 Conversor de divisas",fxSub:"Convierte entre el riyal saudí y divisas del mundo. Tasas orientativas; el precio final se confirma al pedir.",amount:"Cantidad",from:"De",to:"A",swap:"⇄ Invertir",copyResult:"Copiar resultado",
- nav:["Paquetes","Comparar","Calculadora","Pedir","Seguimiento","Trabajos","Blog","Herramientas","FAQ"],heroBadge:"● Pedidos abiertos — productos digitales y servidores de Discord",heroTitle:"Tu servidor, organizado… desde el primer día",heroSub:"Identidad visual, canales, roles y permisos, bots y tickets, soporte tras la entrega. Precio final confirmado antes de empezar.",search:"Buscar",quickOrder:"Pedido rápido ⚡",calcNeed:"Calcula tus necesidades",
- h2:{"🔥 عروض فلاش":"🔥 Ofertas flash","الباقات والخدمات":"Paquetes y servicios","⚖️ مقارنة الباقات":"⚖️ Comparar paquetes","🧮 حاسبة الاحتياج وباقة مخصصة":"🧮 Calculadora de necesidades","⚡ طلب سريع وإتمام الطلب":"⚡ Pedido rápido","📦 تتبع الطلب وسجل الطلبات":"📦 Seguimiento del pedido","🏆 الولاء والمحفظة والإحالة":"🏆 Fidelidad y referidos","🖼️ معرض الأعمال":"🖼️ Trabajos","💬 التقييمات وشهادات العملاء":"💬 Opiniones","🛟 الدعم والضمان":"🛟 Soporte y garantía","📝 المدونة":"📝 Blog","من نحن":"Nosotros","الأسئلة الشائعة":"FAQ"}},
-tr:{toolsTitle:"🧰 Sipariş öncesi faydalı araçlar",toolsSub:"Döviz çevirici, teslim süresi tahmini, sunucu hazır olma kontrolü ve sipariş özeti — ücretsiz, burada.",fxTitle:"💱 Dünya döviz çevirici",fxSub:"Suudi riyali ile dünya para birimleri arasında çevirin. Kurlar bilgilendirme amaçlıdır; nihai fiyat siparişte onaylanır.",amount:"Tutar",from:"Kaynak",to:"Hedef",swap:"⇄ Değiştir",copyResult:"Sonucu kopyala",
- nav:["Paketler","Karşılaştır","Hesaplayıcı","Sipariş","Takip","Çalışmalar","Blog","Araçlar","SSS"],heroBadge:"● Sipariş alınıyor — dijital ürünler ve Discord sunucu kurulumu",heroTitle:"Sunucunuz, ilk günden düzenli…",heroSub:"Görsel kimlik, kanallar, roller ve izinler, botlar ve biletler, teslim sonrası destek. Nihai fiyat başlamadan onaylanır.",search:"Ara",quickOrder:"Hızlı sipariş ⚡",calcNeed:"İhtiyacını hesapla",
- h2:{"🔥 عروض فلاش":"🔥 Flaş teklifler","الباقات والخدمات":"Paketler ve hizmetler","⚖️ مقارنة الباقات":"⚖️ Paketleri karşılaştır","🧮 حاسبة الاحتياج وباقة مخصصة":"🧮 İhtiyaç hesaplayıcı","⚡ طلب سريع وإتمام الطلب":"⚡ Hızlı sipariş","📦 تتبع الطلب وسجل الطلبات":"📦 Sipariş takibi","🏆 الولاء والمحفظة والإحالة":"🏆 Sadakat ve davet","🖼️ معرض الأعمال":"🖼️ Çalışmalar","💬 التقييمات وشهادات العملاء":"💬 Yorumlar","🛟 الدعم والضمان":"🛟 Destek ve garanti","📝 المدونة":"📝 Blog","من نحن":"Hakkımızda","الأسئلة الشائعة":"SSS"}},
-ur:{toolsTitle:"🧰 آرڈر سے پہلے مفید ٹولز",toolsSub:"کرنسی کنورٹر، ڈیلیوری کا اندازہ، سرور کی تیاری کی جانچ اور آرڈر کا خلاصہ — مفت، یہیں۔",fxTitle:"💱 عالمی کرنسی کنورٹر",fxSub:"سعودی ریال اور دنیا کی کرنسیوں میں تبدیلی کریں۔ شرحیں صرف اندازے کے لیے ہیں؛ حتمی قیمت آرڈر پر طے ہوتی ہے۔",amount:"رقم",from:"سے",to:"تک",swap:"⇄ کرنسی بدلیں",copyResult:"نتیجہ کاپی کریں",
- nav:["پیکیجز","موازنہ","کیلکولیٹر","آرڈر","ٹریکنگ","کام","بلاگ","ٹولز","سوالات"],heroBadge:"● آرڈر جاری ہیں — ڈیجیٹل مصنوعات اور Discord سرور سیٹ اپ",heroTitle:"آپ کا سرور، پہلے دن سے منظم…",heroSub:"بصری شناخت، چینلز، رولز اور اجازتیں، بوٹس اور ٹکٹس، ڈیلیوری کے بعد سپورٹ۔ حتمی قیمت شروع کرنے سے پہلے طے ہوتی ہے۔",search:"تلاش کریں",quickOrder:"فوری آرڈر ⚡",calcNeed:"اپنی ضرورت گنیں",
- h2:{"🔥 عروض فلاش":"🔥 فلیش آفرز","الباقات والخدمات":"پیکیجز اور خدمات","⚖️ مقارنة الباقات":"⚖️ پیکیجز کا موازنہ","🧮 حاسبة الاحتياج وباقة مخصصة":"🧮 ضرورت کیلکولیٹر","⚡ طلب سريع وإتمام الطلب":"⚡ فوری آرڈر","📦 تتبع الطلب وسجل الطلبات":"📦 آرڈر ٹریکنگ","🏆 الولاء والمحفظة والإحالة":"🏆 وفاداری اور ریفرل","🖼️ معرض الأعمال":"🖼️ ہمارا کام","💬 التقييمات وشهادات العملاء":"💬 جائزے","🛟 الدعم والضمان":"🛟 سپورٹ اور ضمانت","📝 المدونة":"📝 بلاگ","من نحن":"ہمارے بارے میں","الأسئلة الشائعة":"عام سوالات"}}
-};
-var orig={};
-function remember(key,el){if(el&&!(key in orig))orig[key]=el.innerHTML}
-F.setLang=function(lang){
- var rtl=(lang==="ar"||lang==="ur");
- document.documentElement.lang=lang;document.documentElement.dir=rtl?"rtl":"ltr";
- try{localStorage.setItem("fz3_lang",lang)}catch(e){}
- var nav=document.querySelectorAll(".links a"),badge=document.querySelector(".badge"),
-     h1=document.querySelector(".hero h1"),heroP=document.querySelector(".hero p"),
-     heroBtn=document.querySelector(".hero .row .btn"),quick=document.querySelector(".hero .btn.gold"),
-     calcB=document.querySelector(".hero .btn.ghost");
- remember("nav",document.querySelector(".links"));remember("badge",badge);remember("h1",h1);
- remember("heroP",heroP);remember("heroBtn",heroBtn);remember("quick",quick);remember("calcB",calcB);
- var h2s=document.querySelectorAll("section h2");
- h2s.forEach(function(h,i){remember("h2_"+i,h)});
- document.querySelectorAll("[data-i18n]").forEach(function(el){remember("i_"+el.getAttribute("data-i18n"),el)});
- if(lang==="ar"){
-  document.querySelector(".links").innerHTML=orig.nav;badge.innerHTML=orig.badge;h1.innerHTML=orig.h1;
-  heroP.innerHTML=orig.heroP;heroBtn.innerHTML=orig.heroBtn;quick.innerHTML=orig.quick;calcB.innerHTML=orig.calcB;
-  h2s.forEach(function(h,i){h.innerHTML=orig["h2_"+i]});
-  document.querySelectorAll("[data-i18n]").forEach(function(el){el.innerHTML=orig["i_"+el.getAttribute("data-i18n")]});
-  return;
- }
- var d=I18N[lang];if(!d)return;
- nav.forEach(function(a,i){if(d.nav[i])a.textContent=d.nav[i]});
- badge.textContent=d.heroBadge;h1.textContent=d.heroTitle;heroP.textContent=d.heroSub;
- heroBtn.textContent=d.search;quick.textContent=d.quickOrder;calcB.textContent=d.calcNeed;
- h2s.forEach(function(h,i){var ar=orig["h2_"+i].replace(/<[^>]+>/g,"").trim();if(d.h2[ar])h.textContent=d.h2[ar]});
- document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(d[k])el.textContent=d[k]});
-};
-var saved="ar";try{saved=localStorage.getItem("fz3_lang")||"ar"}catch(e){}
-var ls=$("langSel");if(ls){ls.value=saved;if(saved!=="ar")F.setLang(saved)}
-})();
-</script>
-
-</main>
-
-<footer><div class="wrap">متجر فزعة © <span id="y"></span> — جميع الحقوق محفوظة<br>الأسعار عند الطلب • تفاصيل الدفع بعد تأكيد الطلب</div></footer>
-
-<div class="drawer" id="cartDrawer"><div class="panel">
-<button class="iconbtn" onclick="closeDrawers()">✕ إغلاق</button><h2 style="margin-top:16px">🛒 سلة التسوق</h2>
-<div id="cartItems"></div><p class="note">المجموع يُؤكَّد عند الطلب — لا أسعار ثابتة هنا.</p>
-<a class="btn" href="#order" onclick="closeDrawers()">إتمام الطلب</a>
-<button class="btn ghost" onclick="clearCart()">إفراغ السلة</button>
-<h3 style="margin-top:26px">❤️ المفضلة</h3><div id="favList"></div>
-</div></div>
-
-<div class="drawer" id="notifDrawer"><div class="panel">
-<button class="iconbtn" onclick="closeDrawers()">✕ إغلاق</button><h2 style="margin-top:16px">🔔 الإشعارات</h2>
-<div id="notifList"></div><button class="btn ghost small" onclick="clearNotifs()">تعليم الكل كمقروء</button>
-</div></div>
-
-<button class="btn" id="topBtn" onclick="scrollTo({top:0,behavior:'smooth'})">⬆️ فوق</button>
-<div class="toast" id="toast"></div>
-
-<script>
-const $=id=>document.getElementById(id);
-const store={get(k,d){try{return JSON.parse(localStorage.getItem('fazaa_'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem('fazaa_'+k,JSON.stringify(v))}};
-const PRODUCTS=[
-{id:'identity',icon:'🎨',name:'باقة الهويات',cat:'identity',desc:'شعار وبنر وألوان وخطوط وصور قنوات متناسقة.',points:100,pop:9},
-{id:'server',icon:'🛠️',name:'باقة تجهيز السيرفر',cat:'server',desc:'قنوات وتصنيفات ورتب وصلاحيات وبوتات وتذاكر وقوانين.',points:200,pop:10},
-{id:'combo',icon:'👑',name:'تجهيز + هوية',cat:'server',desc:'الباقتان معاً مع أولوية تنفيذ ودعم ممتد.',points:300,pop:8},
-{id:'bots',icon:'🤖',name:'إعداد البوتات',cat:'bots',desc:'بوتات ترحيب وحماية وموسيقى وإدارة، مضبوطة على سيرفرك.',points:80,pop:7},
-{id:'tickets',icon:'🎫',name:'نظام التذاكر',cat:'bots',desc:'لوحة تذاكر وأقسام دعم وصلاحيات فريق مرتبة.',points:70,pop:6},
-{id:'roles',icon:'🛡️',name:'الرتب والصلاحيات',cat:'server',desc:'هيكل رتب آمن يمنع العبث ويحمي سيرفرك.',points:60,pop:6},
-{id:'logo',icon:'✏️',name:'شعار فقط',cat:'identity',desc:'شعار احترافي بألوان هويتك وبأحجام متعددة.',points:50,pop:5},
-{id:'banner',icon:'🖼️',name:'بنر وإعلانات',cat:'identity',desc:'بنر سيرفر وقوالب إعلانات جاهزة.',points:50,pop:5},
-{id:'review',icon:'🔍',name:'مراجعة سيرفر',cat:'extra',desc:'فحص شامل واقتراحات تحسين قبل التطوير.',points:30,pop:4},
-{id:'support+',icon:'🤝',name:'دعم ممتد',cat:'extra',desc:'متابعة وتعديلات إضافية بعد التسليم.',points:60,pop:4},
-{id:'custom',icon:'⭐',name:'باقة مخصصة',cat:'extra',desc:'ركّب باقتك من الحاسبة على مقاس مشروعك.',points:120,pop:7},
-{id:'rush',icon:'⚡',name:'تنفيذ مستعجل',cat:'extra',desc:'أولوية قصوى في جدول التنفيذ.',points:40,pop:3}];
-let cart=store.get('cart',[]),favs=store.get('favs',[]),orders=store.get('orders',[]),
-points=store.get('points',120),wallet=store.get('wallet',0),notifs=store.get('notifs',[
-{t:'🎉 أهلاً بك في متجر فزعة',d:'جرّب كوبون FAZAA10 عند طلبك الأول.'},
-{t:'🔥 عرض الأسبوع',d:'باقة تجهيز + هوية بأولوية تنفيذ.'}]),
-reviews=store.get('reviews',[
-{n:'عميل سيرفر مجتمع',s:5,t:'ترتيب القنوات والرتب صار واضحاً، والتسليم أسرع مما توقعت.'},
-{n:'صاحب متجر رقمي',s:5,t:'الهوية متناسقة والتذاكر اشتغلت من أول يوم.'},
-{n:'مدير مجتمع',s:4,t:'دعم متعاون وتعديلات سريعة بعد التسليم.'}]),
-couponApplied=false;
-function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
-function notify(t,d){notifs.unshift({t,d});store.set('notifs',notifs);renderNotifs()}
-function syncSearch(v){$('search').value=v;renderProducts()}
-function renderProducts(){
- let q=($('search').value||'').trim(),f=$('filter').value,s=$('sort').value;
- let list=PRODUCTS.filter(p=>(f==='all'||p.cat===f)&&(p.name.includes(q)||p.desc.includes(q)));
- if(s==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'ar'));
- if(s==='points')list.sort((a,b)=>b.points-a.points);
- if(s==='pop')list.sort((a,b)=>b.pop-a.pop);
- $('products').innerHTML=list.length?list.map(p=>`<article class="card">
- <div class="icon">${p.icon}</div><span class="tag">+${p.points} نقطة ولاء</span>
- <h3 style="margin-top:10px">${p.name}</h3><p>${p.desc}</p><p class="price">السعر عند الطلب</p>
- <button class="btn small" onclick="addToCart('${p.id}')">🛒 أضف للسلة</button>
- <button class="btn small ghost" onclick="toggleFav('${p.id}')">${favs.includes(p.id)?'❤️':'🤍'} مفضلة</button>
- <button class="btn small ghost" onclick="quickOrder('${p.name}')">⚡ طلب سريع</button></article>`).join('')
- :'<p class="sub">لا نتائج مطابقة — جرّب كلمة ثانية.</p>';
- const recent=store.get('recent',[]);
- $('recent').textContent=recent.length?'آخر ما شاهدته: '+recent.join('، '):'';
+const rate=c=>(CUR.find(x=>x[0]===c)||[0,0,1])[2];
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:n<1?4:2});
+function pageSupport(){
+ const opts=CUR.map(c=>`<option value="${c[0]}">${c[1]} (${c[0]})</option>`).join('');
+ return `<div class="page"><h2>🛟 الدعم والضمان</h2>
+ <p class="sub">متجر فزعة متخصص في المنتجات الرقمية وتجهيز سيرفرات Discord: هويات بصرية، ترتيب قنوات ورتب وصلاحيات، إعداد بوتات وتذاكر، مع تنفيذ سريع ودعم بعد التسليم.</p>
+ <div class="grid">
+  <div class="card"><h3>🛡️ الضمان ومطالبة</h3>
+  <p>نضمن إصلاح أي خلل في الإعدادات اللي سلّمناها خلال فترة الدعم المتفق عليها.</p>
+  <form id="warrantyForm"><input id="warOrder" required placeholder="رقم الطلب">
+  <textarea id="warText" required rows="3" placeholder="اشرح المشكلة…"></textarea>
+  <button class="btn small">رفع مطالبة ضمان</button></form><p class="sub" id="warMsg"></p></div>
+  <div class="card"><h3>💱 محوّل عملات الدول</h3>
+  <p>حوّل بين الريال السعودي وعملات الدول. الأسعار تقريبية للاسترشاد، والسعر النهائي يُؤكَّد عند الطلب.</p>
+  <div class="row"><div><label>المبلغ</label><input id="fxAmt" type="number" value="100" min="0" oninput="fx()"></div>
+  <div><label>من</label><select id="fxFrom" onchange="fx()">${opts}</select></div>
+  <div><label>إلى</label><select id="fxTo" onchange="fx()">${opts}</select></div></div>
+  <button class="btn small ghost" onclick="fxSwap()">⇄ عكس العملتين</button>
+  <div class="fxbig" id="fxResult">—</div><div id="fxTable"></div></div>
+ </div>
+ <div class="section"><h2>الأسئلة الشائعة</h2>
+ <details><summary>كم تستغرق مدة التنفيذ؟</summary><p>تعتمد على حجم الباقة، ونأكّد لك المدة قبل البدء.</p></details>
+ <details><summary>هل تطوّرون سيرفراً موجوداً؟</summary><p>نعم، نرتّبه ونضيف الناقص بدون خسارة أعضائك أو محتواك.</p></details>
+ <details><summary>كيف أدفع؟</summary><p>تفاصيل الدفع تُرسل لك بعد تأكيد الطلب، والسعر يُؤكَّد قبل أي دفع.</p></details>
+ <details><summary>فيه ضمان ودعم؟</summary><p>نعم، دعم وضمان إصلاح للإعدادات المسلّمة خلال الفترة المتفق عليها، وتقدر ترفع مطالبة من الأعلى.</p></details>
+ <details><summary>كيف أتتبع طلبي؟</summary><p>برقم الطلب اللي يطلع لك بعد الإرسال، من صفحة <a href="#/track" style="color:var(--green)">تتبع الطلب</a>.</p></details>
+ </div></div>`;
 }
-function remember(name){let r=store.get('recent',[]).filter(x=>x!==name);r.unshift(name);store.set('recent',r.slice(0,4));renderProducts()}
-function addToCart(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;cart.push(p.name);store.set('cart',cart);remember(p.name);renderCart();toast('أُضيف للسلة: '+p.name)}
-function addCustom(){cart.push('باقة مخصصة ('+$('calcResult').textContent+' نقطة تقدير)');store.set('cart',cart);renderCart();toast('أُضيفت الباقة المخصصة للسلة')}
-function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];store.set('favs',favs);renderProducts();renderCart()}
-function quickOrder(name){$('ordPack').value=[...$('ordPack').options].some(o=>o.text===name)?name:'باقة مخصصة';remember(name);document.getElementById('order').scrollIntoView();toast('اخترنا لك: '+name)}
-function renderCart(){
- $('cartCount').textContent=cart.length;
- $('cartItems').innerHTML=cart.length?cart.map((c,i)=>`<div class="lineitem"><span>${c}</span><button class="iconbtn" onclick="removeCart(${i})">حذف</button></div>`).join(''):'<p class="sub">سلتك فارغة.</p>';
- $('favList').innerHTML=favs.length?favs.map(id=>{const p=PRODUCTS.find(x=>x.id===id);return `<div class="lineitem"><span>${p?p.icon+' '+p.name:id}</span></div>`}).join(''):'<p class="sub">لا مفضلة بعد.</p>';
- $('summary').innerHTML=cart.length?cart.map(c=>'• '+c).join('<br>')+(couponApplied?'<br><b style="color:var(--green)">كوبون FAZAA10 مطبق ✅</b>':''):'سلتك فارغة حالياً.';
+function fx(){
+ if(!$('fxAmt'))return;
+ const a=parseFloat($('fxAmt').value)||0,f=$('fxFrom').value,tc=$('fxTo').value,sar=a/rate(f);
+ $('fxResult').textContent=`${fmt(a)} ${f} = ${fmt(sar*rate(tc))} ${tc}`;
+ $('fxTable').innerHTML=CUR.map(c=>`<div class="fxrow"><span>${c[1]}</span><b>${fmt(sar*c[2])} ${c[0]}</b></div>`).join('');
 }
-function removeCart(i){cart.splice(i,1);store.set('cart',cart);renderCart()}
-function clearCart(){cart=[];store.set('cart',cart);renderCart();toast('أُفرغت السلة')}
-function openDrawer(id){$(id).classList.add('open')}
-function closeDrawers(){document.querySelectorAll('.drawer').forEach(d=>d.classList.remove('open'))}
-document.querySelectorAll('.drawer').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)closeDrawers()}));
-function applyCoupon(){const c=$('coupon').value.trim().toUpperCase();
- if(c==='FAZAA10'||c==='WELCOME'){couponApplied=true;$('couponMsg').textContent='✅ تم تطبيق الكوبون، ويُحتسب عند تأكيد السعر.';notify('🎟️ كوبون مطبق','تم تطبيق '+c+' على طلبك.')}
- else{couponApplied=false;$('couponMsg').textContent='❌ الكوبون غير صحيح. جرّب FAZAA10';}
- renderCart()}
-$('orderForm').addEventListener('submit',e=>{e.preventDefault();
- const id='FZ-'+Math.floor(100000+Math.random()*900000);
- const order={id,name:$('ordName').value,pack:$('ordPack').value,items:[...cart],coupon:couponApplied?'FAZAA10':'',status:1,date:new Date().toLocaleDateString('ar-SA')};
- orders.unshift(order);store.set('orders',orders);
- points+=100;store.set('points',points);renderLoyalty();
- cart=[];store.set('cart',cart);renderCart();renderOrders();
- $('lastOrder').innerHTML=`<p class="note">✅ تم استلام طلبك! رقمه <b>${id}</b><br>سنؤكد معك السعر وتفاصيل الدفع في Discord.</p>`;
- notify('📦 طلب جديد '+id,'تم استلام طلبك وهو قيد المراجعة.');toast('تم إرسال الطلب '+id);e.target.reset();couponApplied=false;$('couponMsg').textContent='';});
-function statusHtml(st){const steps=['استلام','مراجعة وتأكيد سعر','تنفيذ','تسليم ودعم'];
- return '<div class="timeline">'+steps.map((s,i)=>`<div class="tstep ${i<st?'on':''}"><i></i>${s}</div>`).join('')+'</div>'}
-function trackOrder(){const id=$('trackId').value.trim().toUpperCase();const o=orders.find(x=>x.id===id);
- $('trackResult').innerHTML=o?`<div class="card" style="margin-top:16px"><h3>طلب ${o.id} — ${o.pack}</h3><p>بتاريخ ${o.date} • باسم ${o.name}</p>${statusHtml(o.status)}</div>`
- :'<p class="note" style="margin-top:16px">ما لقينا طلباً بهذا الرقم في هذا الجهاز. تأكد من الرقم أو راسلنا في Discord.</p>'}
-function renderOrders(){$('orderHistory').innerHTML=orders.slice(0,6).map(o=>`<div class="card"><h3>${o.id}</h3><p>${o.pack} • ${o.date}</p>${statusHtml(o.status)}<button class="btn small ghost" onclick="document.getElementById('trackId').value='${o.id}';trackOrder()">تتبع</button></div>`).join('')||'<p class="sub">لا طلبات سابقة في هذا الجهاز بعد.</p>'}
-function calc(){const ch=+$('calcChannels').value,ro=+$('calcRoles').value;
- $('calcChannelsVal').textContent=ch;$('calcRolesVal').textContent=ro;
- let v=ch*2+ro*3+($('calcIdentity').checked?80:0)+($('calcBots').checked?50:0)+($('calcTickets').checked?40:0)+($('calcRush').checked?60:0);
- $('calcResult').textContent=v;$('calcBar').style.width=Math.min(100,v/4)+'%'}
-function renderLoyalty(){$('points').textContent=points;$('wallet').textContent=wallet;
- $('pointsBar').style.width=Math.min(100,points/5)+'%';
- $('pointsNext').textContent=points>=500?'وصلت مستوى النخبة 🏆':'باقي '+(500-points)+' نقطة لمستوى النخبة.';
- let code=store.get('refCode','');if(!code){code='FZ-'+Math.random().toString(36).slice(2,6).toUpperCase();store.set('refCode',code)}
- $('refCode').textContent=code}
-function topWallet(){wallet+=50;store.set('wallet',wallet);renderLoyalty();toast('أُضيفت 50 نقطة رصيد تجريبية')}
-function spendWallet(){if(wallet<50){toast('رصيدك أقل من 50');return}wallet-=50;points+=25;store.set('wallet',wallet);store.set('points',points);renderLoyalty();toast('استُخدم الرصيد وكسبت 25 نقطة ولاء')}
-function copyRef(){navigator.clipboard&&navigator.clipboard.writeText($('refCode').textContent);toast('نُسخ كود الإحالة')}
-function checkGift(){$('giftMsg').textContent=$('gift').value.trim()?'سيُتحقق من البطاقة عند تأكيد الطلب في Discord.':'أدخل كود البطاقة أولاً.'}
-const WORKS=[['🎮','سيرفر مجتمع','قنوات صوتية ورتب تنافسية وبوتات إحصائيات.'],['🛍️','متجر رقمي','تذاكر شراء وأقسام منتجات ولوحة طلبات.'],['👥','مجتمع عام','ترحيب وقوانين وفعاليات وصلاحيات آمنة.'],['🎨','هوية كاملة','شعار وبنر وقوالب إعلانات متناسقة.']];
-$('works').innerHTML=WORKS.map(w=>`<div class="card"><div class="work">${w[0]}</div><h3 style="margin-top:14px">${w[1]}</h3><p>${w[2]}</p></div>`).join('');
-const POSTS=[['🛡️','5 أخطاء صلاحيات تدمر سيرفرك','لا تعطِ Administrator إلا للضرورة، وراجع ترتيب الرتب دورياً.'],['🎫','ليش نظام التذاكر يفرق؟','ينظم طلبات العملاء ويخفي بياناتهم عن باقي الأعضاء.'],['🎨','هوية سيرفرك في 3 خطوات','لون رئيسي واحد، خط واضح، وصور قنوات متناسقة.']];
-$('posts').innerHTML=POSTS.map(p=>`<article class="card"><div class="icon">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}</p></article>`).join('');
-function renderReviews(){$('reviewList').innerHTML=reviews.slice(0,6).map(r=>`<div class="card"><div class="avatar">👤</div><h3 style="margin-top:12px">${r.n}</h3><p class="stars">${'★'.repeat(r.s)}${'☆'.repeat(5-r.s)}</p><p>${r.t}</p></div>`).join('')}
-$('reviewForm').addEventListener('submit',e=>{e.preventDefault();reviews.unshift({n:$('revName').value,s:+$('revStars').value,t:$('revText').value});store.set('reviews',reviews);renderReviews();e.target.reset();toast('شكراً! نُشر تقييمك')});
-function sendChat(){const v=$('chatInput').value.trim();if(!v)return;
- $('chatBox').innerHTML+=`<div class="msg me">${v}</div>`;$('chatInput').value='';
- let a='تمام! راسلنا في Discord ونكمل معك خطوة بخطوة.';
- if(/سعر|باقة|باقات/.test(v))a='الباقات: هوية، تجهيز سيرفر، ومخصصة. السعر عند الطلب ويُؤكَّد قبل الدفع.';
- if(/ضمان|دعم/.test(v))a='فيه دعم بعد التسليم وضمان إصلاح للإعدادات المسلّمة، وتقدر ترفع مطالبة من قسم الضمان.';
- if(/طلب|اطلب|تتبع/.test(v))a='اطلب من قسم الطلب السريع، وبيطلع لك رقم تتبع تتابع فيه حالتك.';
- if(/دفع|ادفع/.test(v))a='تفاصيل الدفع تُرسل بعد تأكيد الطلب حفاظاً على الأمان.';
- setTimeout(()=>{$('chatBox').innerHTML+=`<div class="msg">${a}</div>`;$('chatBox').scrollTop=99999},450);
- $('chatBox').scrollTop=99999}
-$('warrantyForm').addEventListener('submit',e=>{e.preventDefault();$('warMsg').textContent='✅ استلمنا مطالبة الضمان لطلب '+$('warOrder').value+' وسنراجعها معك.';notify('🛡️ مطالبة ضمان','تم استلام مطالبتك.');e.target.reset()});
-function subscribe(){const v=$('newsEmail').value.trim();$('newsMsg').textContent=v.includes('@')?'✅ تم الاشتراك في النشرة.':'أدخل بريداً صحيحاً.';if(v.includes('@'))notify('✉️ النشرة','تم اشتراكك بنجاح.')}
-function renderNotifs(){$('notifCount').textContent=notifs.length;$('notifCount').style.display=notifs.length?'':'none';
- $('notifList').innerHTML=notifs.length?notifs.map(n=>`<div class="card" style="margin-bottom:12px"><h3>${n.t}</h3><p>${n.d}</p></div>`).join(''):'<p class="sub">لا إشعارات.</p>'}
-function clearNotifs(){notifs=[];store.set('notifs',notifs);renderNotifs()}
-function toggleTheme(){document.body.classList.toggle('light');store.set('theme',document.body.classList.contains('light')?'light':'dark')}
-function fontSize(d){let fs=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||16;fs=Math.min(20,Math.max(14,fs+d));document.documentElement.style.setProperty('--fs',fs+'px');toast('حجم الخط '+fs)}
-function shareSite(){const url=location.href;if(navigator.share)navigator.share({title:'متجر فزعة',url});else{navigator.clipboard&&navigator.clipboard.writeText(url);toast('نُسخ رابط الموقع')}}
-function countdown(){const end=new Date();end.setDate(end.getDate()+((7-end.getDay())%7||7));end.setHours(23,59,59,999);
- setInterval(()=>{let s=Math.max(0,Math.floor((end-Date.now())/1000));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60;
- $('countdown').textContent=`${d} يوم ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(ss).padStart(2,'0')}`},1000)}
-document.querySelectorAll('[data-count]').forEach(el=>{const target=+el.dataset.count;let n=0;const t=setInterval(()=>{n+=Math.ceil(target/40);if(n>=target){n=target;clearInterval(t)}el.textContent=n+(target===100?'%':'+')},35)});
-addEventListener('scroll',()=>{$('topBtn').style.display=scrollY>600?'block':'none'});
-if(store.get('theme','dark')==='light')document.body.classList.add('light');
-$('y').textContent=new Date().getFullYear();
-renderProducts();renderCart();renderOrders();renderLoyalty();renderReviews();renderNotifs();calc();countdown();
+function fxSwap(){const a=$('fxFrom').value;$('fxFrom').value=$('fxTo').value;$('fxTo').value=a;fx()}
+
+/* ===== الموجّه ===== */
+function route(){
+ stopHow();
+ const h=(location.hash||'#/').replace(/^#\/?/,'');
+ const parts=h.split('/').filter(Boolean);
+ let html='',nav='#/';
+ if(!parts.length){html=pageHome()}
+ else if(parts[0]==='store'){html=pageStore(parts[1]);nav='#/store'}
+ else if(parts[0]==='product'){html=pageProduct(parts[1]);nav='#/store'}
+ else if(parts[0]==='howto'){html=pageHowto();nav='#/howto'}
+ else if(parts[0]==='checkout'){html=pageCheckout();nav='#/store'}
+ else if(parts[0]==='track'){html=pageTrack();nav='#/track'}
+ else if(parts[0]==='support'){html=pageSupport();nav='#/support'}
+ else{html=pageHome()}
+ $('app').innerHTML=html;
+ document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===nav));
+ window.scrollTo(0,0);saveCart();
+ if(parts[0]==='store')renderGrid();
+ if(parts[0]==='product'&&parts[1]==='custom')calcCustom();
+ if(parts[0]==='howto')startHow();
+ if(parts[0]==='support'){$('fxFrom').value='SAR';$('fxTo').value='USD';fx();
+  $('warrantyForm').addEventListener('submit',e=>{e.preventDefault();
+   $('warMsg').textContent='✅ استلمنا مطالبة الضمان لطلب '+$('warOrder').value+' وسنراجعها معك في Discord.';
+   e.target.reset()})}
+ if(parts[0]==='checkout'&&$('orderForm'))$('orderForm').addEventListener('submit',submitOrder);
+}
+window.addEventListener('hashchange',route);
+applyLang();route();
 </script>
+</body>
+</html>
