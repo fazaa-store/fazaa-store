@@ -126,6 +126,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);t
 .authbtn.discord{background:#5865F2;color:#fff}.authbtn.google{background:#fff;color:#111}
 .authpanel{display:none}.authpanel.open{display:block}
 .adminbadge{display:inline-block;background:#f5c45122;color:var(--gold);border:1px solid #f5c45166;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:900}
+.adminbar{display:none;padding:0 20px 13px}
+.adminbar a{display:block;text-align:center;background:var(--gold);color:#2a1c00;font-weight:950;font-size:17px;padding:14px 18px;border-radius:14px;border:2px solid #ffe29a;box-shadow:0 8px 24px #f5c45155}
+.adminbar a:active{transform:scale(.99)}
 </style>
 </head>
 <body>
@@ -139,7 +142,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);t
 <button class="iconbtn" onclick="toggleTheme()" title="الوضع الليلي/النهاري">🌗</button>
 <button class="iconbtn" id="accountBtn" onclick="openAuth()" title="حسابي">👤</button>
 <button class="iconbtn" onclick="openCart()" title="السلة">🛒<span class="count" id="cartCount">0</span></button>
-</div></div></header>
+</div></div>
+<div class="wrap adminbar" id="adminBar"><a href="#/admin" id="adminBarBtn">🛡️ لوحة الإدارة</a></div>
+</header>
 
 <main><div class="wrap" id="app"></div></main>
 
@@ -379,6 +384,8 @@ function revokeAdmin(key){if(!isAdmin())return;const a=admins.find(x=>x.key===ke
 function clearActivity(){if(!isAdmin())return;activity=[];store.set('activity',activity);route()}
 function authLabelText(m){return m==='discord'?'اسمك في Discord':m==='google'?'بريدك في Google':'رقم جوالك'}
 function renderAccount(){$('accountBtn').textContent=user?'👤 '+String(user.name||'').slice(0,12):'👤 دخول';
+ $('adminBar').style.display=user?'block':'none';
+ if(user)$('adminBarBtn').textContent=!admins.length?'👑 لوحة الإدارة — اضغط هنا لتفعيل الإدارة':isAdmin()?'🛡️ لوحة الإدارة':'🛡️ لوحة الإدارة';
  $('authLogged').style.display=user?'block':'none';
  if(user)$('authWho').textContent='مسجل كـ '+(user.name||'')+' ('+({discord:'Discord',google:'Google',phone:'جوال'}[user.method]||user.method)+')';}
 function openAuth(){renderAccount();$('authGate').classList.add('open')}
