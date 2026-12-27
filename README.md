@@ -8,3 +8,5 @@
 2. من المستودع: **Settings ← Pages**.
 3. تحت **Build and deployment** اختر **Deploy from a branch**، الفرع `main` والمجلد `/ (root)`، ثم **Save**.
 4. بعد دقيقة يظهر رابط الموقع أعلى صفحة Pages.
+
+<!-- redeploy: currency converter -->
