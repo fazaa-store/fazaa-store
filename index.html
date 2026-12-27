@@ -33,6 +33,7 @@ h2{font-size:30px;margin:0 0 8px}h3{margin:0 0 8px}
 .btn{display:inline-block;background:var(--green);color:#04150a;font-weight:950;padding:13px 24px;border-radius:14px;border:0;cursor:pointer;font-size:15px;font:inherit}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
 .btn.gold{background:var(--gold);color:#2a1c00}.btn.small{padding:10px 16px;font-size:14px}
+.btn.discord{background:#5865F2;color:#fff;padding:15px 28px;font-size:16px;box-shadow:0 8px 24px #5865f266;border:2px solid #8b9bff}
 .btnrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px;margin-top:24px}
 .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:24px}
@@ -325,7 +326,7 @@ function pageHome(){
  const feat=[...PRODUCTS].sort((a,b)=>b.pop-a.pop).slice(0,3);
  return `<div class="page">
  <div class="hero"><span class="badge">${t('badge')}</span><h1>${t('heroT')}</h1><p>${t('heroP')}</p>
- <div class="btnrow"><a class="btn gold" href="#/store">${t('shopNow')}</a><a class="btn ghost" href="#/howto">${t('howBtn')}</a><a class="btn" href="https://discord.gg/stDYJHhhs" target="_blank" rel="noopener">💬 سيرفر فزعة في Discord</a></div></div>
+ <div class="btnrow"><a class="btn gold" href="#/store">${t('shopNow')}</a><a class="btn discord" href="https://discord.gg/stDYJHhhs" target="_blank" rel="noopener">💬 انضم لسيرفر فزعة في Discord</a><a class="btn ghost" href="#/howto">${t('howBtn')}</a></div></div>
  <div class="section"><h2>${t('catsT')}</h2><p class="sub">${t('catsS')}</p>
  <div class="grid">${CATS.map(c=>`<a class="card" href="#/store/${c.id}"><div class="icon">${c.icon}</div>
   <h3>${esc(cName(c))}</h3><p>${lang==='ar'?c.desc:''}</p>
