@@ -332,7 +332,7 @@ let cart=(Array.isArray(store.get('cart',[]))?store.get('cart',[]):[]).map(x=>{
  const dur=(x&&typeof x==='object'&&durPrice(p,x.dur)!=null)?x.dur:selDur(p);
  return {id,dur}}).filter(Boolean);
 let orders=store.get('orders',[]);if(!Array.isArray(orders))orders=[];let couponApplied=false,customNote='';
-function saveCart(){store.set('cart',cart);$('cartCount').textContent=cart.length}
+function saveCart(){store.set('cart',cart);$('cartCount').textContent=cart.length;try{apiSyncCart()}catch(e){}}
 function toast(m){const el=$('toast');el.textContent=m;el.style.display='block';clearTimeout(el._t);el._t=setTimeout(()=>el.style.display='none',2600)}
 function addToCart(id){const p=prod(id);if(!p)return;const dur=selDur(p);cart.push({id,dur});saveCart();logActivity('cart','أضاف للسلة: '+p.name);toast(t('added')+pName(p)+(p.onRequest?' — على حسب الطلب':' — '+durLabel(dur)+' ('+durPrice(p,dur)+' ر.س)'))}
 function removeCart(i){cart.splice(i,1);saveCart();renderCart();if(location.hash.startsWith('#/checkout'))route()}
@@ -367,6 +367,12 @@ function productCard(p){return `<article class="card">
    بدونها يعمل الدخول التعريفي (معرف يكتبه العميل) ولا يُعد تحققاً رسمياً.
    رقم الجوال بدون مزود SMS لا يرسل رمز تحقق. */
 const DISCORD_CLIENT_ID='',GOOGLE_CLIENT_ID='';
+/* ===== الخادم الحقيقي: عبّئ API_BASE بعد نشر fazaa-store-backend ===== */
+const API_BASE='';
+const apiToken=()=>store.get('api_token','');
+async function api(path,opts={}){if(!API_BASE)return null;try{const r=await fetch(API_BASE+path,{method:opts.method||'GET',headers:{'content-type':'application/json',authorization:'Bearer '+apiToken()},body:opts.body?JSON.stringify(opts.body):undefined});return await r.json()}catch(e){return null}}
+async function apiSyncCart(){if(API_BASE&&apiToken())await api('/api/cart',{method:'POST',body:{items:cart}})}
+async function apiAdminOverview(){return API_BASE?await api('/api/admin/overview'):null}
 function validUser(u){return u&&typeof u==='object'&&u.id&&u.method&&u.name?u:null}
 function cookieUser(){try{const m=document.cookie.match(/(?:^|; )fazaa_user=([^;]*)/);return m?validUser(JSON.parse(decodeURIComponent(m[1]))):null}catch(e){return null}}
 function saveUser(u){user=validUser(u);
@@ -658,7 +664,7 @@ function submitOrder(e){
  orders.unshift({id,name:$('ordName').value,items:cart.map(it=>{const p=prod(it.id);return p.onRequest?p.name+' (على حسب الطلب)':p.name+' ('+durLabel(it.dur)+' — '+durPrice(p,it.dur)+' ر.س)'}),total:cartTotal(),
   notes:$('ordNotes').value,coupon:couponApplied?'FAZAA10':'',status:1,customer:user?{method:user.method,id:user.id,name:user.name}:null,
   date:new Date().toLocaleDateString('ar-SA')});
- store.set('orders',orders);logActivity('order','أنشأ طلب '+id+' بمجموع '+cartTotal()+' ر.س');cart=[];customNote='';couponApplied=false;saveCart();
+ store.set('orders',orders);try{if(API_BASE&&apiToken())api('/api/orders',{method:'POST',body:{items:orders[0].items,total:orders[0].total,notes:orders[0].notes}})}catch(e){}logActivity('order','أنشأ طلب '+id+' بمجموع '+cartTotal()+' ر.س');cart=[];customNote='';couponApplied=false;saveCart();
  $('app').innerHTML=`<div class="page"><div class="card" style="text-align:center;padding:44px 24px">
   <div style="font-size:64px">✅</div><h2>تم استلام طلبك!</h2>
   <p class="sub">رقم طلبك: <b style="color:var(--gold);font-size:24px">${id}</b></p>
