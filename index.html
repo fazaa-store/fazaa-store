@@ -368,7 +368,7 @@ function productCard(p){return `<article class="card">
    رقم الجوال بدون مزود SMS لا يرسل رمز تحقق. */
 const DISCORD_CLIENT_ID='',GOOGLE_CLIENT_ID='';
 /* ===== الخادم الحقيقي: عبّئ API_BASE بعد نشر fazaa-store-backend ===== */
-const API_BASE='';
+const API_BASE='https://fazaa-store-api.fazaa-store.workers.dev';
 const apiToken=()=>store.get('api_token','');
 async function api(path,opts={}){if(!API_BASE)return null;try{const r=await fetch(API_BASE+path,{method:opts.method||'GET',headers:{'content-type':'application/json',authorization:'Bearer '+apiToken()},body:opts.body?JSON.stringify(opts.body):undefined});return await r.json()}catch(e){return null}}
 async function apiSyncCart(){if(API_BASE&&apiToken())await api('/api/cart',{method:'POST',body:{items:cart}})}
