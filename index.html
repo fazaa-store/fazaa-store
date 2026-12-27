@@ -40,6 +40,15 @@ h2{font-size:30px;margin:0 0 8px}h3{margin:0 0 8px}
 a.card{display:block;transition:.2s}a.card:hover{transform:translateY(-4px);border-color:#22c55e88}
 .icon{font-size:40px;margin-bottom:12px}
 .price{color:var(--gold);font-weight:950;font-size:18px}
+.durseg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin:14px 0 10px}
+.durseg button{flex:1;border:0;background:transparent;color:var(--muted);border-radius:999px;padding:9px 4px;cursor:pointer;font-weight:900;font:inherit;font-size:13.5px;white-space:nowrap;transition:.18s}
+.durseg button:hover:not(:disabled){color:var(--text)}
+.durseg button.on{background:var(--green);color:#04150a;box-shadow:0 4px 14px #22c55e44}
+.durseg button:disabled{opacity:.32;cursor:not-allowed;text-decoration:line-through}
+.durprice{display:flex;align-items:baseline;gap:8px;margin:2px 0 14px}
+.durprice b{color:var(--gold);font-size:30px;font-weight:950;line-height:1.2}
+.durprice span{color:var(--muted);font-weight:800;font-size:14px}
+.durprice.big b{font-size:42px}
 .tag{display:inline-block;background:#22c55e22;color:#4ade80;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:900}
 .section{margin-top:56px}
 .chips{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
@@ -249,6 +258,28 @@ const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.ar[k]||k;
 const pName=p=>lang==='ar'?p.name:p.en;
 const pDesc=p=>lang==='ar'?p.desc:p.endesc;
 const cName=c=>lang==='ar'?c.ar:c.en;
+/* ===== اختيار المدة: شهر / ٣ شهور / مدى الحياة ===== */
+const DURS=[{key:'month',ar:'شهر',en:'Month',perAr:'/ شهر',perEn:'/ month',field:'price'},
+{key:'3m',ar:'٣ شهور',en:'3 months',perAr:'/ ٣ شهور',perEn:'/ 3 months',field:'price3'},
+{key:'life',ar:'مدى الحياة',en:'Lifetime',perAr:'مدى الحياة',perEn:'lifetime',field:'life'}];
+let durSel=store.get('durSel',{});
+const durOf=(p,key)=>DURS.find(d=>d.key===key);
+const durPrice=(p,key)=>{const d=durOf(p,key);return d?p[d.field]:null};
+function selDur(p){const cur=durSel[p.id];if(cur&&durPrice(p,cur)!=null)return cur;
+ const first=DURS.find(d=>p[d.field]!=null);return first?first.key:'life'}
+function durLabel(key){const d=DURS.find(x=>x.key===key);return d?(lang==='ar'?d.ar:d.en):key}
+function durPriceHtml(p){const key=selDur(p),d=durOf(p,key),v=durPrice(p,key);
+ return `<b>${v} ر.س</b><span>${lang==='ar'?d.perAr:d.perEn}</span>`}
+function setDur(id,key){const p=prod(id);if(!p||durPrice(p,key)==null)return;
+ durSel[id]=key;store.set('durSel',durSel);
+ document.querySelectorAll(`[data-durbtn^="${id}:"]`).forEach(b=>b.classList.toggle('on',b.dataset.durbtn===id+':'+key));
+ document.querySelectorAll(`[data-pricefor="${id}"]`).forEach(el=>el.innerHTML=durPriceHtml(p));}
+function durationBlock(p,big){const cur=selDur(p);
+ return `<div class="durseg" role="group" aria-label="مدة الاشتراك">${DURS.map(d=>{
+  const v=p[d.field];
+  return `<button type="button" data-durbtn="${p.id}:${d.key}" class="${d.key===cur?'on':''}" ${v==null?'disabled title="غير متاحة لهذه الباقة"':''} onclick="setDur('${p.id}','${d.key}')">${lang==='ar'?d.ar:d.en}</button>`}).join('')}</div>
+ <div class="durprice${big?' big':''}" data-pricefor="${p.id}">${durPriceHtml(p)}</div>`}
+const cartTotal=()=>cart.reduce((sum,it)=>sum+(durPrice(prod(it.id),it.dur)||0),0);
 function setLang(l){lang=I18N[l]?l:'ar';store.set('lang',lang);applyLang();route()}
 function applyLang(){
  document.documentElement.lang=lang;
@@ -263,11 +294,15 @@ function toggleTheme(){document.body.classList.toggle('light');store.set('theme'
 if(store.get('theme','dark')==='light')document.body.classList.add('light');
 
 /* ===== السلة والطلبات ===== */
-let cart=store.get('cart',[]).map(x=>typeof x==='string'?(PRODUCTS.find(p=>p.name===x)||{}).id:x).filter(id=>prod(id));
+let cart=store.get('cart',[]).map(x=>{
+ const id=typeof x==='string'?((PRODUCTS.find(p=>p.name===x)||{}).id||x):x.id;
+ const p=prod(id);if(!p)return null;
+ const dur=(x&&typeof x==='object'&&durPrice(p,x.dur)!=null)?x.dur:selDur(p);
+ return {id,dur}}).filter(Boolean);
 let orders=store.get('orders',[]),couponApplied=false,customNote='';
 function saveCart(){store.set('cart',cart);$('cartCount').textContent=cart.length}
 function toast(m){const el=$('toast');el.textContent=m;el.style.display='block';clearTimeout(el._t);el._t=setTimeout(()=>el.style.display='none',2600)}
-function addToCart(id){if(!prod(id))return;cart.push(id);saveCart();toast(t('added')+pName(prod(id)))}
+function addToCart(id){const p=prod(id);if(!p)return;const dur=selDur(p);cart.push({id,dur});saveCart();toast(t('added')+pName(p)+' — '+durLabel(dur)+' ('+durPrice(p,dur)+' ر.س)')}
 function removeCart(i){cart.splice(i,1);saveCart();renderCart();if(location.hash.startsWith('#/checkout'))route()}
 function clearCart(){cart=[];customNote='';saveCart();renderCart()}
 function openCart(){renderCart();$('cartDrawer').classList.add('open')}
@@ -275,21 +310,21 @@ function closeCart(){$('cartDrawer').classList.remove('open')}
 $('cartDrawer').addEventListener('click',e=>{if(e.target===$('cartDrawer'))closeCart()});
 function renderCart(){
  saveCart();
- $('cartItems').innerHTML=cart.length?cart.map((id,i)=>{const p=prod(id);
-  return `<div class="lineitem"><span>${p.icon} ${esc(pName(p))}</span><button class="iconbtn" onclick="removeCart(${i})">${t('remove')}</button></div>`}).join('')
+ $('cartItems').innerHTML=cart.length?cart.map((it,i)=>{const p=prod(it.id);
+  return `<div class="lineitem"><span>${p.icon} ${esc(pName(p))}<br><small style="color:var(--muted)">${durLabel(it.dur)} — <b style="color:var(--gold)">${durPrice(p,it.dur)} ر.س</b></small></span><button class="iconbtn" onclick="removeCart(${i})">${t('remove')}</button></div>`}).join('')
   :`<p class="sub">${t('emptyCart')}</p>`;
- $('cartFoot').innerHTML=cart.length?`<p class="price">الأسعار حسب الباقة ومدة الاشتراك</p>
+ $('cartFoot').innerHTML=cart.length?`<p class="price">المجموع: ${cartTotal()} ر.س</p>
   <a class="btn" style="display:block;text-align:center" href="#/checkout" onclick="closeCart()">${t('checkout')}</a>
   <button class="btn ghost small" style="margin-top:12px" onclick="clearCart()">${t('clearCart')}</button>`
   :`<a class="btn" href="#/store" onclick="closeCart()">${t('shopNow')}</a>`;
 }
-function orderNow(id){if(!cart.includes(id))cart.push(id);saveCart();location.hash='#/checkout'}
+function orderNow(id){const p=prod(id);if(!p)return;const dur=selDur(p);if(!cart.some(it=>it.id===id&&it.dur===dur))cart.push({id,dur});saveCart();location.hash='#/checkout'}
 
 /* ===== بطاقة منتج ===== */
 function productCard(p){return `<article class="card">
  <div class="icon">${p.icon}</div><span class="tag">${esc(cName(catOf(p.cat)))}</span>
  <h3 style="margin-top:10px">${esc(pName(p))}</h3><p>${esc(pDesc(p))}</p>
- <p class="price">${priceText(p)}</p>
+ ${durationBlock(p)}
  <div class="row"><a class="btn small ghost" style="text-align:center" href="#/product/${p.id}">${t('details')}</a>
  <button class="btn small" onclick="addToCart('${p.id}')">${t('addCart')}</button></div></article>`}
 
@@ -359,7 +394,7 @@ function pageProduct(id){
   <div class="pvisual">${p.icon}</div>
   <div><span class="tag">${esc(cName(catOf(p.cat)))}</span>
   <h1 style="font-size:42px">${esc(pName(p))}</h1><p class="sub" style="font-size:18px">${esc(pDesc(p))}</p>
-  <p class="price" style="font-size:24px">${priceText(p)}</p>
+  ${durationBlock(p,true)}
   <h3 style="margin-top:22px">${t('includes')}</h3>
   <ul class="tick">${p.includes.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
   <p class="sub">⏱️ <b>${t('delivery')}:</b> ${esc(p.time)}</p>
@@ -466,9 +501,9 @@ function pageCheckout(){
   <div id="lastOrder"></div>
  </form>
  <div class="card"><h3>ملخص طلبك</h3>
-  ${cart.map((id,i)=>{const p=prod(id);return `<div class="lineitem"><span>${p.icon} ${esc(pName(p))}</span>
+  ${cart.map((it,i)=>{const p=prod(it.id);return `<div class="lineitem"><span>${p.icon} ${esc(pName(p))}<br><small style="color:var(--muted)">${durLabel(it.dur)} — <b style="color:var(--gold)">${durPrice(p,it.dur)} ر.س</b></small></span>
    <button type="button" class="iconbtn" onclick="removeCart(${i})">${t('remove')}</button></div>`}).join('')}
-  <p class="price">الأسعار حسب الباقة ومدة الاشتراك — يُؤكَّد قبل الدفع</p>
+  <p class="price">المجموع: ${cartTotal()} ر.س — يُؤكَّد قبل الدفع</p>
   <p class="sub">بعد الإرسال: نتحقق من إيصال التحويل ونؤكد استلام الدفع، ثم نبدأ التنفيذ ونتابع معك حتى التسليم.</p>
   <button class="btn ghost small" onclick="shareSite()">🔗 مشاركة الموقع</button>
  </div></div></div>`;
@@ -481,7 +516,7 @@ function applyCoupon(){
 function submitOrder(e){
  e.preventDefault();
  const id='FZ-'+Math.floor(100000+Math.random()*900000);
- orders.unshift({id,name:$('ordName').value,items:cart.map(x=>prod(x).name),
+ orders.unshift({id,name:$('ordName').value,items:cart.map(it=>{const p=prod(it.id);return p.name+' ('+durLabel(it.dur)+' — '+durPrice(p,it.dur)+' ر.س)'}),total:cartTotal(),
   notes:$('ordNotes').value,coupon:couponApplied?'FAZAA10':'',status:1,
   date:new Date().toLocaleDateString('ar-SA')});
  store.set('orders',orders);cart=[];customNote='';couponApplied=false;saveCart();
@@ -573,7 +608,7 @@ function quizRecommend(){
  else if(goal==='order'){id=state==='good'?'roles':'server';why='الترتيب والصلاحيات الآمنة هي أساس أي سيرفر ناجح.'}
  else{id=state==='good'?'tickets':'bots';why='البوتات والتذاكر بتنظّم الدعم وتوفّر وقت فريقك.'}
  const p=prod(id);
- $('quizResult').innerHTML=`<div class="note" style="color:var(--text)"><b>${p.icon} نرشّح لك: ${esc(p.name)}</b><p class="sub">${why}</p><p class="price">${priceText(p)}</p><div class="row"><a class="btn small ghost" style="text-align:center" href="#/product/${p.id}">التفاصيل</a><button class="btn small" onclick="addToCart('${p.id}')">🛒 أضف للسلة</button>${rush==='rush'?`<button class="btn small gold" onclick="addToCart('rush')">⚡ أضف تنفيذ مستعجل</button>`:''}</div></div>`;
+ $('quizResult').innerHTML=`<div class="note" style="color:var(--text)"><b>${p.icon} نرشّح لك: ${esc(p.name)}</b><p class="sub">${why}</p>${durationBlock(p)}<div class="row"><a class="btn small ghost" style="text-align:center" href="#/product/${p.id}">التفاصيل</a><button class="btn small" onclick="addToCart('${p.id}')">🛒 أضف للسلة</button>${rush==='rush'?`<button class="btn small gold" onclick="addToCart('rush')">⚡ أضف تنفيذ مستعجل</button>`:''}</div></div>`;
 }
 
 
