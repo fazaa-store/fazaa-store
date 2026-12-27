@@ -79,8 +79,6 @@ summary{cursor:pointer;font-weight:850}details p{color:var(--muted);line-height:
 .dots{display:flex;gap:8px;margin-inline-start:auto}
 .dots button{width:14px;height:14px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0}
 .dots button.on{background:var(--green)}
-.fxbig{font-size:32px;font-weight:950;color:var(--green);text-align:center;padding:10px}
-.fxrow{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:7px 2px;font-size:14px;color:var(--muted)}
 .progress{height:12px;background:var(--line);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold))}
 .check{display:flex;gap:9px;align-items:center;margin:10px 0;color:var(--muted)}.check input{width:auto;margin:0}
 footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);text-align:center;line-height:2}
@@ -400,7 +398,7 @@ function calcCustom(){
 /* ===== كيف تطلب ===== */
 const HOWTO=[
 {icon:'🛍️',title:'اختر باقتك',sub:'من صفحة المتجر',lines:['تصفّح الأقسام: هويات، سيرفر، بوتات','افتح صفحة المنتج وشوف وش يشمل','اضغط «أضف للسلة» أو «اطلب الآن»'],btn:'أضف للسلة'},
-{icon:'🧮',title:'قارن واحسب',sub:'قبل ما تقرر',lines:['قارن الباقات من جدول المقارنة في المتجر','الباقة المخصصة فيها حاسبة احتياج','حوّل العملة من صفحة الدعم'],btn:'احسب احتياجك'},
+{icon:'🧮',title:'قارن واحسب',sub:'قبل ما تقرر',lines:['قارن الباقات من جدول المقارنة في المتجر','الباقة المخصصة فيها حاسبة احتياج','جرّب مرشد اختيار الباقة في صفحة الدعم'],btn:'احسب احتياجك'},
 {icon:'📝',title:'عبِّ طلبك',sub:'في صفحة إتمام الطلب',lines:['اكتب اسمك في Discord','اشرح احتياجك باختصار','عندك كوبون؟ طبّقه قبل الإرسال'],btn:'إرسال الطلب'},
 {icon:'✅',title:'أكّد واستلم رقمك',sub:'بدون مفاجآت',lines:['السعر يُؤكَّد معك قبل أي دفع','تفاصيل الدفع توصلك بعد التأكيد','يطلع لك رقم طلب للتتبع'],btn:'تم التأكيد'},
 {icon:'📦',title:'تتبّع واطمئن',sub:'معك لين التسليم وبعده',lines:['تتبّع طلبك برقمه من صفحة التتبع','دعم وضمان بعد التسليم'],btn:'تتبّع الطلب'}];
@@ -511,39 +509,8 @@ function trackOrder(){
   :'<p class="note" style="margin-top:18px">ما لقينا طلباً بهذا الرقم في هذا الجهاز. تأكد من الرقم أو راسلنا في Discord.</p>';
 }
 
-/* ===== الدعم: أسئلة + ضمان + عملات + من نحن ===== */
-/* أسعار احتياطية: وحدات العملة مقابل 1 ريال سعودي — 27 ديسمبر 2026 */
-const CUR=[["SAR","🇸🇦 ريال سعودي",1],["USD","🇺🇸 دولار أمريكي",0.266667],["EUR","🇪🇺 يورو",0.249181],
-["GBP","🇬🇧 جنيه إسترليني",0.208537],["AED","🇦🇪 درهم إماراتي",0.979333],["KWD","🇰🇼 دينار كويتي",0.083126],
-["QAR","🇶🇦 ريال قطري",0.970667],["BHD","🇧🇭 دينار بحريني",0.100267],["OMR","🇴🇲 ريال عماني",0.102533],
-["EGP","🇪🇬 جنيه مصري",14.367534],["JOD","🇯🇴 دينار أردني",0.189067],["MAD","🇲🇦 درهم مغربي",2.74318],
-["TRY","🇹🇷 ليرة تركية",13.77296],["INR","🇮🇳 روبية هندية",24.787017],["PKR","🇵🇰 روبية باكستانية",73.718141],
-["BDT","🇧🇩 تاكا بنغلاديشي",33.315906],["PHP","🇵🇭 بيزو فلبيني",17.096731],["IDR","🇮🇩 روبية إندونيسية",4914.942287],
-["JPY","🇯🇵 ين ياباني",43.178175],["CAD","🇨🇦 دولار كندي",0.382626],["AUD","🇦🇺 دولار أسترالي",0.408969]];
-let fxRates=null,fxUpdated='',fxLoading=false;
-const rate=c=>{const live=fxRates&&fxRates[c];if(live>0)return live;
- const f=CUR.find(x=>x[0]===c);return f?f[2]:1};
-const fmt=n=>{if(!isFinite(n))return'—';const a=Math.abs(n);
- const d=a===0?2:a<0.01?6:a<1?4:a<100?3:2;
- return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:d})};
-async function loadFxRates(){
- if(fxLoading)return;fxLoading=true;
- const st=$('fxStatus');if(st)st.textContent='⏳ جاري جلب أحدث أسعار الصرف…';
- try{
-  const r=await fetch('https://open.er-api.com/v6/latest/SAR');
-  if(!r.ok)throw new Error(r.status);
-  const j=await r.json();
-  if(j.result!=='success'||!j.rates||!(j.rates.USD>0))throw new Error('bad rates');
-  fxRates=j.rates;fxUpdated=j.time_last_update_utc||'';
-  try{localStorage.setItem('fazaaFx',JSON.stringify({rates:fxRates,updated:fxUpdated,at:Date.now()}))}catch(e){}
- }catch(e){
-  try{const c=JSON.parse(localStorage.getItem('fazaaFx')||'null');
-   if(c&&c.rates&&c.rates.USD>0){fxRates=c.rates;fxUpdated=c.updated||''}}catch(_){}
- }
- fxLoading=false;fx();
-}
+/* ===== الدعم: أسئلة + ضمان + مرشد اختيار الباقة + من نحن ===== */
 function pageSupport(){
- const opts=CUR.map(c=>`<option value="${c[0]}">${c[1]} (${c[0]})</option>`).join('');
  return `<div class="page"><h2>🛟 الدعم والضمان</h2>
  <p class="sub">متجر فزعة متخصص في المنتجات الرقمية وتجهيز سيرفرات Discord: هويات بصرية، ترتيب قنوات ورتب وصلاحيات، إعداد بوتات وتذاكر، مع تنفيذ سريع ودعم بعد التسليم.</p>
  <div class="grid">
@@ -552,15 +519,16 @@ function pageSupport(){
   <form id="warrantyForm"><input id="warOrder" required placeholder="رقم الطلب">
   <textarea id="warText" required rows="3" placeholder="اشرح المشكلة…"></textarea>
   <button class="btn small">رفع مطالبة ضمان</button></form><p class="sub" id="warMsg"></p></div>
-  <div class="card"><h3>💱 محوّل عملات الدول</h3>
-  <p>حوّل بين الريال السعودي وعملات الدول بأسعار صرف محدّثة يومياً. السعر النهائي يُؤكَّد عند الطلب.</p>
-  <div class="row"><div><label>المبلغ</label><input id="fxAmt" type="text" inputmode="decimal" value="100" oninput="fx()"></div>
-  <div><label>من</label><select id="fxFrom" onchange="fx()">${opts}</select></div>
-  <div><label>إلى</label><select id="fxTo" onchange="fx()">${opts}</select></div></div>
-  <button class="btn small ghost" onclick="fxSwap()">⇄ عكس العملتين</button>
-  <div class="fxbig" id="fxResult">—</div><p class="sub" id="fxRate"></p>
-  <p class="sub" id="fxStatus"></p><div id="fxTable"></div>
-  <p class="sub">أسعار الصرف من <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" style="color:var(--green)">ExchangeRate-API</a></p></div>
+  <div class="card"><h3>🧭 مرشد اختيار الباقة</h3>
+  <p>جاوب 3 أسئلة ونرشّح لك الباقة الأنسب لسيرفرك، وتقدر تضيفها للسلة مباشرة.</p>
+  <label>وش أهم شيء عندك؟</label>
+  <select id="qGoal"><option value="look">🎨 شكل وهوية السيرفر</option><option value="order">🛠️ ترتيب القنوات والرتب</option><option value="support">🤖 بوتات وتذاكر دعم</option><option value="all">👑 كل شيء من الصفر</option></select>
+  <label>حالة سيرفرك الحالية؟</label>
+  <select id="qState"><option value="new">جديد ولسا ما تجهّز</option><option value="messy">موجود بس يحتاج ترتيب</option><option value="good">مرتب وينقصه شيء محدد</option></select>
+  <label>كم مستعجل؟</label>
+  <select id="qRush"><option value="normal">عادي، خذ وقتك</option><option value="rush">⚡ مستعجل، أولوية قصوى</option></select>
+  <button class="btn small gold" onclick="quizRecommend()">رشّح لي الباقة ✨</button>
+  <div id="quizResult" style="margin-top:16px"></div></div>
  </div>
  <div class="section"><h2>الأسئلة الشائعة</h2>
  <details><summary>كم تستغرق مدة التنفيذ؟</summary><p>تعتمد على حجم الباقة، ونأكّد لك المدة قبل البدء.</p></details>
@@ -570,26 +538,16 @@ function pageSupport(){
  <details><summary>كيف أتتبع طلبي؟</summary><p>برقم الطلب اللي يطلع لك بعد الإرسال، من صفحة <a href="#/track" style="color:var(--green)">تتبع الطلب</a>.</p></details>
  </div></div>`;
 }
-function fx(){
- if(!$('fxAmt'))return;
- const raw=String($('fxAmt').value||'')
-  .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
-  .replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
-  .replace(/[,٬\s]/g,'').replace('٫','.');
- const a=parseFloat(raw),f=$('fxFrom').value,tc=$('fxTo').value;
- if(!isFinite(a)||a<0){$('fxResult').textContent='أدخل مبلغاً صحيحاً';
-  $('fxRate').textContent='';$('fxTable').innerHTML='';return}
- /* rate(x) = وحدات x مقابل 1 ريال، لذا: ريال = مبلغ ÷ rate(من)، والنتيجة = ريال × rate(إلى) */
- const sar=a/rate(f),out=sar*rate(tc),unit=rate(tc)/rate(f);
- $('fxResult').textContent=`${fmt(a)} ${f} = ${fmt(out)} ${tc}`;
- $('fxRate').textContent=`1 ${f} = ${fmt(unit)} ${tc} · 1 ${tc} = ${fmt(1/unit)} ${f}`;
- const st=$('fxStatus');
- if(st&&!fxLoading)st.textContent=fxRates
-  ?('✅ أسعار محدّثة'+(fxUpdated?' — آخر تحديث: '+fxUpdated:''))
-  :'⚠️ تعذّر جلب الأسعار الحية، تُعرض أسعار 27 ديسمبر 2026';
- $('fxTable').innerHTML=CUR.map(c=>`<div class="fxrow"><span>${c[1]}</span><b>${fmt(sar*rate(c[0]))} ${c[0]}</b></div>`).join('');
+function quizRecommend(){
+ const goal=$('qGoal').value,state=$('qState').value,rush=$('qRush').value;
+ let id,why;
+ if(goal==='all'||(state==='new'&&goal!=='look')){id='combo';why='سيرفرك يحتاج التجهيز والهوية معاً، فالباقة الشاملة توفّر عليك وتسلّمك كل شيء متناسقاً.'}
+ else if(goal==='look'){id=state==='new'?'identity':'banner';why='تركيزك على الشكل، فالهوية البصرية هي البداية الصح.'}
+ else if(goal==='order'){id=state==='good'?'roles':'server';why='الترتيب والصلاحيات الآمنة هي أساس أي سيرفر ناجح.'}
+ else{id=state==='good'?'tickets':'bots';why='البوتات والتذاكر بتنظّم الدعم وتوفّر وقت فريقك.'}
+ const p=prod(id);
+ $('quizResult').innerHTML=`<div class="note" style="color:var(--text)"><b>${p.icon} نرشّح لك: ${esc(p.name)}</b><p class="sub">${why}</p><p class="price">${t('priceReq')}</p><div class="row"><a class="btn small ghost" style="text-align:center" href="#/product/${p.id}">التفاصيل</a><button class="btn small" onclick="addToCart('${p.id}')">🛒 أضف للسلة</button>${rush==='rush'?`<button class="btn small gold" onclick="addToCart('rush')">⚡ أضف تنفيذ مستعجل</button>`:''}</div></div>`;
 }
-function fxSwap(){const a=$('fxFrom').value;$('fxFrom').value=$('fxTo').value;$('fxTo').value=a;fx()}
 
 /* ===== الموجّه ===== */
 function route(){
@@ -611,7 +569,7 @@ function route(){
  if(parts[0]==='store')renderGrid();
  if(parts[0]==='product'&&parts[1]==='custom')calcCustom();
  if(parts[0]==='howto')startHow();
- if(parts[0]==='support'){$('fxFrom').value='SAR';$('fxTo').value='USD';fx();loadFxRates();
+ if(parts[0]==='support'){
   $('warrantyForm').addEventListener('submit',e=>{e.preventDefault();
    $('warMsg').textContent='✅ استلمنا مطالبة الضمان لطلب '+$('warOrder').value+' وسنراجعها معك في Discord.';
    e.target.reset()})}
