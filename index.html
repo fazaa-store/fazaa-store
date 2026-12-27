@@ -5,6 +5,8 @@
 <title>متجر فزعة | هويات وتجهيز سيرفرات Discord</title>
 <meta name="description" content="متجر فزعة: هويات بصرية، تجهيز سيرفرات Discord، بوتات وتذاكر، مع دعم وضمان. الأسعار واضحة حسب مدة الاشتراك ويُؤكَّد قبل الدفع.">
 <meta name="theme-color" content="#0b0f14">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <style>
 :root{--bg:#0b0f14;--card:#121a24;--card2:#172434;--line:#223144;--text:#f3f7fb;--muted:#a9b8c8;--green:#22c55e;--gold:#f5c451;--red:#fb7185;--blue:#38bdf8}
 body.light{--bg:#f4f7fa;--card:#fff;--card2:#eef4f8;--line:#d5e0ea;--text:#12202e;--muted:#52677a}
@@ -126,7 +128,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);t
 .authbtn.discord{background:#5865F2;color:#fff}.authbtn.google{background:#fff;color:#111}
 .authpanel{display:none}.authpanel.open{display:block}
 .adminbadge{display:inline-block;background:#f5c45122;color:var(--gold);border:1px solid #f5c45166;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:900}
-.adminbar{display:none;padding:0 20px 13px}
+.adminbar{display:block;padding:14px 20px 4px;position:relative;z-index:25}
 .adminbar a{display:block;text-align:center;background:var(--gold);color:#2a1c00;font-weight:950;font-size:17px;padding:14px 18px;border-radius:14px;border:2px solid #ffe29a;box-shadow:0 8px 24px #f5c45155}
 .adminbar a:active{transform:scale(.99)}
 </style>
@@ -143,10 +145,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);t
 <button class="iconbtn" id="accountBtn" onclick="openAuth()" title="حسابي">👤</button>
 <button class="iconbtn" onclick="openCart()" title="السلة">🛒<span class="count" id="cartCount">0</span></button>
 </div></div>
-<div class="wrap adminbar" id="adminBar"><a href="#/admin" id="adminBarBtn">🛡️ لوحة الإدارة</a></div>
 </header>
+<div class="wrap adminbar" id="adminBar"><a href="#/admin" id="adminBarBtn">👑 لوحة الإدارة — اضغط هنا</a></div>
 
-<main><div class="wrap" id="app"></div></main>
+<main><div class="wrap" id="app"><div class="page" style="text-align:center"><h2>⏳ جارٍ تحميل المتجر…</h2><p class="sub">لحظة ويظهر المحتوى.</p></div></div></main>
 
 <footer><div class="wrap">
 <div class="logo" style="font-size:22px">متجر <span>فزعة</span></div>
@@ -291,7 +293,7 @@ const cName=c=>lang==='ar'?c.ar:c.en;
 const DURS=[{key:'month',ar:'شهر',en:'Month',perAr:'/ شهر',perEn:'/ month',field:'price'},
 {key:'3m',ar:'٣ شهور',en:'3 months',perAr:'/ ٣ شهور',perEn:'/ 3 months',field:'price3'},
 {key:'life',ar:'مدى الحياة',en:'Lifetime',perAr:'مدى الحياة',perEn:'lifetime',field:'life'}];
-let durSel=store.get('durSel',{});
+let durSel=store.get('durSel',{});if(!durSel||typeof durSel!=='object'||Array.isArray(durSel))durSel={};
 const durOf=(p,key)=>DURS.find(d=>d.key===key);
 const durPrice=(p,key)=>{const d=durOf(p,key);return d?p[d.field]:null};
 function selDur(p){const cur=durSel[p.id];if(cur&&durPrice(p,cur)!=null)return cur;
@@ -314,7 +316,7 @@ function applyLang(){
  document.documentElement.lang=lang;
  document.documentElement.dir=(lang==='ar'||lang==='ur')?'rtl':'ltr';
  $('langSel').value=lang;$('footText').textContent=t('foot');$('cartTitle').textContent='🛒 '+t('cart');
- const items=[['#/','🏠',t('home')],['#/store','🛍️',t('store')],['#/howto','🎬',t('howto')],['#/track','📦',t('track')],['#/support','🛟',t('support')]];
+ const items=[['#/','🏠',t('home')],['#/store','🛍️',t('store')],['#/howto','🎬',t('howto')],['#/track','📦',t('track')],['#/support','🛟',t('support')],['#/admin','🛡️','الإدارة']];
  $('mainNav').innerHTML=items.map(i=>`<a href="${i[0]}" data-nav="${i[0]}">${i[2]}</a>`).join('');
  $('bottomNav').innerHTML=items.map(i=>`<a href="${i[0]}" data-nav="${i[0]}"><span class="bi">${i[1]}</span>${i[2]}</a>`).join('');
  $('footLinks').innerHTML=items.map(i=>`<a href="${i[0]}">${i[2]}</a>`).join('');
@@ -323,12 +325,12 @@ function toggleTheme(){document.body.classList.toggle('light');store.set('theme'
 if(store.get('theme','dark')==='light')document.body.classList.add('light');
 
 /* ===== السلة والطلبات ===== */
-let cart=store.get('cart',[]).map(x=>{
+let cart=(Array.isArray(store.get('cart',[]))?store.get('cart',[]):[]).map(x=>{
  const id=typeof x==='string'?((PRODUCTS.find(p=>p.name===x)||{}).id||x):x.id;
  const p=prod(id);if(!p)return null;
  const dur=(x&&typeof x==='object'&&durPrice(p,x.dur)!=null)?x.dur:selDur(p);
  return {id,dur}}).filter(Boolean);
-let orders=store.get('orders',[]),couponApplied=false,customNote='';
+let orders=store.get('orders',[]);if(!Array.isArray(orders))orders=[];let couponApplied=false,customNote='';
 function saveCart(){store.set('cart',cart);$('cartCount').textContent=cart.length}
 function toast(m){const el=$('toast');el.textContent=m;el.style.display='block';clearTimeout(el._t);el._t=setTimeout(()=>el.style.display='none',2600)}
 function addToCart(id){const p=prod(id);if(!p)return;const dur=selDur(p);cart.push({id,dur});saveCart();logActivity('cart','أضاف للسلة: '+p.name);toast(t('added')+pName(p)+(p.onRequest?' — على حسب الطلب':' — '+durLabel(dur)+' ('+durPrice(p,dur)+' ر.س)'))}
@@ -372,14 +374,14 @@ function saveUser(u){user=validUser(u);
  else{try{localStorage.removeItem('fazaa_user')}catch(e){}
   try{document.cookie='fazaa_user=; max-age=0; path=/; SameSite=Lax'}catch(e){}}
  return user}
-function loadUser(){let u=validUser(store.get('user',null))||cookieUser();
- if(u)saveUser(u);else user=null;return user}
-let user=loadUser(),authSel='discord';
+function loadUser(){let u=null;try{u=validUser(store.get('user',null))||cookieUser()}catch(e){}
+ if(u){try{saveUser(u)}catch(e){user=u}}else user=null;return user}
+let user=null,authSel='discord';user=loadUser();
 /* ===== النشاط والرتب الإدارية (هذا الجهاز) ===== */
-let activity=store.get('activity',[]),admins=store.get('admins',[]);
+let activity=store.get('activity',[]),admins=store.get('admins',[]);if(!Array.isArray(activity))activity=[];if(!Array.isArray(admins))admins=[];
 const userKey=u=>u?(u.method+':'+String(u.id).toLowerCase()):'guest';
 const isAdmin=()=>!!user&&admins.some(a=>a.key===userKey(user));
-function logActivity(type,detail){activity.unshift({type,detail:detail||'',who:user?user.name:'زائر',method:user?user.method:'—',at:new Date().toISOString()});activity=activity.slice(0,300);store.set('activity',activity)}
+function logActivity(type,detail){try{if(!Array.isArray(activity))activity=[];activity.unshift({type,detail:detail||'',who:user?user.name:'زائر',method:user?user.method:'—',at:new Date().toISOString()});activity=activity.slice(0,300);store.set('activity',activity)}catch(e){}}
 function claimAdmin(){if(!user){toast('سجّل دخولك أولاً');return}if(admins.length){toast('الإدارة مفعّلة already');return}
  admins=[{key:userKey(user),name:user.name,method:user.method,role:'مالك',at:new Date().toISOString()}];store.set('admins',admins);
  logActivity('role','فعّل نفسه مالكاً للإدارة');toast('صرت مالك الإدارة 👑');route()}
@@ -400,7 +402,7 @@ function renderAccount(){if(!user)loadUser();
  $('authIntro').style.display=user?'none':'';
  $('authMethods').style.display=user?'none':'';
  if(user)$('authPanel').classList.remove('open');
- $('adminBar').style.display=user?'block':'none';
+ try{$('adminBar').style.setProperty('display','block','important')}catch(e){$('adminBar').style.display='block'}
  if(user)$('adminBarBtn').textContent=!admins.length?'👑 لوحة الإدارة — اضغط هنا لتفعيل الإدارة':isAdmin()?'🛡️ لوحة الإدارة':'🛡️ لوحة الإدارة';
  $('authLogged').style.display=user?'block':'none';
  if(user)$('authWho').textContent='مسجل كـ '+(user.name||'')+' ('+({discord:'Discord',google:'Google',phone:'جوال'}[user.method]||user.method)+')';}
@@ -466,7 +468,7 @@ function pageHome(){
  const feat=[...PRODUCTS].sort((a,b)=>b.pop-a.pop).slice(0,3);
  return `<div class="page">
  <div class="hero"><span class="badge">${t('badge')}</span><h1>${t('heroT')}</h1><p>${t('heroP')}</p>
- <div class="btnrow"><a class="btn gold" href="#/store">${t('shopNow')}</a><a class="btn discord" href="https://discord.gg/stDYJHhhs" target="_blank" rel="noopener">💬 انضم لسيرفر فزعة في Discord</a><a class="btn ghost" href="#/howto">${t('howBtn')}</a></div></div>
+ <div class="btnrow"><a class="btn gold" href="#/store">${t('shopNow')}</a><a class="btn discord" href="https://discord.gg/stDYJHhhs" target="_blank" rel="noopener">💬 انضم لسيرفر فزعة في Discord</a><a class="btn ghost" href="#/howto">${t('howBtn')}</a><a class="btn gold" href="#/admin">👑 لوحة الإدارة</a></div></div>
  <div class="section"><h2>${t('catsT')}</h2><p class="sub">${t('catsS')}</p>
  <div class="grid">${CATS.map(c=>`<a class="card" href="#/store/${c.id}"><div class="icon">${c.icon}</div>
   <h3>${esc(cName(c))}</h3><p>${lang==='ar'?c.desc:''}</p>
@@ -817,7 +819,8 @@ function fxQuick(n){$('fxAmount').value=n;fxRender()}
 
 /* ===== الموجّه ===== */
 function route(){
- stopHow();
+ try{loadUser();renderAccount()}catch(e){}
+ try{stopHow()}catch(e){}
  const h=(location.hash||'#/').replace(/^#\/?/,'');
  const parts=h.split('/').filter(Boolean);
  let html='',nav='#/';
@@ -830,7 +833,7 @@ function route(){
  else if(parts[0]==='support'){html=pageSupport();nav='#/support'}
  else if(parts[0]==='admin'){html=pageAdmin();nav='#/admin'}
  else{html=pageHome()}
- $('app').innerHTML=html;
+ $('app').innerHTML=html||pageHome();
  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===nav));
  window.scrollTo(0,0);saveCart();
  if(parts[0]==='store')renderGrid();
@@ -846,7 +849,13 @@ function route(){
 window.addEventListener('hashchange',route);
 window.addEventListener('storage',e=>{if(e.key==='fazaa_user'){loadUser();renderAccount();if(user)closeAuth()}});
 window.addEventListener('pageshow',()=>{loadUser();renderAccount();if(user)closeAuth()});
-applyLang();loadUser();renderAccount();logActivity('visit','فتح الموقع');route();if(!user)openAuth();
+(function init(){const step=f=>{try{f()}catch(e){}};
+step(applyLang);step(loadUser);step(renderAccount);step(()=>logActivity('visit','فتح الموقع'));
+step(route);
+if(!$('app').innerHTML.trim()||$('app').innerHTML.includes('جارٍ تحميل'))step(()=>{$('app').innerHTML=pageHome()});
+step(renderAccount);
+if(!user)step(openAuth);
+setTimeout(()=>{step(renderAccount);if(!$('app').innerHTML.trim())step(route)},600);})();
 </script>
 </body>
 </html>
