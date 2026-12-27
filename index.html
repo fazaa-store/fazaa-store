@@ -128,7 +128,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);t
 .authbtn.discord{background:#5865F2;color:#fff}.authbtn.google{background:#fff;color:#111}
 .authpanel{display:none}.authpanel.open{display:block}
 .adminbadge{display:inline-block;background:#f5c45122;color:var(--gold);border:1px solid #f5c45166;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:900}
-.adminbar{display:block;padding:14px 20px 4px;position:relative;z-index:25}
+.adminbar{display:none;padding:14px 20px 4px;position:relative;z-index:25}
 .adminbar a{display:block;text-align:center;background:var(--gold);color:#2a1c00;font-weight:950;font-size:17px;padding:14px 18px;border-radius:14px;border:2px solid #ffe29a;box-shadow:0 8px 24px #f5c45155}
 .adminbar a:active{transform:scale(.99)}
 </style>
@@ -146,7 +146,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);t
 <button class="iconbtn" onclick="openCart()" title="السلة">🛒<span class="count" id="cartCount">0</span></button>
 </div></div>
 </header>
-<div class="wrap adminbar" id="adminBar"><a href="#/admin" id="adminBarBtn">👑 لوحة الإدارة — اضغط هنا</a></div>
+<div class="wrap adminbar" id="adminBar" style="display:none"><a href="#/admin" id="adminBarBtn">👑 لوحة الإدارة — اضغط هنا</a></div>
 
 <main><div class="wrap" id="app"><div class="page" style="text-align:center"><h2>⏳ جارٍ تحميل المتجر…</h2><p class="sub">لحظة ويظهر المحتوى.</p></div></div></main>
 
@@ -183,7 +183,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);t
 </div>
 <div id="authLogged" style="display:none;text-align:center">
 <p class="sub" id="authWho"></p>
-<div class="btnrow"><a class="btn ghost small" href="#/admin" onclick="closeAuth()">🛡️ لوحة الإدارة</a>
+<div class="btnrow"><a class="btn ghost small" id="authAdminBtn" style="display:none" href="#/admin" onclick="closeAuth()">🛡️ لوحة الإدارة</a>
 <button class="btn ghost small" onclick="authLogout()">تسجيل خروج</button>
 <button class="btn small" onclick="closeAuth()">متابعة</button></div></div>
 </div></div>
@@ -316,7 +316,8 @@ function applyLang(){
  document.documentElement.lang=lang;
  document.documentElement.dir=(lang==='ar'||lang==='ur')?'rtl':'ltr';
  $('langSel').value=lang;$('footText').textContent=t('foot');$('cartTitle').textContent='🛒 '+t('cart');
- const items=[['#/','🏠',t('home')],['#/store','🛍️',t('store')],['#/howto','🎬',t('howto')],['#/track','📦',t('track')],['#/support','🛟',t('support')],['#/admin','🛡️','الإدارة']];
+ const items=[['#/','🏠',t('home')],['#/store','🛍️',t('store')],['#/howto','🎬',t('howto')],['#/track','📦',t('track')],['#/support','🛟',t('support')]];
+ try{if(isAdmin())items.push(['#/admin','🛡️','الإدارة'])}catch(e){}
  $('mainNav').innerHTML=items.map(i=>`<a href="${i[0]}" data-nav="${i[0]}">${i[2]}</a>`).join('');
  $('bottomNav').innerHTML=items.map(i=>`<a href="${i[0]}" data-nav="${i[0]}"><span class="bi">${i[1]}</span>${i[2]}</a>`).join('');
  $('footLinks').innerHTML=items.map(i=>`<a href="${i[0]}">${i[2]}</a>`).join('');
@@ -402,8 +403,11 @@ function renderAccount(){if(!user)loadUser();
  $('authIntro').style.display=user?'none':'';
  $('authMethods').style.display=user?'none':'';
  if(user)$('authPanel').classList.remove('open');
- try{$('adminBar').style.setProperty('display','block','important')}catch(e){$('adminBar').style.display='block'}
- if(user)$('adminBarBtn').textContent=!admins.length?'👑 لوحة الإدارة — اضغط هنا لتفعيل الإدارة':isAdmin()?'🛡️ لوحة الإدارة':'🛡️ لوحة الإدارة';
+ const showAdmin=isAdmin();
+ try{$('adminBar').style.setProperty('display',showAdmin?'block':'none','important')}catch(e){$('adminBar').style.display=showAdmin?'block':'none'}
+ if($('authAdminBtn'))$('authAdminBtn').style.display=showAdmin?'':'none';
+ if(showAdmin)$('adminBarBtn').textContent='🛡️ لوحة الإدارة';
+ try{applyLang()}catch(e){}
  $('authLogged').style.display=user?'block':'none';
  if(user)$('authWho').textContent='مسجل كـ '+(user.name||'')+' ('+({discord:'Discord',google:'Google',phone:'جوال'}[user.method]||user.method)+')';}
 function openAuth(){loadUser();renderAccount();$('authGate').classList.add('open')}
@@ -468,7 +472,7 @@ function pageHome(){
  const feat=[...PRODUCTS].sort((a,b)=>b.pop-a.pop).slice(0,3);
  return `<div class="page">
  <div class="hero"><span class="badge">${t('badge')}</span><h1>${t('heroT')}</h1><p>${t('heroP')}</p>
- <div class="btnrow"><a class="btn gold" href="#/store">${t('shopNow')}</a><a class="btn discord" href="https://discord.gg/stDYJHhhs" target="_blank" rel="noopener">💬 انضم لسيرفر فزعة في Discord</a><a class="btn ghost" href="#/howto">${t('howBtn')}</a><a class="btn gold" href="#/admin">👑 لوحة الإدارة</a></div></div>
+ <div class="btnrow"><a class="btn gold" href="#/store">${t('shopNow')}</a><a class="btn discord" href="https://discord.gg/stDYJHhhs" target="_blank" rel="noopener">💬 انضم لسيرفر فزعة في Discord</a><a class="btn ghost" href="#/howto">${t('howBtn')}</a>${isAdmin()?'<a class="btn gold" href="#/admin">🛡️ لوحة الإدارة</a>':''}</div></div>
  <div class="section"><h2>${t('catsT')}</h2><p class="sub">${t('catsS')}</p>
  <div class="grid">${CATS.map(c=>`<a class="card" href="#/store/${c.id}"><div class="icon">${c.icon}</div>
   <h3>${esc(cName(c))}</h3><p>${lang==='ar'?c.desc:''}</p>
