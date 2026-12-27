@@ -512,15 +512,36 @@ function trackOrder(){
 }
 
 /* ===== الدعم: أسئلة + ضمان + عملات + من نحن ===== */
-const CUR=[["SAR","🇸🇦 ريال سعودي",1],["USD","🇺🇸 دولار أمريكي",0.2667],["EUR","🇪🇺 يورو",0.245],
-["GBP","🇬🇧 جنيه إسترليني",0.210],["AED","🇦🇪 درهم إماراتي",0.980],["KWD","🇰🇼 دينار كويتي",0.082],
-["QAR","🇶🇦 ريال قطري",0.971],["BHD","🇧🇭 دينار بحريني",0.100],["OMR","🇴🇲 ريال عماني",0.103],
-["EGP","🇪🇬 جنيه مصري",12.9],["JOD","🇯🇴 دينار أردني",0.189],["MAD","🇲🇦 درهم مغربي",2.65],
-["TRY","🇹🇷 ليرة تركية",11.4],["INR","🇮🇳 روبية هندية",23.8],["PKR","🇵🇰 روبية باكستانية",74.5],
-["BDT","🇧🇩 تاكا بنغلاديشي",32.5],["PHP","🇵🇭 بيزو فلبيني",15.6],["IDR","🇮🇩 روبية إندونيسية",4350],
-["JPY","🇯🇵 ين ياباني",41.5],["CAD","🇨🇦 دولار كندي",0.372],["AUD","🇦🇺 دولار أسترالي",0.410]];
-const rate=c=>(CUR.find(x=>x[0]===c)||[0,0,1])[2];
-const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:n<1?4:2});
+/* أسعار احتياطية: وحدات العملة مقابل 1 ريال سعودي — 27 ديسمبر 2026 */
+const CUR=[["SAR","🇸🇦 ريال سعودي",1],["USD","🇺🇸 دولار أمريكي",0.266667],["EUR","🇪🇺 يورو",0.249181],
+["GBP","🇬🇧 جنيه إسترليني",0.208537],["AED","🇦🇪 درهم إماراتي",0.979333],["KWD","🇰🇼 دينار كويتي",0.083126],
+["QAR","🇶🇦 ريال قطري",0.970667],["BHD","🇧🇭 دينار بحريني",0.100267],["OMR","🇴🇲 ريال عماني",0.102533],
+["EGP","🇪🇬 جنيه مصري",14.367534],["JOD","🇯🇴 دينار أردني",0.189067],["MAD","🇲🇦 درهم مغربي",2.74318],
+["TRY","🇹🇷 ليرة تركية",13.77296],["INR","🇮🇳 روبية هندية",24.787017],["PKR","🇵🇰 روبية باكستانية",73.718141],
+["BDT","🇧🇩 تاكا بنغلاديشي",33.315906],["PHP","🇵🇭 بيزو فلبيني",17.096731],["IDR","🇮🇩 روبية إندونيسية",4914.942287],
+["JPY","🇯🇵 ين ياباني",43.178175],["CAD","🇨🇦 دولار كندي",0.382626],["AUD","🇦🇺 دولار أسترالي",0.408969]];
+let fxRates=null,fxUpdated='',fxLoading=false;
+const rate=c=>{const live=fxRates&&fxRates[c];if(live>0)return live;
+ const f=CUR.find(x=>x[0]===c);return f?f[2]:1};
+const fmt=n=>{if(!isFinite(n))return'—';const a=Math.abs(n);
+ const d=a===0?2:a<0.01?6:a<1?4:a<100?3:2;
+ return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:d})};
+async function loadFxRates(){
+ if(fxLoading)return;fxLoading=true;
+ const st=$('fxStatus');if(st)st.textContent='⏳ جاري جلب أحدث أسعار الصرف…';
+ try{
+  const r=await fetch('https://open.er-api.com/v6/latest/SAR');
+  if(!r.ok)throw new Error(r.status);
+  const j=await r.json();
+  if(j.result!=='success'||!j.rates||!(j.rates.USD>0))throw new Error('bad rates');
+  fxRates=j.rates;fxUpdated=j.time_last_update_utc||'';
+  try{localStorage.setItem('fazaaFx',JSON.stringify({rates:fxRates,updated:fxUpdated,at:Date.now()}))}catch(e){}
+ }catch(e){
+  try{const c=JSON.parse(localStorage.getItem('fazaaFx')||'null');
+   if(c&&c.rates&&c.rates.USD>0){fxRates=c.rates;fxUpdated=c.updated||''}}catch(_){}
+ }
+ fxLoading=false;fx();
+}
 function pageSupport(){
  const opts=CUR.map(c=>`<option value="${c[0]}">${c[1]} (${c[0]})</option>`).join('');
  return `<div class="page"><h2>🛟 الدعم والضمان</h2>
@@ -532,12 +553,14 @@ function pageSupport(){
   <textarea id="warText" required rows="3" placeholder="اشرح المشكلة…"></textarea>
   <button class="btn small">رفع مطالبة ضمان</button></form><p class="sub" id="warMsg"></p></div>
   <div class="card"><h3>💱 محوّل عملات الدول</h3>
-  <p>حوّل بين الريال السعودي وعملات الدول. الأسعار تقريبية للاسترشاد، والسعر النهائي يُؤكَّد عند الطلب.</p>
-  <div class="row"><div><label>المبلغ</label><input id="fxAmt" type="number" value="100" min="0" oninput="fx()"></div>
+  <p>حوّل بين الريال السعودي وعملات الدول بأسعار صرف محدّثة يومياً. السعر النهائي يُؤكَّد عند الطلب.</p>
+  <div class="row"><div><label>المبلغ</label><input id="fxAmt" type="text" inputmode="decimal" value="100" oninput="fx()"></div>
   <div><label>من</label><select id="fxFrom" onchange="fx()">${opts}</select></div>
   <div><label>إلى</label><select id="fxTo" onchange="fx()">${opts}</select></div></div>
   <button class="btn small ghost" onclick="fxSwap()">⇄ عكس العملتين</button>
-  <div class="fxbig" id="fxResult">—</div><div id="fxTable"></div></div>
+  <div class="fxbig" id="fxResult">—</div><p class="sub" id="fxRate"></p>
+  <p class="sub" id="fxStatus"></p><div id="fxTable"></div>
+  <p class="sub">أسعار الصرف من <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" style="color:var(--green)">ExchangeRate-API</a></p></div>
  </div>
  <div class="section"><h2>الأسئلة الشائعة</h2>
  <details><summary>كم تستغرق مدة التنفيذ؟</summary><p>تعتمد على حجم الباقة، ونأكّد لك المدة قبل البدء.</p></details>
@@ -549,9 +572,22 @@ function pageSupport(){
 }
 function fx(){
  if(!$('fxAmt'))return;
- const a=parseFloat($('fxAmt').value)||0,f=$('fxFrom').value,tc=$('fxTo').value,sar=a/rate(f);
- $('fxResult').textContent=`${fmt(a)} ${f} = ${fmt(sar*rate(tc))} ${tc}`;
- $('fxTable').innerHTML=CUR.map(c=>`<div class="fxrow"><span>${c[1]}</span><b>${fmt(sar*c[2])} ${c[0]}</b></div>`).join('');
+ const raw=String($('fxAmt').value||'')
+  .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+  .replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+  .replace(/[,٬\s]/g,'').replace('٫','.');
+ const a=parseFloat(raw),f=$('fxFrom').value,tc=$('fxTo').value;
+ if(!isFinite(a)||a<0){$('fxResult').textContent='أدخل مبلغاً صحيحاً';
+  $('fxRate').textContent='';$('fxTable').innerHTML='';return}
+ /* rate(x) = وحدات x مقابل 1 ريال، لذا: ريال = مبلغ ÷ rate(من)، والنتيجة = ريال × rate(إلى) */
+ const sar=a/rate(f),out=sar*rate(tc),unit=rate(tc)/rate(f);
+ $('fxResult').textContent=`${fmt(a)} ${f} = ${fmt(out)} ${tc}`;
+ $('fxRate').textContent=`1 ${f} = ${fmt(unit)} ${tc} · 1 ${tc} = ${fmt(1/unit)} ${f}`;
+ const st=$('fxStatus');
+ if(st&&!fxLoading)st.textContent=fxRates
+  ?('✅ أسعار محدّثة'+(fxUpdated?' — آخر تحديث: '+fxUpdated:''))
+  :'⚠️ تعذّر جلب الأسعار الحية، تُعرض أسعار 27 ديسمبر 2026';
+ $('fxTable').innerHTML=CUR.map(c=>`<div class="fxrow"><span>${c[1]}</span><b>${fmt(sar*rate(c[0]))} ${c[0]}</b></div>`).join('');
 }
 function fxSwap(){const a=$('fxFrom').value;$('fxFrom').value=$('fxTo').value;$('fxTo').value=a;fx()}
 
@@ -575,7 +611,7 @@ function route(){
  if(parts[0]==='store')renderGrid();
  if(parts[0]==='product'&&parts[1]==='custom')calcCustom();
  if(parts[0]==='howto')startHow();
- if(parts[0]==='support'){$('fxFrom').value='SAR';$('fxTo').value='USD';fx();
+ if(parts[0]==='support'){$('fxFrom').value='SAR';$('fxTo').value='USD';fx();loadFxRates();
   $('warrantyForm').addEventListener('submit',e=>{e.preventDefault();
    $('warMsg').textContent='✅ استلمنا مطالبة الضمان لطلب '+$('warOrder').value+' وسنراجعها معك في Discord.';
    e.target.reset()})}
