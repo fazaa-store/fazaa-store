@@ -175,7 +175,7 @@ const PRODUCTS=[
 {id:'games-bot',cat:'bots',icon:'🎮',pop:6,price:15,life:40,name:'بوت الألعاب والفعاليات',en:'Games Bot',desc:'ألعاب ومسابقات ونقاط ولوحات صدارة.',endesc:'Games, contests and leaderboards.',includes:['ألعاب تفاعلية','مسابقات ونقاط'],time:'تفعيل سريع'},
 {id:'license',cat:'bots',icon:'🔑',pop:7,price:null,life:100,name:'بوت التراخيص والاشتراكات',en:'License Bot',desc:'تراخيص واشتراكات ونقاط ورتب مشتركين.',endesc:'Licenses and subscriptions.',includes:['إدارة تراخيص','رتب مشتركين'],time:'تفعيل سريع'},
 {id:'broadcast',cat:'bots',icon:'📣',pop:7,price:20,life:55,name:'بوت برودكاست المشتركين',en:'Subscriber Broadcast Bot',desc:'رسائل خاصة للمشتركين فقط بأمان.',endesc:'DMs to subscribers only.',includes:['إرسال للمشتركين فقط','حماية من السبام'],time:'تفعيل سريع'},
-{id:'custom-bot',cat:'bots',icon:'⭐',pop:9,price:null,price3:100,life:200,name:'نسوي لك بوت على ذوقك',en:'Custom Bot',desc:'بوت مخصص بالكامل على فكرتك وذوقك.',endesc:'Fully custom bot.',includes:['تصميم حسب فكرتك','أوامر خاصة','دعم بعد التسليم'],time:'حسب الفكرة'},
+{id:'custom-bot',cat:'bots',icon:'⭐',pop:9,price:null,price3:null,life:null,onRequest:true,name:'نسوي لك بوت على ذوقك',en:'Custom Bot',desc:'بوت مخصص بالكامل على فكرتك وذوقك — السعر على حسب الطلب.',endesc:'Fully custom bot.',includes:['تصميم حسب فكرتك','أوامر خاصة','دعم بعد التسليم'],time:'حسب الفكرة'},
 {id:'review',cat:'extra',icon:'🔍',pop:4,price:10,life:25,name:'مراجعة سيرفر',en:'Server review',desc:'فحص شامل واقتراحات تحسين.',endesc:'Full server review.',includes:['فحص شامل','قائمة تحسينات'],time:'تقرير سريع'},
 {id:'support+',cat:'extra',icon:'🤝',pop:4,price:15,life:40,name:'دعم ممتد',en:'Extended support',desc:'متابعة وتعديلات بعد التسليم.',endesc:'Extended support.',includes:['متابعة وتعديلات','رد أولوية'],time:'شهري أو مدى الحياة'},
 {id:'rush',cat:'extra',icon:'⚡',pop:3,price:10,life:10,name:'تنفيذ مستعجل',en:'Rush delivery',desc:'أولوية قصوى في التنفيذ.',endesc:'Rush delivery.',includes:['أولوية قصوى'],time:'يضاف لأي باقة'}];
@@ -272,7 +272,7 @@ function setDur(id,key){const p=prod(id);if(!p||durPrice(p,key)==null)return;
  durSel[id]=key;store.set('durSel',durSel);
  document.querySelectorAll(`[data-durbtn^="${id}:"]`).forEach(b=>b.classList.toggle('on',b.dataset.durbtn===id+':'+key));
  document.querySelectorAll(`[data-pricefor="${id}"]`).forEach(el=>el.innerHTML=durPriceHtml(p));}
-function durationBlock(p,big){const cur=selDur(p);
+function durationBlock(p,big){if(p.onRequest)return `<div class="durprice${big?' big':''}"><b>على حسب الطلب</b></div>`;const cur=selDur(p);
  return `<div class="durseg" role="group" aria-label="مدة الاشتراك">${DURS.map(d=>{
   const v=p[d.field];
   return `<button type="button" data-durbtn="${p.id}:${d.key}" class="${d.key===cur?'on':''}" ${v==null?'disabled title="غير متاحة لهذه الباقة"':''} onclick="setDur('${p.id}','${d.key}')">${lang==='ar'?d.ar:d.en}</button>`}).join('')}</div>
@@ -300,7 +300,7 @@ let cart=store.get('cart',[]).map(x=>{
 let orders=store.get('orders',[]),couponApplied=false,customNote='';
 function saveCart(){store.set('cart',cart);$('cartCount').textContent=cart.length}
 function toast(m){const el=$('toast');el.textContent=m;el.style.display='block';clearTimeout(el._t);el._t=setTimeout(()=>el.style.display='none',2600)}
-function addToCart(id){const p=prod(id);if(!p)return;const dur=selDur(p);cart.push({id,dur});saveCart();toast(t('added')+pName(p)+' — '+durLabel(dur)+' ('+durPrice(p,dur)+' ر.س)')}
+function addToCart(id){const p=prod(id);if(!p)return;const dur=selDur(p);cart.push({id,dur});saveCart();toast(t('added')+pName(p)+(p.onRequest?' — على حسب الطلب':' — '+durLabel(dur)+' ('+durPrice(p,dur)+' ر.س)'))}
 function removeCart(i){cart.splice(i,1);saveCart();renderCart();if(location.hash.startsWith('#/checkout'))route()}
 function clearCart(){cart=[];customNote='';saveCart();renderCart()}
 function openCart(){renderCart();$('cartDrawer').classList.add('open')}
@@ -309,7 +309,7 @@ $('cartDrawer').addEventListener('click',e=>{if(e.target===$('cartDrawer'))close
 function renderCart(){
  saveCart();
  $('cartItems').innerHTML=cart.length?cart.map((it,i)=>{const p=prod(it.id);
-  return `<div class="lineitem"><span>${p.icon} ${esc(pName(p))}<br><small style="color:var(--muted)">${durLabel(it.dur)} — <b style="color:var(--gold)">${durPrice(p,it.dur)} ر.س</b></small></span><button class="iconbtn" onclick="removeCart(${i})">${t('remove')}</button></div>`}).join('')
+  return `<div class="lineitem"><span>${p.icon} ${esc(pName(p))}<br><small style="color:var(--muted)">${p.onRequest?'<b style="color:var(--gold)">على حسب الطلب</b>':durLabel(it.dur)+' — <b style="color:var(--gold)">'+durPrice(p,it.dur)+' ر.س</b>'}</small></span><button class="iconbtn" onclick="removeCart(${i})">${t('remove')}</button></div>`}).join('')
   :`<p class="sub">${t('emptyCart')}</p>`;
  $('cartFoot').innerHTML=cart.length?`<p class="price">المجموع: ${cartTotal()} ر.س</p>
   <a class="btn" style="display:block;text-align:center" href="#/checkout" onclick="closeCart()">${t('checkout')}</a>
@@ -499,7 +499,7 @@ function pageCheckout(){
   <div id="lastOrder"></div>
  </form>
  <div class="card"><h3>ملخص طلبك</h3>
-  ${cart.map((it,i)=>{const p=prod(it.id);return `<div class="lineitem"><span>${p.icon} ${esc(pName(p))}<br><small style="color:var(--muted)">${durLabel(it.dur)} — <b style="color:var(--gold)">${durPrice(p,it.dur)} ر.س</b></small></span>
+  ${cart.map((it,i)=>{const p=prod(it.id);return `<div class="lineitem"><span>${p.icon} ${esc(pName(p))}<br><small style="color:var(--muted)">${p.onRequest?'<b style="color:var(--gold)">على حسب الطلب</b>':durLabel(it.dur)+' — <b style="color:var(--gold)">'+durPrice(p,it.dur)+' ر.س</b>'}</small></span>
    <button type="button" class="iconbtn" onclick="removeCart(${i})">${t('remove')}</button></div>`}).join('')}
   <p class="price">المجموع: ${cartTotal()} ر.س — يُؤكَّد قبل الدفع</p>
   <p class="sub">بعد الإرسال: نتحقق من إيصال التحويل ونؤكد استلام الدفع، ثم نبدأ التنفيذ ونتابع معك حتى التسليم.</p>
@@ -514,7 +514,7 @@ function applyCoupon(){
 function submitOrder(e){
  e.preventDefault();
  const id='FZ-'+Math.floor(100000+Math.random()*900000);
- orders.unshift({id,name:$('ordName').value,items:cart.map(it=>{const p=prod(it.id);return p.name+' ('+durLabel(it.dur)+' — '+durPrice(p,it.dur)+' ر.س)'}),total:cartTotal(),
+ orders.unshift({id,name:$('ordName').value,items:cart.map(it=>{const p=prod(it.id);return p.onRequest?p.name+' (على حسب الطلب)':p.name+' ('+durLabel(it.dur)+' — '+durPrice(p,it.dur)+' ر.س)'}),total:cartTotal(),
   notes:$('ordNotes').value,coupon:couponApplied?'FAZAA10':'',status:1,
   date:new Date().toLocaleDateString('ar-SA')});
  store.set('orders',orders);cart=[];customNote='';couponApplied=false;saveCart();
