@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>متجر فزعة | هويات وتجهيز سيرفرات Discord</title>
-<meta name="description" content="متجر فزعة: هويات بصرية، تجهيز سيرفرات Discord، بوتات وتذاكر، مع دعم وضمان. الأسعار واضحة: شهري ومدى الحياة ويُؤكَّد قبل الدفع.">
+<meta name="description" content="متجر فزعة: هويات بصرية، تجهيز سيرفرات Discord، بوتات وتذاكر، مع دعم وضمان. الأسعار واضحة حسب مدة الاشتراك ويُؤكَّد قبل الدفع.">
 <meta name="theme-color" content="#0b0f14">
 <style>
 :root{--bg:#0b0f14;--card:#121a24;--card2:#172434;--line:#223144;--text:#f3f7fb;--muted:#a9b8c8;--green:#22c55e;--gold:#f5c451;--red:#fb7185;--blue:#38bdf8}
@@ -154,26 +154,27 @@ const CATS=[
 {id:'bots',icon:'🤖',ar:'البوتات والتذاكر',en:'Bots & tickets',desc:'بوتات مضبوطة ونظام دعم منظم.'},
 {id:'extra',icon:'⭐',ar:'خدمات إضافية',en:'Extra services',desc:'مراجعة ودعم ممتد وباقات مخصصة.'}];
 const PRODUCTS=[
-{id:'identity',cat:'identity',icon:'🎨',pop:9,price:10,life:25,name:'باقة الهوية',en:'Identity package',desc:'شعار وبنر وألوان وخطوط وصور قنوات متناسقة.',endesc:'Logo, banner, colors and matching art.',includes:['شعار احترافي','بنر وقوالب إعلانات','ألوان وخطوط متناسقة','صور قنوات'],time:'تنفيذ سريع'},
+{id:'identity',cat:'identity',icon:'🎨',pop:9,price:null,life:15,name:'باقة الهوية',en:'Identity package',desc:'شعار وبنر وألوان وخطوط وصور قنوات متناسقة.',endesc:'Logo, banner, colors and matching art.',includes:['شعار احترافي','بنر وقوالب إعلانات','ألوان وخطوط متناسقة','صور قنوات'],time:'تنفيذ سريع'},
 {id:'logo',cat:'identity',icon:'✏️',pop:5,price:10,life:20,name:'شعار فقط',en:'Logo only',desc:'شعار احترافي بألوان هويتك.',endesc:'Professional logo.',includes:['شعار مع تعديلات','أحجام متعددة'],time:'تنفيذ سريع'},
 {id:'banner',cat:'identity',icon:'🖼️',pop:5,price:10,life:20,name:'بنر وإعلانات',en:'Banner & ads',desc:'بنر سيرفر وقوالب إعلانات.',endesc:'Banner and ad templates.',includes:['بنر Discord','قوالب إعلانات'],time:'تنفيذ سريع'},
-{id:'website',cat:'identity',icon:'🌐',pop:8,price:15,life:40,name:'تصميم موقع',en:'Website design',desc:'موقع متجر أو تعريفي عصري سريع ومتجاوب.',endesc:'Modern responsive website.',includes:['تصميم عصري متجاوب','صفحات منتجات وطلب','ربط Discord'],time:'حسب حجم الموقع'},
-{id:'server',cat:'server',icon:'🛠️',pop:10,price:60,life:100,name:'باقة تجهيز السيرفر',en:'Server setup package',desc:'تجهيز كامل + نظام تذاكر أول شهر مجاني برد AI.',endesc:'Full setup + first month free AI tickets.',includes:['قنوات وتصنيفات ورتب وصلاحيات','بوتات وحماية وتحقق','نظام تذاكر أول شهر مجاني برد AI','قوانين وترحيب'],time:'حسب حجم السيرفر'},
+{id:'website',cat:'identity',icon:'🌐',pop:8,price:null,life:15,name:'تصميم موقع',en:'Website design',desc:'موقع متجر أو تعريفي عصري سريع ومتجاوب.',endesc:'Modern responsive website.',includes:['تصميم عصري متجاوب','صفحات منتجات وطلب','ربط Discord'],time:'حسب حجم الموقع'},
+{id:'server',cat:'server',icon:'🛠️',pop:10,price:null,life:60,name:'باقة تجهيز السيرفر',en:'Server setup package',desc:'تجهيز كامل + نظام تذاكر أول شهر مجاني برد AI.',endesc:'Full setup + first month free AI tickets.',includes:['قنوات وتصنيفات ورتب وصلاحيات','بوتات وحماية وتحقق','نظام تذاكر أول شهر مجاني برد AI','قوانين وترحيب'],time:'حسب حجم السيرفر'},
 {id:'roles',cat:'server',icon:'🛡️',pop:6,price:15,life:35,name:'الرتب والصلاحيات',en:'Roles & permissions',desc:'هيكل رتب آمن يحمي سيرفرك.',endesc:'Safe role structure.',includes:['مراجعة الصلاحيات','إغلاق الثغرات'],time:'تنفيذ سريع'},
-{id:'ai-tickets',cat:'bots',icon:'🧠',pop:10,price:25,life:70,name:'فزعة AI للتذاكر',en:'Fazaa AI Tickets',desc:'رد تلقائي ذكي على التذاكر يفهم العميل ويصعّد للإدارة عند الحاجة.',endesc:'Smart AI ticket replies with escalation.',includes:['رد AI فوري','تصعيد للإدارة','تلخيص التذكرة'],time:'تفعيل سريع'},
-{id:'all-in-one',cat:'bots',icon:'🤖',pop:9,price:40,life:100,name:'بوت فزعة الشامل',en:'Fazaa All-in-One Bot',desc:'ترحيب وحماية وتذاكر وإدارة وبرودكاست في بوت واحد.',endesc:'Welcome, protection, tickets and management.',includes:['كل الأنظمة في بوت واحد','لوحة تحكم عربية'],time:'تفعيل سريع'},
+{id:'ai-tickets',cat:'bots',icon:'🧠',pop:10,price:50,price3:100,life:200,name:'فزعة AI للتذاكر',en:'Fazaa AI Tickets',desc:'رد تلقائي ذكي على التذاكر يفهم العميل ويصعّد للإدارة عند الحاجة.',endesc:'Smart AI ticket replies with escalation.',includes:['رد AI فوري','تصعيد للإدارة','تلخيص التذكرة'],time:'تفعيل سريع'},
+{id:'all-in-one',cat:'bots',icon:'🤖',pop:9,price:null,price3:100,life:250,name:'بوت فزعة الشامل',en:'Fazaa All-in-One Bot',desc:'ترحيب وحماية وتذاكر وإدارة وبرودكاست في بوت واحد.',endesc:'Welcome, protection, tickets and management.',includes:['كل الأنظمة في بوت واحد','لوحة تحكم عربية'],time:'تفعيل سريع'},
 {id:'protection',cat:'bots',icon:'🔐',pop:8,price:20,life:55,name:'بوت الحماية والتحقق',en:'Protection & Verify Bot',desc:'حماية من السبام والروابط وتحقق الأعضاء.',endesc:'Anti-spam and verification.',includes:['Anti-raid وسبام','نظام تحقق','سجل أحداث'],time:'تفعيل سريع'},
-{id:'smart-ticket',cat:'bots',icon:'🎫',pop:8,price:30,life:80,name:'بوت التذاكر الذكي',en:'Smart Ticket Bot',desc:'لوحة تذاكر وأقسام وأرشفة وتقييم.',endesc:'Smart ticket panel and archive.',includes:['لوحة تذاكر','أرشفة وتقييم'],time:'تفعيل سريع'},
+{id:'smart-ticket',cat:'bots',icon:'🎫',pop:8,price:null,life:100,name:'بوت التذاكر الذكي',en:'Smart Ticket Bot',desc:'لوحة تذاكر وأقسام وأرشفة وتقييم.',endesc:'Smart ticket panel and archive.',includes:['لوحة تذاكر','أرشفة وتقييم'],time:'تفعيل سريع'},
 {id:'games-bot',cat:'bots',icon:'🎮',pop:6,price:15,life:40,name:'بوت الألعاب والفعاليات',en:'Games Bot',desc:'ألعاب ومسابقات ونقاط ولوحات صدارة.',endesc:'Games, contests and leaderboards.',includes:['ألعاب تفاعلية','مسابقات ونقاط'],time:'تفعيل سريع'},
-{id:'license',cat:'bots',icon:'🔑',pop:7,price:35,life:90,name:'بوت التراخيص والاشتراكات',en:'License Bot',desc:'تراخيص واشتراكات ونقاط ورتب مشتركين.',endesc:'Licenses and subscriptions.',includes:['إدارة تراخيص','رتب مشتركين'],time:'تفعيل سريع'},
+{id:'license',cat:'bots',icon:'🔑',pop:7,price:null,life:100,name:'بوت التراخيص والاشتراكات',en:'License Bot',desc:'تراخيص واشتراكات ونقاط ورتب مشتركين.',endesc:'Licenses and subscriptions.',includes:['إدارة تراخيص','رتب مشتركين'],time:'تفعيل سريع'},
 {id:'broadcast',cat:'bots',icon:'📣',pop:7,price:20,life:55,name:'بوت برودكاست المشتركين',en:'Subscriber Broadcast Bot',desc:'رسائل خاصة للمشتركين فقط بأمان.',endesc:'DMs to subscribers only.',includes:['إرسال للمشتركين فقط','حماية من السبام'],time:'تفعيل سريع'},
 {id:'ai-builder',cat:'bots',icon:'🏗️',pop:9,price:45,life:100,name:'بوت منشئ السيرفرات AI',en:'AI Server Builder Bot',desc:'يبني سيرفرك كامل من وصف واحد، عربي أو إنجليزي.',endesc:'Builds your server from one description.',includes:['بناء من وصف','قوالب ومعاينة','تعديل بالحوار'],time:'تفعيل سريع'},
-{id:'custom-bot',cat:'bots',icon:'⭐',pop:9,price:50,life:100,name:'نسوي لك بوت على ذوقك',en:'Custom Bot',desc:'بوت مخصص بالكامل على فكرتك وذوقك.',endesc:'Fully custom bot.',includes:['تصميم حسب فكرتك','أوامر خاصة','دعم بعد التسليم'],time:'حسب الفكرة'},
+{id:'custom-bot',cat:'bots',icon:'⭐',pop:9,price:null,price3:100,life:200,name:'نسوي لك بوت على ذوقك',en:'Custom Bot',desc:'بوت مخصص بالكامل على فكرتك وذوقك.',endesc:'Fully custom bot.',includes:['تصميم حسب فكرتك','أوامر خاصة','دعم بعد التسليم'],time:'حسب الفكرة'},
 {id:'review',cat:'extra',icon:'🔍',pop:4,price:10,life:25,name:'مراجعة سيرفر',en:'Server review',desc:'فحص شامل واقتراحات تحسين.',endesc:'Full server review.',includes:['فحص شامل','قائمة تحسينات'],time:'تقرير سريع'},
 {id:'support+',cat:'extra',icon:'🤝',pop:4,price:15,life:40,name:'دعم ممتد',en:'Extended support',desc:'متابعة وتعديلات بعد التسليم.',endesc:'Extended support.',includes:['متابعة وتعديلات','رد أولوية'],time:'شهري أو مدى الحياة'},
 {id:'rush',cat:'extra',icon:'⚡',pop:3,price:10,life:10,name:'تنفيذ مستعجل',en:'Rush delivery',desc:'أولوية قصوى في التنفيذ.',endesc:'Rush delivery.',includes:['أولوية قصوى'],time:'يضاف لأي باقة'}];
 const prod=id=>PRODUCTS.find(p=>p.id===id);
 const catOf=id=>CATS.find(c=>c.id===id);
+const priceText=p=>[p.price!=null?`${p.price} ر.س / شهر`:null,p.price3!=null?`${p.price3} ر.س / 3 شهور`:null,p.life!=null?`${p.life} ر.س مدى الحياة`:null].filter(Boolean).join(' • ');
 
 /* ===== اللغات ===== */
 const I18N={
@@ -182,12 +183,12 @@ ar:{home:'الرئيسية',store:'المتجر',howto:'كيف تطلب؟',track
  heroP:'هوية بصرية، قنوات ورتب وصلاحيات، بوتات وتذاكر، ودعم بعد التسليم. اختر باقتك أو صمّم باقة مخصصة، والسعر النهائي يُؤكَّد معك قبل التنفيذ.',
  shopNow:'تصفّح المتجر 🛍️',howBtn:'كيف تطلب؟ 🎬',catsT:'أقسام المتجر',catsS:'اختر القسم وتصفّح منتجاته في صفحته الخاصة.',
  featT:'الأكثر طلباً',featS:'باقات يختارها أغلب عملائنا.',whyT:'ليش متجر فزعة؟',
- priceReq:'الأسعار واضحة: شهري ومدى الحياة',addCart:'🛒 أضف للسلة',details:'التفاصيل',orderNow:'⚡ اطلب الآن',
+ priceReq:'الأسعار واضحة حسب مدة الاشتراك',addCart:'🛒 أضف للسلة',details:'التفاصيل',orderNow:'⚡ اطلب الآن',
  storeT:'المتجر',storeS:'كل منتج له صفحته الخاصة بالتفاصيل. الأسعار عند الطلب وتُؤكَّد قبل التنفيذ.',
  all:'كل الأقسام',searchPh:'🔎 ابحث عن خدمة…',sortPop:'الأكثر شعبية',sortName:'الاسم',
  includes:'وش تشمل؟',delivery:'مدة التنفيذ',related:'منتجات مشابهة',backStore:'← رجوع للمتجر',homeCrumb:'الرئيسية',
  added:'أُضيف للسلة: ',emptyCart:'سلتك فارغة.',checkout:'إتمام الطلب ←',clearCart:'إفراغ السلة',remove:'حذف',
- foot:'هويات بصرية وتجهيز سيرفرات Discord — تنفيذ سريع ودعم بعد التسليم. الأسعار واضحة: شهري ومدى الحياة ويُؤكَّد قبل الدفع.'},
+ foot:'هويات بصرية وتجهيز سيرفرات Discord — تنفيذ سريع ودعم بعد التسليم. الأسعار واضحة حسب مدة الاشتراك ويُؤكَّد قبل الدفع.'},
 en:{home:'Home',store:'Store',howto:'How to order',track:'Track order',support:'Support',cart:'Cart',
  badge:'● Taking orders now — digital products & Discord server setup',heroT:'Your server, organized…<br>from day one',
  heroP:'Visual identity, channels, roles & permissions, bots & tickets, and after-delivery support. Final price is confirmed before we start.',
@@ -277,7 +278,7 @@ function renderCart(){
  $('cartItems').innerHTML=cart.length?cart.map((id,i)=>{const p=prod(id);
   return `<div class="lineitem"><span>${p.icon} ${esc(pName(p))}</span><button class="iconbtn" onclick="removeCart(${i})">${t('remove')}</button></div>`}).join('')
   :`<p class="sub">${t('emptyCart')}</p>`;
- $('cartFoot').innerHTML=cart.length?`<p class="price">الأسعار حسب الباقة: شهري ومدى الحياة</p>
+ $('cartFoot').innerHTML=cart.length?`<p class="price">الأسعار حسب الباقة ومدة الاشتراك</p>
   <a class="btn" style="display:block;text-align:center" href="#/checkout" onclick="closeCart()">${t('checkout')}</a>
   <button class="btn ghost small" style="margin-top:12px" onclick="clearCart()">${t('clearCart')}</button>`
   :`<a class="btn" href="#/store" onclick="closeCart()">${t('shopNow')}</a>`;
@@ -288,7 +289,7 @@ function orderNow(id){if(!cart.includes(id))cart.push(id);saveCart();location.ha
 function productCard(p){return `<article class="card">
  <div class="icon">${p.icon}</div><span class="tag">${esc(cName(catOf(p.cat)))}</span>
  <h3 style="margin-top:10px">${esc(pName(p))}</h3><p>${esc(pDesc(p))}</p>
- <p class="price">${p.price} ر.س / شهر • ${p.life} ر.س مدى الحياة</p>
+ <p class="price">${priceText(p)}</p>
  <div class="row"><a class="btn small ghost" style="text-align:center" href="#/product/${p.id}">${t('details')}</a>
  <button class="btn small" onclick="addToCart('${p.id}')">${t('addCart')}</button></div></article>`}
 
@@ -358,7 +359,7 @@ function pageProduct(id){
   <div class="pvisual">${p.icon}</div>
   <div><span class="tag">${esc(cName(catOf(p.cat)))}</span>
   <h1 style="font-size:42px">${esc(pName(p))}</h1><p class="sub" style="font-size:18px">${esc(pDesc(p))}</p>
-  <p class="price" style="font-size:24px">${p.price} ر.س / شهر • ${p.life} ر.س مدى الحياة</p>
+  <p class="price" style="font-size:24px">${priceText(p)}</p>
   <h3 style="margin-top:22px">${t('includes')}</h3>
   <ul class="tick">${p.includes.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
   <p class="sub">⏱️ <b>${t('delivery')}:</b> ${esc(p.time)}</p>
@@ -419,7 +420,7 @@ function howRender(){
   <h3 style="font-size:36px;margin-top:14px">${s.title}</h3><p class="sub">${s.sub}</p>
   <ul class="tick">${s.lines.map(l=>`<li>${l}</li>`).join('')}</ul></div>
   <div class="pmock"><div class="big">${s.icon}</div><div><span class="btn">${s.btn}</span></div>
-  <p class="sub">متجر فزعة — الأسعار واضحة: شهري ومدى الحياة</p></div>`;
+  <p class="sub">متجر فزعة — الأسعار واضحة حسب مدة الاشتراك</p></div>`;
  $('pDots').innerHTML=HOWTO.map((_,i)=>`<button class="${i===howI?'on':''}" onclick="howGo(${i})" aria-label="خطوة ${i+1}"></button>`).join('');
  howT=0;howBar();
 }
@@ -452,7 +453,7 @@ function pageCheckout(){
  <div class="card"><h3>ملخص طلبك</h3>
   ${cart.map((id,i)=>{const p=prod(id);return `<div class="lineitem"><span>${p.icon} ${esc(pName(p))}</span>
    <button type="button" class="iconbtn" onclick="removeCart(${i})">${t('remove')}</button></div>`}).join('')}
-  <p class="price">الأسعار حسب الباقة: شهري ومدى الحياة — يُؤكَّد قبل الدفع</p>
+  <p class="price">الأسعار حسب الباقة ومدة الاشتراك — يُؤكَّد قبل الدفع</p>
   <p class="sub">بعد الإرسال: نراجع طلبك، نأكّد السعر والمدة، ثم نبدأ التنفيذ ونتابع معك حتى التسليم.</p>
   <button class="btn ghost small" onclick="shareSite()">🔗 مشاركة الموقع</button>
  </div></div></div>`;
@@ -556,7 +557,7 @@ function quizRecommend(){
  else if(goal==='order'){id=state==='good'?'roles':'server';why='الترتيب والصلاحيات الآمنة هي أساس أي سيرفر ناجح.'}
  else{id=state==='good'?'tickets':'bots';why='البوتات والتذاكر بتنظّم الدعم وتوفّر وقت فريقك.'}
  const p=prod(id);
- $('quizResult').innerHTML=`<div class="note" style="color:var(--text)"><b>${p.icon} نرشّح لك: ${esc(p.name)}</b><p class="sub">${why}</p><p class="price">${p.price} ر.س / شهر • ${p.life} ر.س مدى الحياة</p><div class="row"><a class="btn small ghost" style="text-align:center" href="#/product/${p.id}">التفاصيل</a><button class="btn small" onclick="addToCart('${p.id}')">🛒 أضف للسلة</button>${rush==='rush'?`<button class="btn small gold" onclick="addToCart('rush')">⚡ أضف تنفيذ مستعجل</button>`:''}</div></div>`;
+ $('quizResult').innerHTML=`<div class="note" style="color:var(--text)"><b>${p.icon} نرشّح لك: ${esc(p.name)}</b><p class="sub">${why}</p><p class="price">${priceText(p)}</p><div class="row"><a class="btn small ghost" style="text-align:center" href="#/product/${p.id}">التفاصيل</a><button class="btn small" onclick="addToCart('${p.id}')">🛒 أضف للسلة</button>${rush==='rush'?`<button class="btn small gold" onclick="addToCart('rush')">⚡ أضف تنفيذ مستعجل</button>`:''}</div></div>`;
 }
 
 
