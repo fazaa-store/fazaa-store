@@ -373,6 +373,19 @@ const apiToken=()=>store.get('api_token','');
 async function api(path,opts={}){if(!API_BASE)return null;try{const r=await fetch(API_BASE+path,{method:opts.method||'GET',headers:{'content-type':'application/json',authorization:'Bearer '+apiToken()},body:opts.body?JSON.stringify(opts.body):undefined});return await r.json()}catch(e){return null}}
 async function apiSyncCart(){if(API_BASE&&apiToken())await api('/api/cart',{method:'POST',body:{items:cart}})}
 async function apiAdminOverview(){return API_BASE?await api('/api/admin/overview'):null}
+async function testDiscordNotification(btn){
+ if(!apiToken()){toast('سجّل دخولك برقمك السري أولاً عشان توصل جلسة المالك للخادم');return}
+ if(btn){btn.disabled=true;btn.textContent='⏳ جارٍ إرسال إشعار الاختبار…'}
+ try{
+  const r=await fetch(API_BASE+'/api/admin/test-notification',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+apiToken()},body:'{}'});
+  const d=await r.json().catch(()=>({}));
+  if(r.ok&&d.ok)toast('✅ وصل إشعار الاختبار لغرفة الإدارة في Discord');
+  else if(r.status===401||r.status===403)toast('⚠️ جلستك ما وصلت كمالك — سجّل خروج ودخول برقمك السري ثم جرّب');
+  else if(d&&d.configured===false)toast('⚠️ إشعار Discord غير مهيأ على الخادم بعد');
+  else toast('⚠️ ما وصل الإشعار (حالة '+r.status+')');
+ }catch(e){toast('⚠️ تعذر الوصول للخادم، جرّب مرة ثانية')}
+ if(btn){btn.disabled=false;btn.textContent='🔔 اختبار إشعار الديسكورد'}
+}
 function validUser(u){return u&&typeof u==='object'&&u.id&&u.method&&u.name?u:null}
 function cookieUser(){try{const m=document.cookie.match(/(?:^|; )fazaa_user=([^;]*)/);return m?validUser(JSON.parse(decodeURIComponent(m[1]))):null}catch(e){return null}}
 function saveUser(u){user=validUser(u);
@@ -463,6 +476,9 @@ function pageAdmin(){
   :'<p class="sub">لا نشاط مسجل بعد.</p>';
  return `<div class="page"><h2>🛡️ لوحة الإدارة</h2>
  <p class="note">أهلاً <b>${esc(user.name)}</b>. هنا تعطي رتباً إدارية وتشوف السلة والطلبات وسجل الدخول والخروج والنشاط على <b>هذا الجهاز</b>. الموقع ثابت على GitHub Pages بدون خادم، فسلال ونشاط كل الزباين من أجهزتهم تظهر فعلياً في مساحة متجر فزعة؛ وللموقع الرسمي تحتاج ربطه بخادم/قاعدة بيانات وتسجيل دخول رسمي.</p>
+ <div class="section"><h2>🔔 إشعارات الطلبات في Discord</h2><div class="card">
+ <p class="sub">يرسل رسالة اختبار لغرفة الإدارة في سيرفر فزعة للتأكد أن إشعار الطلبات شغال.</p>
+ <button class="btn gold" style="width:100%;margin-top:10px" onclick="testDiscordNotification(this)">🔔 اختبار إشعار الديسكورد</button></div></div>
  <div class="section"><h2>👑 الرتب الإدارية</h2><div class="card">${adminRows}
  <h3 style="margin-top:18px">إعطاء رتبة إدارية</h3>
  <label>طريقة دخوله</label><select id="grantMethod"><option value="discord">Discord</option><option value="google">Google</option><option value="phone">رقم الجوال</option></select>
