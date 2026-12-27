@@ -49,7 +49,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);text-a
 <body>
 <header><div class="wrap nav">
 <div class="logo">متجر <span>فزعة</span></div>
-<nav class="links"><a href="#packages">الباقات</a><a href="#compare">المقارنة</a><a href="#calculator">الحاسبة</a><a href="#order">الطلب</a><a href="#track">التتبع</a><a href="#portfolio">الأعمال</a><a href="#blog">المدونة</a><a href="#tools">الأدوات</a><a href="#faq">الأسئلة</a></nav>
+<nav class="links"><a href="#howto">كيف تطلب؟</a><a href="#packages">الباقات</a><a href="#compare">المقارنة</a><a href="#calculator">الحاسبة</a><a href="#order">الطلب</a><a href="#track">التتبع</a><a href="#portfolio">الأعمال</a><a href="#blog">المدونة</a><a href="#tools">الأدوات</a><a href="#faq">الأسئلة</a></nav>
 <div class="tools"><select id="langSel" class="langsel" onchange="FZ3.setLang(this.value)" title="اللغة / Language"><option value="ar">🇸🇦 العربية</option><option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option><option value="tr">🇹🇷 Türkçe</option><option value="ur">🇵🇰 اردو</option></select>
 <button class="iconbtn" onclick="toggleTheme()" title="الوضع الليلي/النهاري">🌗</button>
 <button class="iconbtn" onclick="fontSize(1)" title="تكبير الخط">A+</button>
@@ -75,6 +75,71 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);text-a
 <div class="card stat"><b data-count="24">0</b>ساعة دعم ومتابعة</div>
 <div class="card stat"><b data-count="100">0</b>% تأكيد قبل الدفع</div>
 </div></div></section>
+
+<style>
+.howto-player{background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:24px;padding:28px;margin-top:22px;overflow:hidden}
+.howto-stage{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;min-height:300px}
+.howto-mock{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center;min-height:270px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.howto-mock .big{font-size:84px;line-height:1}
+.howto-mock .mockbtn{background:var(--green);color:#04150a;font-weight:950;border-radius:14px;padding:12px 22px;display:inline-block;margin:auto}
+.howto-step{display:inline-block;border:1px solid #22c55e66;color:#4ade80;padding:5px 14px;border-radius:999px;font-weight:850}
+.howto-stage h3{font-size:38px;margin:14px 0 6px}
+.howto-stage ul{list-style:none;padding:0;margin:16px 0 0}
+.howto-stage li{padding:8px 0;color:var(--muted);font-size:17px}
+.howto-stage li::before{content:"✓ ";color:var(--green);font-weight:950}
+.howto-bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:24px}
+.howto-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .2s linear}
+.howto-ctl{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.howto-dots{display:flex;gap:8px;margin-inline-start:auto}
+.howto-dots button{width:14px;height:14px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0}
+.howto-dots button.on{background:var(--green)}
+.howto-fade{animation:howtoFade .5s ease}
+@keyframes howtoFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.howto-stage{grid-template-columns:1fr}.howto-stage h3{font-size:30px}}
+</style>
+<section id="howto"><div class="wrap">
+<h2>🎬 كيف تطلب من متجر فزعة؟</h2>
+<p class="sub">مقطع شرح متحرك داخل الموقع — خمس خطوات بسيطة، والسعر يُؤكَّد معك قبل أي دفع.</p>
+<div class="howto-player">
+<div class="howto-stage" id="howtoStage"></div>
+<div class="howto-bar"><i id="howtoBar"></i></div>
+<div class="howto-ctl">
+<button class="btn small" id="howtoPlay" onclick="howtoToggle()">⏸️ إيقاف</button>
+<button class="btn small ghost" onclick="howtoGo(howtoI-1)">→ السابق</button>
+<button class="btn small ghost" onclick="howtoGo(howtoI+1)">التالي ←</button>
+<a class="btn small gold" href="#order">ابدأ الطلب الآن ⚡</a>
+<div class="howto-dots" id="howtoDots"></div>
+</div>
+</div>
+<noscript><div class="grid">
+<div class="card"><h3>١) اختر باقتك</h3><p>تصفّح الباقات وأضف اللي يناسبك للسلة.</p></div>
+<div class="card"><h3>٢) قارن واحسب</h3><p>قارن الباقات وجرّب حاسبة الاحتياج ومحوّل العملات.</p></div>
+<div class="card"><h3>٣) عبِّ طلبك</h3><p>اسمك في Discord والباقة وتفاصيل احتياجك.</p></div>
+<div class="card"><h3>٤) أكّد واستلم رقمك</h3><p>السعر يُؤكَّد قبل الدفع، ويطلع لك رقم طلب.</p></div>
+<div class="card"><h3>٥) تتبّع واطمئن</h3><p>تتبّع برقم الطلب، مع دعم وضمان بعد التسليم.</p></div>
+</div></noscript>
+</div></section>
+<script>
+var HOWTO=[
+{step:"الخطوة ١",icon:"🛍️",title:"اختر باقتك",sub:"تصفّح الباقات والخدمات",lines:["ابحث عن الخدمة اللي تحتاجها","صفِّ حسب القسم: هويات، سيرفر، بوتات","اضغط «أضف للسلة»"],btn:"أضف للسلة"},
+{step:"الخطوة ٢",icon:"🧮",title:"قارن واحسب",sub:"قبل ما تقرر",lines:["قارن بين الباقات في جدول واحد","جرّب حاسبة الاحتياج لباقة مخصصة","حوّل العملة: ريال ودولار وغيرها"],btn:"احسب احتياجك"},
+{step:"الخطوة ٣",icon:"📝",title:"عبِّ طلبك",sub:"في قسم «طلب سريع»",lines:["اكتب اسمك في Discord","اختر الباقة واشرح احتياجك","عندك كوبون؟ طبّقه قبل الإرسال"],btn:"إرسال الطلب"},
+{step:"الخطوة ٤",icon:"✅",title:"أكّد واستلم رقمك",sub:"بدون مفاجآت",lines:["السعر يُؤكَّد معك قبل أي دفع","تفاصيل الدفع توصلك بعد التأكيد","يطلع لك رقم طلب للتتبع"],btn:"تم التأكيد"},
+{step:"الخطوة ٥",icon:"📦",title:"تتبّع واطمئن",sub:"معك لين التسليم وبعده",lines:["تتبّع طلبك برقمه في الموقع","دردشة دعم لأي سؤال","ضمان إصلاح للإعدادات المسلّمة"],btn:"تتبّع الطلب"}];
+var howtoI=0,howtoPlaying=true,howtoT=0,howtoTimer=null;
+function howtoRender(){
+ var s=HOWTO[howtoI],st=document.getElementById("howtoStage");
+ st.innerHTML='<div class="howto-fade"><span class="howto-step">'+s.step+'</span><h3>'+s.title+'</h3><p class="sub">'+s.sub+'</p><ul>'+s.lines.map(function(l){return "<li>"+l+"</li>"}).join("")+'</ul></div>'
+ +'<div class="howto-mock howto-fade"><div class="big">'+s.icon+'</div><div class="mockbtn">'+s.btn+'</div><p class="sub">متجر فزعة — السعر عند الطلب</p></div>';
+ document.getElementById("howtoDots").innerHTML=HOWTO.map(function(_,i){return '<button class="'+(i===howtoI?"on":"")+'" onclick="howtoGo('+i+')" aria-label="خطوة '+(i+1)+'"></button>'}).join("");
+ howtoT=0;howtoBar();
+}
+function howtoBar(){document.getElementById("howtoBar").style.width=((howtoI+howtoT/50)/HOWTO.length*100)+"%"}
+function howtoGo(i){howtoI=(i+HOWTO.length)%HOWTO.length;howtoRender()}
+function howtoToggle(){howtoPlaying=!howtoPlaying;document.getElementById("howtoPlay").textContent=howtoPlaying?"⏸️ إيقاف":"▶️ تشغيل"}
+howtoRender();
+howtoTimer=setInterval(function(){if(!howtoPlaying)return;howtoT++;if(howtoT>=50){howtoGo(howtoI+1)}else{howtoBar()}},100);
+</script>
 
 <section id="offers"><div class="wrap">
 <h2>🔥 عروض فلاش</h2><p class="sub">عرض الأسبوع ينتهي خلال <b id="countdown" style="color:var(--gold)">--:--:--</b> — استخدم كوبون <b>FAZAA10</b> عند الطلب.</p>
