@@ -431,8 +431,10 @@ function authSave(){const v=$('authId').value.trim();
  if(authSel==='phone'&&!/^\+?[0-9]{9,15}$/.test(v.replace(/[\s-]/g,''))){toast('اكتب رقم جوال صحيح');return}
  if(authSel==='google'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){toast('اكتب بريد Google صحيح');return}
  if(v.length<3){toast('اكتب معرفك أولاً');return}
- saveUser({method:authSel,id:v,name:v,at:new Date().toISOString()});
- logActivity('login','دخل الموقع');renderAccount();closeAuth();toast('أهلاً بك 👋 '+v);route()}
+ const pin=prompt('رقم سري لحسابك (٤ أرقام أو أكثر) — أول مرة ينشئ حسابك، وبعدها نفس الرقم للدخول من أي جهاز');if(!pin||pin.length<4){toast('الرقم السري قصير');return}
+ (async()=>{let r=await api('/api/login',{method:'POST',body:{method:authSel,identifier:v,name:v,pin}});if(!r||!r.token)r=await api('/api/register',{method:'POST',body:{method:authSel,identifier:v,name:v,pin}});
+ if(r&&r.token){store.set('api_token',r.token);saveUser({method:authSel,id:v,name:(r.user&&r.user.name)||v,role:r.user&&r.user.role,at:new Date().toISOString()});if(Array.isArray(r.cart)&&r.cart.length){cart=r.cart;saveCart()}logActivity('login','دخل الموقع');renderAccount();closeAuth();toast('أهلاً بك 👋 '+v);route()}
+ else toast((r&&r.error)||'تعذر الاتصال بالخادم')})()}
 function authLogout(){logActivity('logout','خرج من الموقع');saveUser(null);renderAccount();closeAuth();openAuth();toast('تم تسجيل الخروج')}
 (function(){const h=new URLSearchParams(location.hash.replace(/^#/,''));
  const tok=h.get('access_token');
