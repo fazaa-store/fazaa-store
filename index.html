@@ -470,7 +470,7 @@ async function authSave(){const v=$('authId').value.trim(),pin=$('authPin').valu
  else toast((r&&r.error)||'تعذر الاتصال بالخادم، جرّب مرة ثانية')}
 async function refreshSession(){if(!apiToken())return;const r=await api('/api/me');
  if(r&&r.user&&user){saveUser({...user,name:r.user.name,role:r.user.role});renderAccount();if(location.hash.startsWith('#/admin'))route()}
- else if(r&&r._status===401){store.set('api_token','');saveUser(null);renderAccount();openAuth();toast('انتهت جلستك، سجّل دخولك من جديد')}}
+ else if(r&&r._status===401){store.set('api_token','');saveUser(null);renderAccount();closeAuth()}}
 async function verifyEmailCode(){const v=$('authId').value.trim(),code=$('emailCode').value.trim();
  if(code.length<6){toast('اكتب الرمز كاملاً');return}
  const r=authSel==='phone'?await api('/api/phone/verify',{method:'POST',body:{phone:v,code}})
