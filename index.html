@@ -482,7 +482,7 @@ function finishLogin(r,method,id){store.set('api_token',r.token);
  logActivity('login','دخل الموقع');renderAccount();closeAuth();route()}
 async function authLogout(){try{await api('/api/logout',{method:'POST',body:{}})}catch(e){}
  store.set('api_token','');cart=[];orders=[];store.set('cart',cart);store.set('orders',orders);
- saveUser(null);renderAccount();closeAuth();openAuth();route();toast('تم تسجيل الخروج 👋')}
+ saveUser(null);renderAccount();closeAuth();route();toast('تم تسجيل الخروج 👋')}
 (async function(){const h=new URLSearchParams(location.hash.replace(/^#/,''));
  const tok=h.get('access_token');if(!tok)return;
  history.replaceState(null,'',location.pathname);
@@ -936,7 +936,6 @@ step(applyLang);step(loadUser);step(renderAccount);step(()=>logActivity('visit',
 step(route);
 if(!$('app').innerHTML.trim()||$('app').innerHTML.includes('جارٍ تحميل'))step(()=>{$('app').innerHTML=pageHome()});
 step(renderAccount);step(refreshSession);
-if(!user)step(openAuth);
 setTimeout(()=>{step(renderAccount);if(!$('app').innerHTML.trim())step(route)},600);})();
 </script>
 </body>
